@@ -566,6 +566,17 @@ public sealed partial class OverlayWindow : Window
                 }
             };
 
+            // Spanish translation of the WebUI settings page. The WebUI is a
+            // SvelteKit bundle served by llama-server and shipped in English
+            // only, so the overlay patches the DOM from a document-created
+            // script. It must be registered BEFORE the first navigation (the
+            // script only runs on documents created after registration) and in
+            // its own try/catch: a failure here only costs the translation, it
+            // must never abort the navigation policy or the navigation itself.
+            // It does not interact with AttachWebUiAuthHeader (request headers)
+            // or OverlayPromptInjection (ExecuteScriptAsync on demand).
+            await RegisterSettingsTranslationAsync(core);
+
             if (_desiredUri is not null)
             {
                 ModelWebUi.Source = _desiredUri;
@@ -582,6 +593,26 @@ public sealed partial class OverlayWindow : Window
             // fallback must never be an unconfigured WebView.
             _webViewInitStarted = false;
             Common.Log.Warn(ex, "overlay webview: initialization failed");
+        }
+    }
+
+    // A failed initialization resets _webViewInitStarted and the next summon
+    // re-runs ConfigureWebViewThenNavigateAsync; if the CoreWebView2 survived
+    // (failure came after it was created) the script would be registered twice
+    // and run twice per document. The flag keeps it to one registration.
+    private bool _settingsTranslationRegistered;
+
+    private async Task RegisterSettingsTranslationAsync(Microsoft.Web.WebView2.Core.CoreWebView2 core)
+    {
+        if (_settingsTranslationRegistered) return;
+        try
+        {
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(WebUiSettingsTranslation.BuildScript());
+            _settingsTranslationRegistered = true;
+        }
+        catch (Exception ex)
+        {
+            Common.Log.Warn(ex, "overlay webview: settings translation script not registered");
         }
     }
 
