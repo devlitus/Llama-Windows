@@ -47,6 +47,8 @@ namespace LlamaApp
             Title = "Configuración";
             Configure();
             SizeAndCenterOnScreen();
+            // Before LoadCurrent: loading ticks the boxes this creates.
+            BuildServerToolBoxes();
             LoadCurrent();
             _overrideStatusNormalBrush = OverrideStatusText.Foreground;
 
@@ -145,6 +147,16 @@ namespace LlamaApp
             CustomArgsBox.Text = s.CustomServeArguments ?? "";
             CustomArgsErrorText.Text = "";
             CustomArgsErrorText.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
+            ChatAgentModeBox.IsChecked = s.EnableChatAgentMode;
+            // Only ids we offer get ticked: a hand-edited settings.json may
+            // carry unknown ids or null, which must neither show up nor be
+            // written back on Save.
+            var savedTools = s.ChatServerTools ?? [];
+            foreach (var box in ServerToolBoxes())
+                box.IsChecked = savedTools.Contains((string)box.Tag);
+            McpProxyBox.IsChecked = s.EnableMcpProxy;
+            McpProxyPrivateUrlsBox.IsChecked = s.McpProxyAllowPrivateUrls;
+            UpdateChatAgentPanel();
             // The OS shortcut is the source of truth: a user may have toggled
             // it via Task Manager > Startup outside this app, so read the real
             // state rather than the persisted preference.
@@ -666,6 +678,14 @@ namespace LlamaApp
             s.CacheTypeK = (KvCacheKBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "f16";
             s.CacheTypeV = (KvCacheVBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "f16";
 
+            // Chat agent mode: launch flags, applied via the post-save restart.
+            // The tool list is rebuilt from the ticked boxes (ids we offer
+            // only), in ToolLabels order.
+            s.EnableChatAgentMode = ChatAgentModeBox.IsChecked == true;
+            s.ChatServerTools = [.. CheckedServerTools()];
+            s.EnableMcpProxy = McpProxyBox.IsChecked == true;
+            s.McpProxyAllowPrivateUrls = McpProxyPrivateUrlsBox.IsChecked == true;
+
             // Validate the free-form serve arguments before saving: an open
             // quote or a reserved flag (managed by the app — e.g. --host,
             // --port, --api-key) would otherwise only surface as a launch
@@ -736,6 +756,57 @@ namespace LlamaApp
             catch (Exception ex) { Common.Log.Warn(ex, "llama settings apply failed"); }
             Close();
         }
+
+        /// <summary>
+        /// Creates one checkbox per offered server tool. Generated from
+        /// <see cref="Views.ChatAgentSettingsPresentation.ToolLabels"/> so the
+        /// list cannot drift from the ids the launch arguments accept; the
+        /// id travels in <c>Tag</c>.
+        /// </summary>
+        private void BuildServerToolBoxes()
+        {
+            foreach (var (id, label) in Views.ChatAgentSettingsPresentation.ToolLabels)
+            {
+                var box = new CheckBox { Content = label, Tag = id };
+                box.Click += ChatAgentOption_Click;
+                ServerToolsPanel.Children.Add(box);
+            }
+        }
+
+        private IEnumerable<CheckBox> ServerToolBoxes()
+            => ServerToolsPanel.Children.OfType<CheckBox>();
+
+        private IEnumerable<string> CheckedServerTools()
+            => ServerToolBoxes().Where(b => b.IsChecked == true).Select(b => (string)b.Tag);
+
+        /// <summary>
+        /// Applies the card's enablement and warning rules to the controls.
+        /// The warning gets only the ticked ids (never the raw saved list) so
+        /// unknown ids from a hand-edited settings.json cannot trigger it.
+        /// </summary>
+        private void UpdateChatAgentPanel()
+        {
+            var agent = ChatAgentModeBox.IsChecked == true;
+            var proxy = McpProxyBox.IsChecked == true;
+            var privateUrls = McpProxyPrivateUrlsBox.IsChecked == true;
+
+            var toolsEnabled = Views.ChatAgentSettingsPresentation.ToolsAndProxyEnabled(agent);
+            foreach (var box in ServerToolBoxes()) box.IsEnabled = toolsEnabled;
+            ServerToolsHeader.Opacity = toolsEnabled ? 0.8 : 0.4;
+            McpProxyBox.IsEnabled = toolsEnabled;
+            McpProxyPrivateUrlsBox.IsEnabled =
+                Views.ChatAgentSettingsPresentation.PrivateUrlsEnabled(agent, proxy);
+
+            var warning = Views.ChatAgentSettingsPresentation.Warning(
+                agent, CheckedServerTools().ToList(), proxy, privateUrls);
+            ChatAgentWarningText.Text = warning ?? "";
+            ChatAgentWarningText.Visibility = warning is null
+                ? Microsoft.UI.Xaml.Visibility.Collapsed
+                : Microsoft.UI.Xaml.Visibility.Visible;
+        }
+
+        private void ChatAgentOption_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+            => UpdateChatAgentPanel();
 
         private void Cancel_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {

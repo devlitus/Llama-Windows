@@ -125,18 +125,18 @@ Commit: `feat(settings): add presentation logic for the chat agent mode card`
 ### T4 — Conectar la tarjeta y el arranque (llama-dev)
 Depende de: T1, T2, T3 · Paralela con: —
 Objetivo: el usuario configura el modo agente en Configuración > Llama y el servidor de la app se reinicia con los flags.
-- [ ] T4.1 Pasar `EnableChatAgentMode`, `string.Join(",", ChatServerTools ?? [])` (un settings.json editado a mano puede traer `null`), `EnableMcpProxy` y `McpProxyAllowPrivateUrls` — `App.xaml.cs` (`App.BuildLaunchSettings`)
-- [ ] T4.2 Añadir una `RowDefinition` «Chat agent mode» tras «Key/Value cache» — `SettingsWindow.xaml` (página Llama)
-- [ ] T4.3 Renumerar a `Grid.Row` 5/6/7 las tarjetas «Custom serve arguments», «Model overrides» e «Installation folder» — `SettingsWindow.xaml`
-- [ ] T4.4 Añadir en `Grid.Row="4"` (`Grid.ColumnSpan="2"`) la tarjeta con título, descripción y `CheckBox x:Name="ChatAgentModeBox"` (`Click="ChatAgentOption_Click"`) — `SettingsWindow.xaml`
-- [ ] T4.5 Añadir dentro de la tarjeta `StackPanel x:Name="ServerToolsPanel"` con un encabezado «Herramientas del servidor (experimental)». Las casillas se generan desde el código — `SettingsWindow.xaml`
-- [ ] T4.6 Añadir `CheckBox x:Name="McpProxyBox"` y `CheckBox x:Name="McpProxyPrivateUrlsBox"`, ambos con `Click="ChatAgentOption_Click"` — `SettingsWindow.xaml`
-- [ ] T4.7 Añadir `TextBlock x:Name="ChatAgentWarningText"` (mismo estilo que `CustomArgsErrorText`, colapsado por defecto) — `SettingsWindow.xaml`
-- [ ] T4.8 Generar una casilla por cada entrada de `ChatAgentSettingsPresentation.ToolLabels` (`Tag` = id, `Click="ChatAgentOption_Click"`) dentro de `ServerToolsPanel` — `SettingsWindow.xaml.cs` (constructor o inicialización de la ventana)
-- [ ] T4.9 Escribir `UpdateChatAgentPanel()`, que aplica `ToolsAndProxyEnabled`, `PrivateUrlsEnabled` y `Warning` a los controles — `SettingsWindow.xaml.cs`
-- [ ] T4.10 Escribir `ChatAgentOption_Click`, que llama a `UpdateChatAgentPanel()` — `SettingsWindow.xaml.cs`
-- [ ] T4.11 Cargar los cuatro valores en las casillas y llamar a `UpdateChatAgentPanel()` — `SettingsWindow.xaml.cs` (bloque de carga junto a `CustomArgsBox.Text`)
-- [ ] T4.12 Guardar los cuatro valores — `SettingsWindow.xaml.cs` (bloque de guardado junto a `s.CacheTypeK`):
+- [x] T4.1 Pasar `EnableChatAgentMode`, `string.Join(",", ChatServerTools ?? [])` (un settings.json editado a mano puede traer `null`), `EnableMcpProxy` y `McpProxyAllowPrivateUrls` — `App.xaml.cs` (`App.BuildLaunchSettings`)
+- [x] T4.2 Añadir una `RowDefinition` «Chat agent mode» tras «Key/Value cache» — `SettingsWindow.xaml` (página Llama)
+- [x] T4.3 Renumerar a `Grid.Row` 5/6/7 las tarjetas «Custom serve arguments», «Model overrides» e «Installation folder» — `SettingsWindow.xaml`
+- [x] T4.4 Añadir en `Grid.Row="4"` (`Grid.ColumnSpan="2"`) la tarjeta con título, descripción y `CheckBox x:Name="ChatAgentModeBox"` (`Click="ChatAgentOption_Click"`) — `SettingsWindow.xaml`
+- [x] T4.5 Añadir dentro de la tarjeta `StackPanel x:Name="ServerToolsPanel"` con un encabezado «Herramientas del servidor (experimental)». Las casillas se generan desde el código — `SettingsWindow.xaml`
+- [x] T4.6 Añadir `CheckBox x:Name="McpProxyBox"` y `CheckBox x:Name="McpProxyPrivateUrlsBox"`, ambos con `Click="ChatAgentOption_Click"` — `SettingsWindow.xaml`
+- [x] T4.7 Añadir `TextBlock x:Name="ChatAgentWarningText"` (mismo estilo que `CustomArgsErrorText`, colapsado por defecto) — `SettingsWindow.xaml`
+- [x] T4.8 Generar una casilla por cada entrada de `ChatAgentSettingsPresentation.ToolLabels` (`Tag` = id, `Click="ChatAgentOption_Click"`) dentro de `ServerToolsPanel` — `SettingsWindow.xaml.cs` (constructor o inicialización de la ventana)
+- [x] T4.9 Escribir `UpdateChatAgentPanel()`, que aplica `ToolsAndProxyEnabled`, `PrivateUrlsEnabled` y `Warning` a los controles — `SettingsWindow.xaml.cs`
+- [x] T4.10 Escribir `ChatAgentOption_Click`, que llama a `UpdateChatAgentPanel()` — `SettingsWindow.xaml.cs`
+- [x] T4.11 Cargar los cuatro valores en las casillas y llamar a `UpdateChatAgentPanel()` — `SettingsWindow.xaml.cs` (bloque de carga junto a `CustomArgsBox.Text`)
+- [x] T4.12 Guardar los cuatro valores — `SettingsWindow.xaml.cs` (bloque de guardado junto a `s.CacheTypeK`):
   - `ChatServerTools` se asigna como lista nueva con los `Tag` marcados.
   - Comentario «launch flags, applied via the post-save restart».
 Verificar:
@@ -184,3 +184,6 @@ Hallazgos no bloqueantes de la revisión de T1:
 Hallazgos no bloqueantes de la revisión de T3:
 - `ChatAgentSettingsPresentation.Warning` muestra el aviso de CORS con `tools.Count > 0` sobre la lista sin filtrar; con ids desconocidos (settings.json editado a mano) avisaría sin que se emita `--tools`. T4 debe pasarle solo los `Tag` marcados.
 - `ToolLabels` se construye con `ToDictionary`; el orden de iteración de `Dictionary` no está garantizado (el test lo fija). Opción estricta: `OrderedDictionary<,>`.
+
+Fuera del alcance (revisión de T4):
+- `SettingsWindow.Save_Click` modifica `Settings.Current` antes de las validaciones que pueden salir con `return` (cancelar el aviso de exposición a la red, error en argumentos personalizados). Los cambios quedan en memoria sin guardar y el siguiente `BuildLaunchSettings` o `Settings.Save()` los aplica. Ya pasaba con `CacheTypeK`, `IdleUnloadSeconds`, etc. Arreglo: validar antes de asignar, o trabajar sobre una copia.
