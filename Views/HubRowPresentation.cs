@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace LlamaApp.Views;
 
 /// <summary>
@@ -14,14 +16,20 @@ public static class HubRowPresentation
     /// and above. Negative input renders as the raw number (the Hub doesn't
     /// send negatives; no reason to invent a format for them).
     /// </summary>
-    public static string FormatCount(long n) => n switch
+    public static string FormatCount(long n)
     {
-        >= 1_000_000_000 => $"{n / 1_000_000_000.0:0.#}B",
-        >= 1_000_000 => $"{n / 1_000_000.0:0.#}M",
-        >= 10_000 => $"{n / 1_000.0:0}K",
-        >= 1_000 => $"{n / 1_000.0:0.#}K",
-        _ => n.ToString(),
-    };
+        // Invariant on purpose (user decision): a fixed decimal point, matching
+        // the Hugging Face catalog, regardless of the Windows display language.
+        var c = CultureInfo.InvariantCulture;
+        return n switch
+        {
+            >= 1_000_000_000 => string.Create(c, $"{n / 1_000_000_000.0:0.#}B"),
+            >= 1_000_000 => string.Create(c, $"{n / 1_000_000.0:0.#}M"),
+            >= 10_000 => string.Create(c, $"{n / 1_000.0:0}K"),
+            >= 1_000 => string.Create(c, $"{n / 1_000.0:0.#}K"),
+            _ => n.ToString(c),
+        };
+    }
 
     /// <summary>
     /// The relative age of a repo's last update, for the row's metadata line —
