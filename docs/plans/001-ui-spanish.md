@@ -92,4 +92,4 @@ Depende de: T6 · Paralela con: —
 ## Pendientes
 
 - ~~Unificar `Alt+Space` / `Alt+Espacio`~~: decidido `Alt+Espacio` (2026-12-15), pasa a T4.3.
-- Detalle menor (revisión de T2): los `ArgumentException` traducidos de `LocalModelImport` y `UserModelOverrides` muestran en la interfaz el sufijo en inglés de .NET " (Parameter 'sourcePath')". Solo en casos raros; arreglarlo cambiaría el tipo de excepción que esperan los tests. Sin decidir.
+- ~~Detalle menor (revisión de T2)~~: los `ArgumentException` traducidos de `LocalModelImport` y `UserModelOverrides` muestran en la interfaz el sufijo en inglés de .NET " (Parameter 'sourcePath')". Solo en casos raros; arreglarlo cambiaría el tipo de excepción que esperan los tests. Decidido (2026-12-15): se deja como está; no es necesario quitarlo.
