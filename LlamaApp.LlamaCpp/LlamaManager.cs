@@ -494,6 +494,73 @@ public sealed class LlamaManager
     public string CacheTypeV { get; set; } = "f16";
 
     /// <summary>
+    /// Every server-side tool <c>llama serve --tools</c> accepts, in the order
+    /// of <c>llama serve --help</c> (verified against runtime b12970). Always
+    /// passed as an explicit list, never <c>all</c>: a runtime upgrade that
+    /// adds a tool must not silently enable it for users who opted into a
+    /// subset. Revisit when bumping <see cref="LlamaVersion.LLAMA_VERSION"/>.
+    /// No Mac counterpart: the macOS app has no equivalent setting.
+    /// </summary>
+    internal static readonly IReadOnlyList<string> SupportedServerTools =
+    [
+        "read_file",
+        "file_glob_search",
+        "grep_search",
+        "exec_shell_command",
+        "write_file",
+        "edit_file",
+        "get_info",
+    ];
+
+    /// <summary>
+    /// Normalizes a hand-edited or UI-built comma-separated tool list: splits
+    /// on commas, trims, drops anything not in <see cref="SupportedServerTools"/>
+    /// (including <c>all</c>, which would defeat the explicit-list rule) and
+    /// duplicates, and returns the survivors in canonical order — so two
+    /// equivalent lists never count as a launch-settings change. Returns
+    /// <c>""</c> when nothing valid remains.
+    /// </summary>
+    internal static string NormalizeServerTools(string? csv)
+    {
+        if (string.IsNullOrWhiteSpace(csv)) return "";
+        var requested = new HashSet<string>(
+            csv.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries),
+            StringComparer.Ordinal);
+        return string.Join(",", SupportedServerTools.Where(requested.Contains));
+    }
+
+    /// <summary>
+    /// Enables agent mode in the chat WebUI (<c>--ui-agent</c>: the Tools and
+    /// Agents tabs and browser-reachable MCP servers). Set by the caller from
+    /// Settings — kept here to avoid a circular project dependency. Only
+    /// affects servers the app launches: an adopted server keeps its own
+    /// flags, and a change takes effect on the next server start.
+    /// </summary>
+    public bool ChatAgentMode { get; set; }
+
+    /// <summary>
+    /// Comma-separated server-side tools for <c>--tools</c>, normalized by
+    /// <see cref="NormalizeServerTools"/>. Ignored unless
+    /// <see cref="ChatAgentMode"/> is on. Same launch-only scope as
+    /// <see cref="CacheTypeK"/>.
+    /// </summary>
+    public string? ServerTools { get; set; }
+
+    /// <summary>
+    /// Enables the experimental MCP CORS proxy (<c>--ui-mcp-proxy</c>).
+    /// Ignored unless <see cref="ChatAgentMode"/> is on. Same launch-only
+    /// scope as <see cref="CacheTypeK"/>.
+    /// </summary>
+    public bool McpProxy { get; set; }
+
+    /// <summary>
+    /// Lets the MCP proxy reach local and private addresses
+    /// (<c>--ui-mcp-proxy-allow-private-urls</c>). Only emitted together with
+    /// <see cref="McpProxy"/>; the flag has no effect without it.
+    /// </summary>
+    public bool McpProxyAllowPrivateUrls { get; set; }
+
+    /// <summary>
     /// Free-form extra <c>llama serve</c> arguments from the Settings page,
     /// tokenized at launch (<see cref="Common.ArgumentTokenizer.Tokenize"/>)
     /// and appended AFTER the built-in flags so they can override them.
@@ -900,7 +967,11 @@ public sealed class LlamaManager
         int MaxLoadedModels,
         string CacheTypeK,
         string CacheTypeV,
-        string? CustomServeArguments);
+        string? CustomServeArguments,
+        bool ChatAgentMode = false,
+        string? ServerTools = null,
+        bool McpProxy = false,
+        bool McpProxyAllowPrivateUrls = false);
 
     /// <summary>
     /// The endpoint part of a snapshot: a change here means the REST client
@@ -923,12 +994,17 @@ public sealed class LlamaManager
            || a.MaxLoadedModels != b.MaxLoadedModels
            || a.CacheTypeK != b.CacheTypeK
            || a.CacheTypeV != b.CacheTypeV
-           || a.CustomServeArguments != b.CustomServeArguments;
+           || a.CustomServeArguments != b.CustomServeArguments
+           || a.ChatAgentMode != b.ChatAgentMode
+           || NormalizeServerTools(a.ServerTools) != NormalizeServerTools(b.ServerTools)
+           || a.McpProxy != b.McpProxy
+           || a.McpProxyAllowPrivateUrls != b.McpProxyAllowPrivateUrls;
 
     /// <summary>The live values as a <see cref="LaunchSettings"/> snapshot.</summary>
     internal LaunchSettings CurrentLaunchSettings => new(
         ServerPort, ListenAddress, ApiKey, CacheDirectory, HuggingFaceToken,
-        IdleUnloadSeconds, MaxLoadedModels, CacheTypeK, CacheTypeV, CustomServeArguments);
+        IdleUnloadSeconds, MaxLoadedModels, CacheTypeK, CacheTypeV, CustomServeArguments,
+        ChatAgentMode, ServerTools, McpProxy, McpProxyAllowPrivateUrls);
 
     /// <summary>
     /// Applies a fresh settings snapshot (the user saved Settings while the
@@ -957,6 +1033,9 @@ public sealed class LlamaManager
                     ? next.ListenAddress
                     : Common.ListenAddresses.Localhost,
             ApiKey = string.IsNullOrWhiteSpace(next.ApiKey) ? null : next.ApiKey.Trim(),
+            // Canonical order, so the same set typed in another order is not
+            // a "change" that restarts the server.
+            ServerTools = NormalizeServerTools(next.ServerTools),
         };
 
         var current = CurrentLaunchSettings;
@@ -981,6 +1060,10 @@ public sealed class LlamaManager
         CacheTypeK = next.CacheTypeK;
         CacheTypeV = next.CacheTypeV;
         CustomServeArguments = next.CustomServeArguments;
+        ChatAgentMode = next.ChatAgentMode;
+        ServerTools = next.ServerTools;
+        McpProxy = next.McpProxy;
+        McpProxyAllowPrivateUrls = next.McpProxyAllowPrivateUrls;
         return true;
     }
 
@@ -1305,7 +1388,11 @@ public sealed class LlamaManager
         string? cacheTypeV,
         string? contextPresetPath,
         IReadOnlyList<string>? customArguments,
-        string? modelsDir = null)
+        string? modelsDir = null,
+        bool chatAgentMode = false,
+        string? serverTools = null,
+        bool mcpProxy = false,
+        bool mcpProxyAllowPrivateUrls = false)
     {
         // `serve` is the unified subcommand (replaces the old llama-server).
         // Router mode hosts the webui and serves requests even with no model
@@ -1376,6 +1463,35 @@ public sealed class LlamaManager
         {
             args.Add("--cache-type-v");
             args.Add(cacheTypeV);
+        }
+
+        // Chat agent mode. Everything is opt-in and nested under the main
+        // switch: with it off, tools and proxy are ignored so a stale
+        // sub-setting can never expose host tools on its own. --tools gets an
+        // explicit normalized list, never "all" (see SupportedServerTools).
+        // Deliberately never emitted: --agent (proxy + every tool at once) and
+        // --allow-unauthenticated-tools — a non-loopback bind already requires
+        // an API key (ServerAuth), and tools must not bypass that. --tools and
+        // --ui-mcp-proxy make llama.cpp restrict --cors-origins to localhost;
+        // a custom --cors-origins still wins because custom args come last.
+        if (chatAgentMode)
+        {
+            args.Add("--ui-agent");
+
+            var tools = NormalizeServerTools(serverTools);
+            if (tools.Length > 0)
+            {
+                args.Add("--tools");
+                args.Add(tools);
+            }
+
+            if (mcpProxy)
+            {
+                args.Add("--ui-mcp-proxy");
+                // No effect without the proxy, so never emitted alone.
+                if (mcpProxyAllowPrivateUrls)
+                    args.Add("--ui-mcp-proxy-allow-private-urls");
+            }
         }
 
         // Per-model context lengths (and spec-decoding types) are merged into
@@ -1628,7 +1744,8 @@ public sealed class LlamaManager
             foreach (var arg in BuildServeArguments(
                          ServerPort, ListenAddress, IdleUnloadSeconds, MaxLoadedModels,
                          CacheTypeK, CacheTypeV, contextPresetPath, customArguments,
-                         ManagedModelsDir))
+                         ManagedModelsDir,
+                         ChatAgentMode, ServerTools, McpProxy, McpProxyAllowPrivateUrls))
                 psi.ArgumentList.Add(arg);
 
             // Point the HF cache at the user-configured directory so the server
@@ -1668,6 +1785,11 @@ public sealed class LlamaManager
                 $" --models-max {Math.Max(0, MaxLoadedModels)} --models-memory-margin {ModelsMemoryMarginMb}" +
                 (!string.IsNullOrWhiteSpace(CacheTypeK) ? $" --cache-type-k {CacheTypeK}" : "") +
                 (!string.IsNullOrWhiteSpace(CacheTypeV) ? $" --cache-type-v {CacheTypeV}" : "") +
+                (ChatAgentMode ? " --ui-agent" : "") +
+                (ChatAgentMode && NormalizeServerTools(ServerTools) is { Length: > 0 } loggedTools
+                    ? $" --tools {loggedTools}" : "") +
+                (ChatAgentMode && McpProxy ? " --ui-mcp-proxy" : "") +
+                (ChatAgentMode && McpProxy && McpProxyAllowPrivateUrls ? " --ui-mcp-proxy-allow-private-urls" : "") +
                 customArgsText);
 
             var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
