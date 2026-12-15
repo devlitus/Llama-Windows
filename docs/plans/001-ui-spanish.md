@@ -52,6 +52,7 @@ Depende de: T1 · Paralela con: T2
 Objetivo: ningún texto visible en inglés en las ventanas.
 - [x] T4.1 Repasar `Text`, `Content`, `Header`, `PlaceholderText`, `Title` y tooltips en todos los `.xaml`.
 - [x] T4.2 Repasar textos asignados desde code-behind (`Views/MainWindow.xaml.cs`, `SettingsWindow.xaml.cs`, `Views/OverlayWindow.xaml.cs`, `TrayIconManager.cs`).
+- [ ] T4.3 Escribir el atajo como `Alt+Espacio` en la tarjeta del atajo (decisión del usuario, 2026-12-15: igual que las notificaciones de `App.xaml.cs`) — `SettingsWindow.xaml` (`Run Text="Alt+Space"`)
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` (compila la app).
 Resultado: auditoría sin cambios; todo el texto visible ya estaba en español (comprobado también por el coordinador).
 Commit: `feat(ui): translate remaining window text to Spanish`
@@ -88,4 +89,4 @@ Depende de: T6 · Paralela con: —
 
 ## Pendientes
 
-- Decisión del usuario: el atajo aparece como `Alt+Space` en `SettingsWindow.xaml` (`Run` de la tarjeta del atajo) y como `Alt+Espacio` en las notificaciones de `App.xaml.cs`. Elegir una forma y unificar (hallado en T4).
+- ~~Unificar `Alt+Space` / `Alt+Espacio`~~: decidido `Alt+Espacio` (2026-12-15), pasa a T4.3.
