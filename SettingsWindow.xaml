@@ -215,7 +215,7 @@
                                                    Opacity="0.6"
                                                    TextWrapping="WrapWholeWords">
                                             <Run Text="Pulsa" />
-                                            <Run Text="Alt+Space" FontWeight="SemiBold" />
+                                            <Run Text="Alt+Espacio" FontWeight="SemiBold" />
                                             <Run Text="en cualquier sitio para abrir el chat superpuesto con el modelo cargado. Pulsa Esc para cerrarlo." />
                                         </TextBlock>
                                     </StackPanel>
