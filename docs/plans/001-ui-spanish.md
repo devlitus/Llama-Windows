@@ -55,12 +55,14 @@ Objetivo: ningún texto visible en inglés en las ventanas.
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` (compila la app).
 Commit: `feat(ui): translate remaining window text to Spanish`
 
-### T5 — Decidir el formato numérico (usuario)
-Depende de: — · Paralela con: —
+### T5 — Formatear cantidades y tamaños con punto decimal (llama-dev)
+Depende de: — · Paralela con: T2, T4
 Objetivo: que `FormatCount`/`FormatBytes` den un resultado estable; hoy dependen de la cultura del sistema y 8 tests fallan en un Windows en español.
-- [ ] T5.1 Decidir si la UI en español muestra `1,2 GB` o `1.2 GB`.
-- [ ] T5.2 Aplicar la decisión en `Views/HubRowPresentation.cs` y `Views/DownloadProgressPresentation.cs` y fijar la cultura en sus tests.
-Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin esos 8 fallos.
+- [x] T5.1 Decisión del usuario (2026-12-15): la UI muestra `1.2 GB` / `1.2M`, con punto decimal, sea cual sea el idioma de Windows (como ya esperan los tests `*_Like_The_Catalog`).
+- [ ] T5.2 Formatear con `CultureInfo.InvariantCulture` en `HubRowPresentation.FormatCount` — `Views/HubRowPresentation.cs`
+- [ ] T5.3 Formatear con `CultureInfo.InvariantCulture` en `DownloadProgressPresentation.FormatBytes` — `Views/DownloadProgressPresentation.cs`
+- [ ] T5.4 Buscar otros formateos de números visibles con `:0.#`/`:F1` que dependan de la cultura y alinearlos.
+Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin esos 8 fallos, con los tests sin cambios (ya esperan punto).
 Commit: `fix(ui): format counts and sizes with a fixed culture`
 
 ### T6 — Reactivar los tests desactivados por la traducción (llama-dev)
