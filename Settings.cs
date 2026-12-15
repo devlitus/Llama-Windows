@@ -233,6 +233,39 @@ public sealed class Settings
     /// </summary>
     public List<string> ModelFolders { get; set; } = [];
 
+    /// <summary>
+    /// Opt-in for the chat WebUI's agent mode, handed to the server as
+    /// <c>--ui-agent</c> at launch. Off by default: agent mode lets the model
+    /// call server-side tools, so it must never switch on from an upgrade or a
+    /// runtime bump. A changed value takes effect via the post-save restart
+    /// (app-launched servers only).
+    /// </summary>
+    public bool EnableChatAgentMode { get; set; } = false;
+
+    /// <summary>
+    /// Ids of the server tools exposed to agent mode (<c>--tools</c>). Empty by
+    /// default: an explicit list, never <c>all</c>, so a newer runtime cannot
+    /// enable tools the user never saw. Filtered against the supported set at
+    /// launch, and the list is replaced wholesale on save, not mutated, so a
+    /// concurrent save serialization never sees a half-edited list.
+    /// </summary>
+    public List<string> ChatServerTools { get; set; } = [];
+
+    /// <summary>
+    /// Opt-in for the server's MCP CORS proxy (<c>--ui-mcp-proxy</c>), which
+    /// lets the chat WebUI reach MCP servers that block browser origins. Only
+    /// meaningful with <see cref="EnableChatAgentMode"/>.
+    /// </summary>
+    public bool EnableMcpProxy { get; set; } = false;
+
+    /// <summary>
+    /// Lets the MCP proxy reach private/loopback addresses
+    /// (<c>--ui-mcp-proxy-allow-private-urls</c>). Off by default because it
+    /// turns the proxy into a route to the local network; only honored
+    /// together with <see cref="EnableMcpProxy"/>.
+    /// </summary>
+    public bool McpProxyAllowPrivateUrls { get; set; } = false;
+
     private static Settings Load()
     {
         try
