@@ -1,7 +1,7 @@
 # Modo agente en el chat: herramientas, agentes y MCP
 
 - **Tipo:** feat(settings)
-- **Estado:** en curso
+- **Estado:** terminado
 - **Rama:** `feat/003-chat-mcp-toggle`
 
 ## Contexto
@@ -153,12 +153,12 @@ Commit: `feat(settings): add the chat agent mode card with server tools and MCP 
 
 ### T5 — Verificar y entregar (Claude)
 Depende de: T4 · Paralela con: —
-- [ ] T5.1 Ejecutar `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release` sin fallos nuevos
-- [ ] T5.2 Ejecutar `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin fallos nuevos
-- [ ] T5.3 Compilar `-r win-x64 -p:Platform=x64` y `-r win-arm64 -p:Platform=ARM64`
-- [ ] T5.4 Comprobar a mano que, en modo router, una herramienta del servidor (`read_file`) funciona desde el chat y pide confirmación
-- [ ] T5.5 Comprobar a mano que `--ui-agent` junto con `--tools` arranca sin error
-- [ ] T5.6 Revisar con `llama-reviewer` y abrir la PR en `devlitus/Llama-Windows` (con la aprobación del usuario)
+- [x] T5.1 Ejecutar `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release` sin fallos nuevos
+- [x] T5.2 Ejecutar `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin fallos nuevos
+- [x] T5.3 Compilar `-r win-x64 -p:Platform=x64` y `-r win-arm64 -p:Platform=ARM64`
+- [x] T5.4 Comprobar a mano que, en modo router, una herramienta del servidor (`read_file`) funciona desde el chat y pide confirmación (comprobado por el usuario en la app el 2026-12-15)
+- [x] T5.5 Comprobar a mano que `--ui-agent` junto con `--tools` arranca sin error (comprobado por el usuario en la app el 2026-12-15)
+- [x] T5.6 Revisar con `llama-reviewer` y abrir la PR en `devlitus/Llama-Windows` (con la aprobación del usuario)
 
 ## Riesgos
 - **Seguridad de las herramientas del servidor:**
