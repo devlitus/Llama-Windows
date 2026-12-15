@@ -1,0 +1,83 @@
+# Traducción de la interfaz al español
+
+- **Tipo:** feat(ui)
+- **Estado:** en curso
+- **Rama:** `feat/001-ui-spanish`
+
+## Contexto
+
+La interfaz se traduce con textos en español escritos directamente en el código
+(no hay recursos `.resw`). Ya están traducidos (commit `4ff4f9a`): notificaciones
+de `App.xaml.cs`, los `Views/*Presentation.cs`, la mayoría de XAML,
+`Package.appxmanifest`, los fallos de arranque e instalación del servidor, los
+mensajes de descarga y los clasificadores de fallos.
+
+**No se traduce:** logs (`Log.*`), claves del INI y JSON, patrones que leen la
+salida de llama.cpp (`ServerLaunch.IsBindFailure`, `FitParamsQuery`,
+`Devices.Header`), excepciones internas que el usuario no ve (p. ej. "must be
+created on the UI thread") y `LlamaManager.StreamChatAsync` (no lo usa ninguna
+pantalla).
+
+## Tareas
+
+### T1 — Medir el punto de partida (Claude)
+Depende de: — · Paralela con: —
+- [x] T1.1 Compilar y ejecutar `LlamaApp.LlamaCpp.Tests`: 1123 OK, 0 fallos, 12 omitidos.
+- [x] T1.2 Ejecutar `LlamaApp.Tests`: 510 OK, 8 fallos, 79 omitidos; la app compila.
+- [x] T1.3 Inventariar los textos en inglés que quedan en C#.
+
+### T2 — Traducir los mensajes del núcleo visibles para el usuario (llama-dev)
+Depende de: T1 · Paralela con: T4
+Objetivo: que ningún mensaje que llega a la interfaz desde las librerías siga en inglés.
+- [x] T2.1 `LlamaManager.FormatStartFailureMessage` y "Last server output" — `LlamaApp.LlamaCpp/LlamaManager.cs`
+- [x] T2.2 Errores de instalación (`InstallAsync`, `DownloadAndRunInstallerAsync`) — `LlamaApp.LlamaCpp/LlamaManager.cs`
+- [x] T2.3 Mensajes de descarga "Server is not running" y "Server rejected the request" — `LlamaApp.LlamaCpp/LlamaManager.cs` (`DownloadModelAsync`)
+- [ ] T2.4 Errores de `LocalModelImport.Import` (llegan a la notificación "No se ha podido abrir…" vía `ex.Message` en `App.xaml.cs`) — `LlamaApp.LlamaCpp/LocalModelImport.cs`
+- [ ] T2.5 Detalles de `MemoryFit`: confirmar si llegan a la interfaz y, si es así, traducirlos — `LlamaApp.LlamaCpp/MemoryFit.cs`
+- [ ] T2.6 `OverlayPromptInjection.ComposerPlaceholder` ("Ask anything...") y su test — `Views/OverlayPromptInjection.cs`, `LlamaApp.Tests/OverlayPromptInjectionTests.cs`
+- [ ] T2.7 Revisar los mensajes de `UserModelOverrides` y `InstallScriptIntegrity.Describe` que llegan a la interfaz y traducirlos — `LlamaApp.LlamaCpp/UserModelOverrides.cs`, `LlamaApp.Common/InstallScriptIntegrity.cs`
+Verificar: `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release` sin fallos nuevos.
+Commit: `feat(ui): translate remaining core messages to Spanish`
+
+### T3 — Mantener las cadenas emparejadas (llama-dev)
+Depende de: T2 · Paralela con: —
+Objetivo: que ninguna clasificación por texto se rompa con la traducción.
+- [x] T3.1 `DownloadFailureClassifier.ServerNotRunningPatterns` reconoce el mensaje en español y conserva el inglés — `LlamaApp.Common/DownloadFailureClassifier.cs`
+- [ ] T3.2 Buscar otros clasificadores o comparaciones de texto (`HubSearchFailureClassifier`, `Contains`/`StartsWith` sobre mensajes) que dependan de un mensaje traducido.
+Verificar: `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release`.
+Commit: `fix(ui): keep message classifiers in step with the Spanish text`
+
+### T4 — Traducir lo que queda en XAML y code-behind (llama-dev)
+Depende de: T1 · Paralela con: T2
+Objetivo: ningún texto visible en inglés en las ventanas.
+- [ ] T4.1 Repasar `Text`, `Content`, `Header`, `PlaceholderText`, `Title` y tooltips en todos los `.xaml`.
+- [ ] T4.2 Repasar textos asignados desde code-behind (`Views/MainWindow.xaml.cs`, `SettingsWindow.xaml.cs`, `Views/OverlayWindow.xaml.cs`, `TrayIconManager.cs`).
+Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` (compila la app).
+Commit: `feat(ui): translate remaining window text to Spanish`
+
+### T5 — Decidir el formato numérico (usuario)
+Depende de: — · Paralela con: —
+Objetivo: que `FormatCount`/`FormatBytes` den un resultado estable; hoy dependen de la cultura del sistema y 8 tests fallan en un Windows en español.
+- [ ] T5.1 Decidir si la UI en español muestra `1,2 GB` o `1.2 GB`.
+- [ ] T5.2 Aplicar la decisión en `Views/HubRowPresentation.cs` y `Views/DownloadProgressPresentation.cs` y fijar la cultura en sus tests.
+Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin esos 8 fallos.
+Commit: `fix(ui): format counts and sizes with a fixed culture`
+
+### T6 — Reactivar los tests desactivados por la traducción (llama-dev)
+Depende de: T2, T3, T4, T5 · Paralela con: —
+Objetivo: ningún `Skip = "Pendiente: el texto esperado está en inglés…"`.
+- [ ] T6.1 Quitar los `Skip` de traducción de `LlamaApp.LlamaCpp.Tests` y poner el texto esperado en español.
+- [ ] T6.2 Quitar los `Skip` de traducción de `LlamaApp.Tests` y poner el texto esperado en español.
+Verificar: las dos suites sin fallos y sin `Skip` de traducción (`grep -rn "Pendiente: el texto esperado" LlamaApp*Tests` vacío).
+Commit: `test(ui): re-enable tests with Spanish expectations`
+
+### T7 — Verificar y entregar (Claude)
+Depende de: T6 · Paralela con: —
+- [ ] T7.1 Ejecutar las dos suites sin fallos ni `Skip` de traducción.
+- [ ] T7.2 Compilar x64 y ARM64.
+- [ ] T7.3 Revisión de toda la rama con `llama-reviewer` y PR a `devlitus/Llama-Windows` (con aprobación del usuario).
+
+## Riesgos
+
+- Mensajes que vienen de .NET o de llama.cpp (`ex.Message` de `HttpRequestException`, salida del servidor) seguirán en inglés u otro idioma: no se traducen.
+- Cambiar un texto que se compara en otro sitio rompe la clasificación sin avisar; por eso T3.2.
