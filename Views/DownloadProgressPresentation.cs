@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace LlamaApp.Views
 {
     /// <summary>
@@ -16,11 +18,14 @@ namespace LlamaApp.Views
         /// </summary>
         public static string FormatBytes(double bytes)
         {
-            if (bytes >= 1_000_000_000_000) return $"{bytes / 1_000_000_000_000.0:0.#} TB";
-            if (bytes >= 1_000_000_000) return $"{bytes / 1_000_000_000.0:0.#} GB";
-            if (bytes >= 1_000_000) return $"{bytes / 1_000_000.0:0} MB";
-            if (bytes >= 1_000) return $"{bytes / 1_000.0:0} KB";
-            return $"{(long)bytes} B";
+            // Invariant on purpose (user decision): a fixed decimal point, matching
+            // the Hugging Face catalog, regardless of the Windows display language.
+            var c = CultureInfo.InvariantCulture;
+            if (bytes >= 1_000_000_000_000) return string.Create(c, $"{bytes / 1_000_000_000_000.0:0.#} TB");
+            if (bytes >= 1_000_000_000) return string.Create(c, $"{bytes / 1_000_000_000.0:0.#} GB");
+            if (bytes >= 1_000_000) return string.Create(c, $"{bytes / 1_000_000.0:0} MB");
+            if (bytes >= 1_000) return string.Create(c, $"{bytes / 1_000.0:0} KB");
+            return string.Create(c, $"{(long)bytes} B");
         }
 
         /// <summary>
