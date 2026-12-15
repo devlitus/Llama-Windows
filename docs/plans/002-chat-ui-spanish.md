@@ -38,19 +38,19 @@ Del Mac no hay código en este repo para comparar. Por lo que dicen los comentar
 Depende de: — · Paralela con: —
 Objetivo: un script, probado con tests, que traduce solo la página Settings y sus portales, con un diccionario cerrado y aprobado.
 - [x] T1.1 Que el usuario apruebe el anexo (inglés → español) y el criterio de la pregunta 2 (coordinador)
-- [ ] T1.2 Registrar `Dictionary<string, string>` en el contexto JSON — `Views/ViewsJsonContext.cs` (`ViewsJsonContext`)
-- [ ] T1.3 Crear la clase con el diccionario aprobado y un comentario que diga que el inventario es de la web UI `b12970` y que hay que repasarlo al subir `LlamaVersion.LLAMA_VERSION` — `Views/WebUiSettingsTranslation.cs` (`WebUiSettingsTranslation.Strings`)
-- [ ] T1.4 Añadir las plantillas con un argumento: `Reset {0} to default` → `Restablecer {0}`, `{0} tools` → `Herramientas de {0}`, `Default ({0})` → `Predeterminado ({0})`. El argumento también se traduce si está en `Strings` — `Views/WebUiSettingsTranslation.cs` (`WebUiSettingsTranslation.Templates`)
-- [ ] T1.5 Escribir `BuildScript()` — `Views/WebUiSettingsTranslation.cs` (`WebUiSettingsTranslation.BuildScript`):
+- [x] T1.2 Registrar `Dictionary<string, string>` en el contexto JSON — `Views/ViewsJsonContext.cs` (`ViewsJsonContext`)
+- [x] T1.3 Crear la clase con el diccionario aprobado y un comentario que diga que el inventario es de la web UI `b12970` y que hay que repasarlo al subir `LlamaVersion.LLAMA_VERSION` — `Views/WebUiSettingsTranslation.cs` (`WebUiSettingsTranslation.Strings`)
+- [x] T1.4 Añadir las plantillas con un argumento: `Reset {0} to default` → `Restablecer {0}`, `{0} tools` → `Herramientas de {0}`, `Default ({0})` → `Predeterminado ({0})`. El argumento también se traduce si está en `Strings` — `Views/WebUiSettingsTranslation.cs` (`WebUiSettingsTranslation.Templates`)
+- [x] T1.5 Escribir `BuildScript()` — `Views/WebUiSettingsTranslation.cs` (`WebUiSettingsTranslation.BuildScript`):
   - Incrusta `Strings` y `Templates` serializados con `ViewsJsonContext`, sin reflexión.
   - Tras `DOMContentLoaded`, instala un `MutationObserver` sobre `documentElement` (`childList`, `subtree`, `characterData`, `attributeFilter: placeholder/title/aria-label`), agrupando los cambios en un solo pase con `requestAnimationFrame`.
   - En cada pase, si no existe `div[class*="--settings-tabs-top"]` no hace nada. Si existe, recorre esa raíz y los portales `[data-slot="select-content"]`, `[data-slot="alert-dialog-content"]` y `[data-slot="tooltip-content"]`.
   - Sustituye los nodos de texto y esos atributos cuyo texto recortado coincide, conservando los espacios de los extremos.
   - Ignora `textarea`, `input` (su valor), `[contenteditable]`, `code` y `pre`.
-- [ ] T1.6 Test: `BuildScript()` incrusta el diccionario como JSON válido y escapado (comillas, `</script>`, saltos de línea) — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
-- [ ] T1.7 Test: el script solo actúa bajo la raíz `--settings-tabs-top` y los tres portales, y excluye `textarea`/`contenteditable`/`code` — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
-- [ ] T1.8 Test: `Strings` no contiene textos fuera de alcance (`OverlayPromptInjection.ComposerPlaceholder`, "New chat") y ninguna traducción está vacía ni es igual a su clave — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
-- [ ] T1.9 Test: cada plantilla de `Templates` tiene exactamente un `{0}` en el texto de origen y en el de destino — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
+- [x] T1.6 Test: `BuildScript()` incrusta el diccionario como JSON válido y escapado (comillas, `</script>`, saltos de línea) — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
+- [x] T1.7 Test: el script solo actúa bajo la raíz `--settings-tabs-top` y los tres portales, y excluye `textarea`/`contenteditable`/`code` — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
+- [x] T1.8 Test: `Strings` no contiene textos fuera de alcance (`OverlayPromptInjection.ComposerPlaceholder`, "New chat") y ninguna traducción está vacía ni es igual a su clave — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
+- [x] T1.9 Test: cada plantilla de `Templates` tiene exactamente un `{0}` en el texto de origen y en el de destino — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release --filter "FullyQualifiedName~WebUiSettingsTranslationTests"`
 Commit: `feat(ui): add a Spanish translation script for the chat WebUI settings page`
 
@@ -348,3 +348,10 @@ No se incluyen las ayudas de los campos internos (`standaloneField:!1`), que no 
 | Custom JSON parameters to send to the API. Must be valid JSON format. | Parámetros JSON personalizados que se envían a la API. Debe ser JSON válido. |
 | Custom CSS | CSS personalizado |
 | CSS injected into the page at runtime. Set it here, or ship it server side via the --ui-config customCss field. | CSS que se inyecta en la página. Configúralo aquí o desde el servidor con el campo customCss de --ui-config. |
+
+## Pendientes
+
+Hallazgos no bloqueantes de la revisión de T1:
+- El test de escapado añade claves al diccionario estático `WebUiSettingsTranslation.Strings` y las quita en un `finally`. Hoy es seguro, pero conviene exponer `Strings`/`Templates` como de solo lectura y añadir una sobrecarga `BuildScript(strings, templates)` para los tests.
+- La plantilla `{0} tools` (`^(.+) tools$`) podría traducir un texto de terceros que acabe en " tools" (p. ej. la descripción de una herramienta MCP) dentro de la página Settings. No se ha confirmado que ocurra; se podría limitar el argumento a una palabra (`(\S+)`).
+- `Strings_TranslationsAreNotKeys` no comprueba que ninguna traducción encaje con una plantilla (la otra vía por la que el observador podría entrar en bucle).

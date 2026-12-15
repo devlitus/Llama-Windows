@@ -11,6 +11,11 @@ namespace LlamaApp.Views;
 /// scripts is also trim-safe — see <c>OverlayPromptInjection.JsonString</c>.)
 /// </summary>
 [JsonSerializable(typeof(ApiRequestPresentation.CurlRequest), TypeInfoPropertyName = "CurlRequest")]
+// Used by WebUiSettingsTranslation.BuildScript to embed the dictionaries and
+// selectors in the injected script without reflection.
+[JsonSerializable(typeof(Dictionary<string, string>), TypeInfoPropertyName = "DictionaryStringString")]
+[JsonSerializable(typeof(string[]), TypeInfoPropertyName = "StringArray")]
+[JsonSerializable(typeof(string), TypeInfoPropertyName = "String")]
 internal partial class ViewsJsonContext : JsonSerializerContext
 {
 }
