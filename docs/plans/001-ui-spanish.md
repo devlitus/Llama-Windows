@@ -50,9 +50,10 @@ Commit: `fix(ui): keep message classifiers in step with the Spanish text`
 ### T4 — Traducir lo que queda en XAML y code-behind (llama-dev)
 Depende de: T1 · Paralela con: T2
 Objetivo: ningún texto visible en inglés en las ventanas.
-- [ ] T4.1 Repasar `Text`, `Content`, `Header`, `PlaceholderText`, `Title` y tooltips en todos los `.xaml`.
-- [ ] T4.2 Repasar textos asignados desde code-behind (`Views/MainWindow.xaml.cs`, `SettingsWindow.xaml.cs`, `Views/OverlayWindow.xaml.cs`, `TrayIconManager.cs`).
+- [x] T4.1 Repasar `Text`, `Content`, `Header`, `PlaceholderText`, `Title` y tooltips en todos los `.xaml`.
+- [x] T4.2 Repasar textos asignados desde code-behind (`Views/MainWindow.xaml.cs`, `SettingsWindow.xaml.cs`, `Views/OverlayWindow.xaml.cs`, `TrayIconManager.cs`).
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` (compila la app).
+Resultado: auditoría sin cambios; todo el texto visible ya estaba en español (comprobado también por el coordinador).
 Commit: `feat(ui): translate remaining window text to Spanish`
 
 ### T5 — Formatear cantidades y tamaños con punto decimal (llama-dev)
@@ -62,6 +63,7 @@ Objetivo: que `FormatCount`/`FormatBytes` den un resultado estable; hoy dependen
 - [ ] T5.2 Formatear con `CultureInfo.InvariantCulture` en `HubRowPresentation.FormatCount` — `Views/HubRowPresentation.cs`
 - [ ] T5.3 Formatear con `CultureInfo.InvariantCulture` en `DownloadProgressPresentation.FormatBytes` — `Views/DownloadProgressPresentation.cs`
 - [ ] T5.4 Buscar otros formateos de números visibles con `:0.#`/`:F1` que dependan de la cultura y alinearlos.
+- [ ] T5.5 Formatear con `CultureInfo.InvariantCulture` el espacio libre del aviso "sin espacio" (hallado en T5.4; fuera de los archivos de T5 mientras T2/T4 trabajaban en paralelo) — `Views/MainWindow.xaml.cs` (`ShowInsufficientSpaceFlyout`)
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin esos 8 fallos, con los tests sin cambios (ya esperan punto).
 Commit: `fix(ui): format counts and sizes with a fixed culture`
 
@@ -83,3 +85,7 @@ Depende de: T6 · Paralela con: —
 
 - Mensajes que vienen de .NET o de llama.cpp (`ex.Message` de `HttpRequestException`, salida del servidor) seguirán en inglés u otro idioma: no se traducen.
 - Cambiar un texto que se compara en otro sitio rompe la clasificación sin avisar; por eso T3.2.
+
+## Pendientes
+
+- Decisión del usuario: el atajo aparece como `Alt+Space` en `SettingsWindow.xaml` (`Run` de la tarjeta del atajo) y como `Alt+Espacio` en las notificaciones de `App.xaml.cs`. Elegir una forma y unificar (hallado en T4).
