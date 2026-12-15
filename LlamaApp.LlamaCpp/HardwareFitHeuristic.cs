@@ -167,7 +167,7 @@ public static class HardwareFitHeuristic
                 Level = HardwareFitLevel.Might,
                 BudgetBytes = budget,
                 Devices = devices,
-                Note = "Might fit: the catalog doesn't say how big this one is.",
+                Note = "Podría caber: el catálogo no indica el tamaño de este modelo.",
             };
         }
 
@@ -179,8 +179,8 @@ public static class HardwareFitHeuristic
                 RequiredBytes = estimate.TotalBytes,
                 BudgetBytes = budget,
                 Devices = devices,
-                Note = "Might fit: GPU availability couldn't be checked yet, " +
-                       "so memory use and performance are not yet known.",
+                Note = "Podría caber: aún no se ha podido comprobar la GPU, " +
+                       "así que todavía no se conocen el uso de memoria ni el rendimiento.",
             };
         }
 
@@ -193,7 +193,7 @@ public static class HardwareFitHeuristic
                 Level = HardwareFitLevel.Might,
                 RequiredBytes = estimate.TotalBytes,
                 Devices = devices,
-                Note = "Might fit: this machine's free memory couldn't be measured.",
+                Note = "Podría caber: no se ha podido medir la memoria libre de este equipo.",
             };
         }
 
@@ -203,19 +203,19 @@ public static class HardwareFitHeuristic
         if (level == HardwareFitLevel.Fit)
         {
             var where = devices.Count > 0 && required <= vram
-                ? $"runs fully in {MemoryFit.FormatBytes(vram)} of GPU memory"
+                ? $"se ejecuta entero en {MemoryFit.FormatBytes(vram)} de memoria de GPU"
                 : devices.Count > 0
-                    ? "runs split across GPU memory and system RAM; " +
-                      "loading and responses may be slower than with full GPU offload"
-                    : "runs in system memory; loading and responses may be slow " +
-                      "without GPU acceleration";
+                    ? "se reparte entre la memoria de GPU y la RAM del sistema; " +
+                      "la carga y las respuestas pueden ser más lentas que con todo en la GPU"
+                    : "se ejecuta en la memoria del sistema; sin aceleración GPU " +
+                      "la carga y las respuestas pueden ser lentas";
             return new HardwareFitVerdict
             {
                 Level = HardwareFitLevel.Fit,
                 RequiredBytes = required,
                 BudgetBytes = budget,
                 Devices = devices,
-                Note = $"Fits: needs about {MemoryFit.FormatBytes(required)}, {where}.",
+                Note = $"Cabe: necesita unos {MemoryFit.FormatBytes(required)} y {where}.",
             };
         }
 
@@ -223,7 +223,7 @@ public static class HardwareFitHeuristic
         {
             var tight = required <= budget;
             var performanceNote = required > vram
-                ? " If it runs using system memory, loading and responses may be slow."
+                ? " Si usa la memoria del sistema, la carga y las respuestas pueden ser lentas."
                 : "";
             return new HardwareFitVerdict
             {
@@ -232,11 +232,11 @@ public static class HardwareFitHeuristic
                 BudgetBytes = budget,
                 Devices = devices,
                 Note = (tight
-                    ? $"Tight fit: needs about {MemoryFit.FormatBytes(required)}, " +
-                      $"only {MemoryFit.FormatBytes(budget)} usable — little headroom for longer chats."
-                    : $"Might fit: needs about {MemoryFit.FormatBytes(required)}, " +
-                      $"only {MemoryFit.FormatBytes(budget)} usable — a smaller version or " +
-                      "closing other apps may make it fit.") + performanceNote,
+                    ? $"Cabe justo: necesita unos {MemoryFit.FormatBytes(required)} y solo hay " +
+                      $"{MemoryFit.FormatBytes(budget)} disponibles; poco margen para conversaciones largas."
+                    : $"Podría caber: necesita unos {MemoryFit.FormatBytes(required)} y solo hay " +
+                      $"{MemoryFit.FormatBytes(budget)} disponibles; con una versión más pequeña " +
+                      "o cerrando otras apps podría caber.") + performanceNote,
             };
         }
 
@@ -246,8 +246,8 @@ public static class HardwareFitHeuristic
             RequiredBytes = required,
             BudgetBytes = budget,
             Devices = devices,
-            Note = $"Won't fit: needs about {MemoryFit.FormatBytes(required)}, " +
-                   $"but only {MemoryFit.FormatBytes(budget)} is usable on this machine.",
+            Note = $"No cabe: necesita unos {MemoryFit.FormatBytes(required)}, " +
+                   $"pero en este equipo solo hay {MemoryFit.FormatBytes(budget)} disponibles.",
         };
     }
 }

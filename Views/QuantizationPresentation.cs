@@ -24,11 +24,11 @@ namespace LlamaApp.Views
 
             // I-quants: smallest, most aggressive compression.
             if (q.StartsWith("IQ", StringComparison.OrdinalIgnoreCase))
-                return "Compact";
+                return "Compacta";
 
             // MXFP4 (OpenAI's ~4.5-bit format) sits with the Q4s.
             if (q.StartsWith("mxfp", StringComparison.OrdinalIgnoreCase))
-                return "Balanced";
+                return "Equilibrada";
 
             // Legacy Q-quants: the first digit is the weight bit-width class.
             if (q.Length >= 2 && (q[0] == 'Q' || q[0] == 'q') && char.IsDigit(q[1]))
@@ -37,13 +37,13 @@ namespace LlamaApp.Views
                 {
                     case '2':
                     case '3':
-                        return "Compact";
+                        return "Compacta";
                     case '4':
-                        return "Balanced";
+                        return "Equilibrada";
                     case '5':
                     case '6':
                     case '8':
-                        return "Higher quality";
+                        return "Más calidad";
                 }
             }
 
@@ -51,7 +51,7 @@ namespace LlamaApp.Views
             if (q.StartsWith("F16", StringComparison.OrdinalIgnoreCase) ||
                 q.StartsWith("BF16", StringComparison.OrdinalIgnoreCase) ||
                 q.StartsWith("F32", StringComparison.OrdinalIgnoreCase))
-                return "Higher quality";
+                return "Más calidad";
 
             return quant;
         }

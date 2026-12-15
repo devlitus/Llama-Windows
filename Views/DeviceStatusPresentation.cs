@@ -50,12 +50,12 @@ namespace LlamaApp.Views
 
             if (accelerators.Count > 0)
                 return new Description(IndicatorKind.Gpu, accelerators.Count == 1
-                    ? $"GPU acceleration available: {DescribeDeviceList(accelerators)}"
-                    : $"GPU acceleration available on {accelerators.Count} devices: {DescribeDeviceList(accelerators)}");
+                    ? $"Aceleración GPU disponible: {DescribeDeviceList(accelerators)}"
+                    : $"Aceleración GPU disponible en {accelerators.Count} dispositivos: {DescribeDeviceList(accelerators)}");
 
             if (probeSucceeded)
                 return new Description(IndicatorKind.Cpu,
-                    "No accelerator detected — models run on the CPU");
+                    "No se ha detectado ningún acelerador: los modelos se ejecutan en la CPU");
 
             return new Description(IndicatorKind.None, "");
         }
@@ -69,6 +69,6 @@ namespace LlamaApp.Views
         /// </summary>
         public static string DescribeDeviceList(IReadOnlyList<LlamaDevice> devices)
             => string.Join(", ", devices.Select(d =>
-                $"{d.Name} ({MemoryFit.FormatBytes(d.FreeBytes)} free)"));
+                $"{d.Name} ({MemoryFit.FormatBytes(d.FreeBytes)} libres)"));
     }
 }

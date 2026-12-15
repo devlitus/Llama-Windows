@@ -73,7 +73,7 @@ namespace LlamaApp.Views
     {
         public override ModelListItemKind Kind => ModelListItemKind.BrowseSeparator;
 
-        public override string ToString() => "Browse more";
+        public override string ToString() => "Ver más";
     }
 
     /// <summary>A catalog model family row — wraps a <see cref="ModelFamilyViewModel"/>.</summary>

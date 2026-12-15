@@ -76,7 +76,7 @@ public static class StartupHelper
             link.SetWorkingDirectory(Path.GetDirectoryName(targetExe) ?? "");
             link.SetShowCmd(1); // SW_SHOWNORMAL
             link.SetIconLocation(targetExe, 0);
-            link.SetDescription("Launch Llama on sign-in");
+            link.SetDescription("Abrir Llama al iniciar sesión");
             ((IPersistFile)link).Save(shortcutPath, fRemember: true);
         }
         finally

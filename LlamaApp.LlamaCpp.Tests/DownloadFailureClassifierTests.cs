@@ -113,10 +113,14 @@ public class DownloadFailureClassifierTests
         => Assert.Equal(DownloadFailureKind.NotFound,
             DownloadFailureClassifier.Classify(null, detail, null).Kind);
 
-    [Fact]
-    public void Server_Not_Running_Wording_Maps_To_ServerNotRunning()
+    // The Spanish line is LlamaManager.DownloadModelAsync's own pre-flight
+    // message; the English one is the same condition worded by llama.cpp.
+    [Theory]
+    [InlineData("El servidor llama no está en marcha")]
+    [InlineData("Server is not running")]
+    public void Server_Not_Running_Wording_Maps_To_ServerNotRunning(string detail)
         => Assert.Equal(DownloadFailureKind.ServerNotRunning,
-            DownloadFailureClassifier.Classify(null, "Server is not running", null).Kind);
+            DownloadFailureClassifier.Classify(null, detail, null).Kind);
 
     // ----- Exception-type input --------------------------------------------
 

@@ -109,17 +109,17 @@ public sealed class ContextLengthOption : INotifyPropertyChanged
         get
         {
             if (!IsSupported)
-                return $"This model supports up to {FormatTokenCount(MaxContextTokens)} of context";
+                return $"Este modelo admite hasta {FormatTokenCount(MaxContextTokens)} de contexto";
             var hasEstimate = EstimatedMemoryBytes > 0;
             return FitLevel switch
             {
                 HardwareFitLevel.NoWay => hasEstimate
-                    ? $"Model requires at least {EstimatedMemoryDisplay} of memory"
-                    : "Won't fit in this machine's memory",
+                    ? $"El modelo necesita al menos {EstimatedMemoryDisplay} de memoria"
+                    : "No cabe en la memoria de este equipo",
                 HardwareFitLevel.Might => hasEstimate
-                    ? $"Might not fit: requires {EstimatedMemoryDisplay} of memory"
-                    : "Memory requirement unknown — might fit",
-                _ => hasEstimate ? $"Requires {EstimatedMemoryDisplay} of memory" : "",
+                    ? $"Puede que no quepa: necesita {EstimatedMemoryDisplay} de memoria"
+                    : "Memoria necesaria desconocida; podría caber",
+                _ => hasEstimate ? $"Necesita {EstimatedMemoryDisplay} de memoria" : "",
             };
         }
     }

@@ -85,6 +85,6 @@ public static class ArgumentTokenizer
             into.Append(c);
         }
 
-        throw new FormatException($"Unterminated {quote} quote in the argument list.");
+        throw new FormatException($"Falta cerrar una comilla {quote} en la lista de argumentos.");
     }
 }

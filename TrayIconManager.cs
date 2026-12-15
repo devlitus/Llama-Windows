@@ -230,9 +230,9 @@ internal sealed class TrayIconManager : IDisposable
     private PopupMenu BuildContextMenu()
     {
         var menu = new PopupMenu();
-        menu.Items.Add(new PopupMenuItem("Open", (_, _) => Enqueue(() => _window.ShowAsFlyout(CursorPoint))));
+        menu.Items.Add(new PopupMenuItem("Abrir", (_, _) => Enqueue(() => _window.ShowAsFlyout(CursorPoint))));
         menu.Items.Add(new PopupMenuItem("Chat", (_, _) => Enqueue(() => (App.Current as App)?.SummonChatOverlay())));
-        menu.Items.Add(new PopupMenuItem("Settings", (_, _) => Enqueue(() => _window.OpenSettings())));
+        menu.Items.Add(new PopupMenuItem("Configuración", (_, _) => Enqueue(() => _window.OpenSettings())));
         menu.Items.Add(new PopupMenuSeparator());
 
         // Live server toggle: rebuilding the menu on every right-click means
@@ -240,7 +240,7 @@ internal sealed class TrayIconManager : IDisposable
         var llama = Llama.LlamaManager.Shared;
         var running = llama.ServerStatus == Llama.LlamaManager.ServerState.Running;
         menu.Items.Add(new PopupMenuItem(
-            running ? "Stop server" : "Start server",
+            running ? "Detener servidor" : "Iniciar servidor",
             (_, _) => Enqueue(() =>
             {
                 // Stop only ever kills a managed server (StopServer leaves
@@ -252,7 +252,7 @@ internal sealed class TrayIconManager : IDisposable
             })));
 
         menu.Items.Add(new PopupMenuSeparator());
-        menu.Items.Add(new PopupMenuItem("Exit", (_, _) => Enqueue(RequestExit)));
+        menu.Items.Add(new PopupMenuItem("Salir", (_, _) => Enqueue(RequestExit)));
         return menu;
     }
 

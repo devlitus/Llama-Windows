@@ -37,20 +37,22 @@ public static class HubRowPresentation
         if (lastModified is not { } then) return null;
 
         var delta = now - then;
-        if (delta < TimeSpan.FromMinutes(1)) return "just now";
+        if (delta < TimeSpan.FromMinutes(1)) return "justo ahora";
         if (delta < TimeSpan.FromHours(1))
-            return Age(Math.Max(1, (long)delta.TotalMinutes), "minute");
+            return Age(Math.Max(1, (long)delta.TotalMinutes), "minuto", "minutos");
         if (delta < TimeSpan.FromDays(1))
-            return Age(Math.Max(1, (long)delta.TotalHours), "hour");
+            return Age(Math.Max(1, (long)delta.TotalHours), "hora", "horas");
         if (delta < TimeSpan.FromDays(7))
-            return Age(Math.Max(1, (long)delta.TotalDays), "day");
+            return Age(Math.Max(1, (long)delta.TotalDays), "día", "días");
         if (delta < TimeSpan.FromDays(30))
-            return Age(Math.Max(1, (long)(delta.TotalDays / 7)), "week");
+            return Age(Math.Max(1, (long)(delta.TotalDays / 7)), "semana", "semanas");
         if (delta < TimeSpan.FromDays(365))
-            return Age(Math.Max(1, (long)(delta.TotalDays / 30)), "month");
-        return Age(Math.Max(1, (long)(delta.TotalDays / 365)), "year");
+            return Age(Math.Max(1, (long)(delta.TotalDays / 30)), "mes", "meses");
+        return Age(Math.Max(1, (long)(delta.TotalDays / 365)), "año", "años");
     }
 
-    private static string Age(long count, string unit)
-        => count == 1 ? $"1 {unit} ago" : $"{count} {unit}s ago";
+    // Spanish plurals aren't always "+s" (mes → meses), so callers pass
+    // both forms explicitly.
+    private static string Age(long count, string singular, string plural)
+        => count == 1 ? $"hace 1 {singular}" : $"hace {count} {plural}";
 }

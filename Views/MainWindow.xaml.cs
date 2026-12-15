@@ -608,7 +608,7 @@ namespace LlamaApp.Views
             {
                 BrowseStatusRing.IsActive = false;
                 BrowseStatusRing.Visibility = Visibility.Collapsed;
-                BrowseStatusText.Text = "Couldn't load the model catalog. Check your connection and try again.";
+                BrowseStatusText.Text = "No se ha podido cargar el catálogo de modelos. Comprueba tu conexión y vuelve a intentarlo.";
                 RetryCatalogButton.Visibility = Visibility.Visible;
                 BrowseStatusPanel.Visibility = Visibility.Visible;
                 RebuildBrowseTail();
@@ -721,7 +721,7 @@ namespace LlamaApp.Views
         {
             BrowseStatusRing.IsActive = true;
             BrowseStatusRing.Visibility = Visibility.Visible;
-            BrowseStatusText.Text = "Loading models…";
+            BrowseStatusText.Text = "Cargando modelos…";
             RetryCatalogButton.Visibility = Visibility.Collapsed;
             StartCatalogFetch();
             _ = LoadFamiliesAsync();
@@ -972,15 +972,15 @@ namespace LlamaApp.Views
                     {
                         new TextBlock
                         {
-                            Text = "Not enough disk space",
+                            Text = "No hay espacio en disco suficiente",
                             FontSize = 13,
                             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                         },
                         new TextBlock
                         {
-                            Text = $"{item.DisplayName} needs {item.Size}, but only " +
-                                   $"{freeText} is free. Free up space, or change the " +
-                                   "cache folder in Settings.",
+                            Text = $"{item.DisplayName} necesita {item.Size}, pero solo hay " +
+                                   $"{freeText} libres. Libera espacio o cambia la " +
+                                   "carpeta de caché en Configuración.",
                             FontSize = 12,
                             Opacity = 0.7,
                             TextWrapping = TextWrapping.Wrap,
@@ -1002,12 +1002,12 @@ namespace LlamaApp.Views
             var requiredText = MemoryFit.FormatBytes(fit.RequiredBytes);
 
             var body = fit.Devices.Count > 0
-                ? $"{item.DisplayName} needs about {requiredText}, but the free memory on " +
-                  $"{DescribeDevices(fit.Devices)} isn't enough (and neither is the free " +
-                  "system memory). Try a smaller model or quant."
-                : $"{item.DisplayName} needs about {requiredText}, but only " +
-                  $"{MemoryFit.FormatBytes(fit.AvailableBytes)} of system memory is usable. " +
-                  "Try a smaller model or quant.";
+                ? $"{item.DisplayName} necesita unos {requiredText}, pero la memoria libre de " +
+                  $"{DescribeDevices(fit.Devices)} no basta (ni tampoco la memoria libre " +
+                  "del sistema). Prueba con un modelo o una cuantización más pequeños."
+                : $"{item.DisplayName} necesita unos {requiredText}, pero solo hay " +
+                  $"{MemoryFit.FormatBytes(fit.AvailableBytes)} de memoria del sistema disponibles. " +
+                  "Prueba con un modelo o una cuantización más pequeños.";
 
             var flyout = new Flyout
             {
@@ -1019,7 +1019,7 @@ namespace LlamaApp.Views
                     {
                         new TextBlock
                         {
-                            Text = "Not enough memory",
+                            Text = "No hay memoria suficiente",
                             FontSize = 13,
                             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                         },
@@ -1071,7 +1071,7 @@ namespace LlamaApp.Views
             var toastTag = "download:" + ((IModel)item).ServerModelId;
             Notifications.BeginProgress(toastTag);
             var toastShown = false;
-            var cancelToastAction = new ToastAction("Cancel",
+            var cancelToastAction = new ToastAction("Cancelar",
                 ("action", "cancelDownload"), ("id", ((IModel)item).ServerModelId));
             void UpdateProgressToast(double fraction, string status)
             {
@@ -1087,7 +1087,7 @@ namespace LlamaApp.Views
                 {
                     toastShown = true;
                     Notifications.ShowProgress(toastTag,
-                        "Downloading " + item.DisplayName, status, fraction, cancelToastAction);
+                        "Descargando " + item.DisplayName, status, fraction, cancelToastAction);
                 }
             }
             // Reset any stale detail from a previous (failed or paused) attempt
@@ -1218,9 +1218,9 @@ namespace LlamaApp.Views
                             serverHttpStatus, serverMessage, serverExceptionType);
                         item.DownloadFailureInfo = failure;
                         item.DownloadFailed = true;
-                        NotifyWhenHidden("Download failed",
+                        NotifyWhenHidden("La descarga ha fallado",
                             DownloadFailurePresentation.ToastBody(item.DisplayName, failure),
-                            new ToastAction("Retry",
+                            new ToastAction("Reintentar",
                                 ("action", "retryDownload"),
                                 ("id", ((IModel)item).ServerModelId)));
                     }
@@ -1275,9 +1275,9 @@ namespace LlamaApp.Views
                         failureHttpStatus, failureDetail, failureExceptionType);
                     item.DownloadFailureInfo = failure;
                     item.DownloadFailed = true;
-                    NotifyWhenHidden("Download failed",
+                    NotifyWhenHidden("La descarga ha fallado",
                         DownloadFailurePresentation.ToastBody(item.DisplayName, failure),
-                        new ToastAction("Retry",
+                        new ToastAction("Reintentar",
                             ("action", "retryDownload"),
                             ("id", ((IModel)item).ServerModelId)));
                 }
@@ -1874,7 +1874,7 @@ namespace LlamaApp.Views
             var confirmed = new TaskCompletionSource<bool>();
             var deleteButton = new Button
             {
-                Content = "Delete",
+                Content = "Eliminar",
                 Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(
                     Windows.UI.Color.FromArgb(255, 248, 81, 73)),
                 HorizontalAlignment = HorizontalAlignment.Right,
@@ -1887,10 +1887,10 @@ namespace LlamaApp.Views
                     MaxWidth = 240,
                     Children =
                     {
-                        new TextBlock { Text = "Delete this model?", FontSize = 13, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold },
+                        new TextBlock { Text = "¿Eliminar este modelo?", FontSize = 13, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold },
                         new TextBlock
                         {
-                            Text = "The downloaded files are removed from disk. You can download the model again at any time.",
+                            Text = "Los archivos descargados se borran del disco. Puedes volver a descargar el modelo cuando quieras.",
                             FontSize = 12,
                             Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
                             TextWrapping = TextWrapping.Wrap,
@@ -2226,8 +2226,8 @@ namespace LlamaApp.Views
                     // and the play glyph returned with no explanation (OOM,
                     // corrupt GGUF, server refusal all looked identical).
                     item.LoadFailed = true;
-                    NotifyWhenHidden("Couldn't load model",
-                        $"{item.DisplayName} couldn't be loaded. It may not fit in memory, or the file may be corrupt.");
+                    NotifyWhenHidden("No se ha podido cargar el modelo",
+                        $"No se ha podido cargar {item.DisplayName}. Puede que no quepa en memoria o que el archivo esté dañado.");
                 }
                 if (queue is null || queue.HasThreadAccess)
                     Rejected();
@@ -2253,8 +2253,8 @@ namespace LlamaApp.Views
                         // Same contract as a rejection: say we gave up rather
                         // than silently dropping the spinner.
                         item.LoadFailed = true;
-                        NotifyWhenHidden("Load timed out",
-                            $"{item.DisplayName} didn't finish loading within 2 minutes.");
+                        NotifyWhenHidden("Tiempo de carga agotado",
+                            $"{item.DisplayName} no ha terminado de cargarse en 2 minutos.");
                     }
                     if (queue is null || queue.HasThreadAccess)
                         GiveUp();
@@ -2415,7 +2415,7 @@ namespace LlamaApp.Views
                 return;
             }
             PresetWarningText.Text =
-                $"Model overrides are ignored: \"{option.Trim()}\" is not a known option in {UserModelOverrides.FileName}.";
+                $"Se ignoran los ajustes personalizados de modelos: \"{option.Trim()}\" no es una opción reconocida en {UserModelOverrides.FileName}.";
             PresetWarningRow.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
         }
 
@@ -2497,10 +2497,10 @@ namespace LlamaApp.Views
 
             var runningHasKey = LlamaManager.Shared.ApiKey is not null;
             var tooltip = required
-                ? "The llama server requires an API key — click to copy it (the WebUI may ask for it once)."
-                : "The llama server requires no API key (localhost only). Enable one in Settings → Llama.";
+                ? "El servidor llama exige una clave de API. Haz clic para copiarla (puede que la WebUI te la pida una vez)."
+                : "El servidor llama no exige clave de API (solo localhost). Puedes activarla en Configuración → Llama.";
             if (required != runningHasKey)
-                tooltip += " Applies when the llama server (re)starts.";
+                tooltip += " Se aplica cuando el servidor llama se (re)inicia.";
             Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(ApiKeyLockButton, tooltip);
         }
 
@@ -2618,9 +2618,9 @@ namespace LlamaApp.Views
                 if (serverStatus == LlamaManager.ServerState.Failed &&
                     _lastServerStatus != LlamaManager.ServerState.Failed)
                 {
-                    NotifyWhenHidden("Llama server stopped",
+                    NotifyWhenHidden("Servidor llama detenido",
                         LlamaManager.Shared.FailureMessage
-                            ?? "The llama server stopped responding.");
+                            ?? "El servidor llama ha dejado de responder.");
                 }
                 _lastServerStatus = serverStatus;
 
@@ -2790,9 +2790,9 @@ namespace LlamaApp.Views
                             // The Chat button jumps straight to the overlay —
                             // the reason the model was loaded in the first
                             // place — instead of just opening the flyout.
-                            NotifyWhenHidden("Model ready",
-                                $"{item.DisplayName} is loaded and ready to chat.",
-                                new ToastAction("Chat", ("action", "chat")));
+                            NotifyWhenHidden("Modelo listo",
+                                $"{item.DisplayName} está cargado y listo para chatear.",
+                                new ToastAction("Chatear", ("action", "chat")));
                         }
                         item.IsLoaded = true;
                         item.IsLoading = false;
@@ -3342,7 +3342,7 @@ namespace LlamaApp.Views
             HubResultsPanel.Visibility = Visibility.Visible;
             HubResultsList.Visibility = Visibility.Collapsed;
             HubStatusRing.Visibility = Visibility.Visible;
-            HubStatusText.Text = $"Searching Hugging Face for \u201C{query}\u201D\u2026";
+            HubStatusText.Text = $"Buscando \u201C{query}\u201D en Hugging Face\u2026";
 
             // The token is optional for search (it only lifts rate limits and
             // unlocks gated repos) — read it before the try so the catch
@@ -3382,7 +3382,7 @@ namespace LlamaApp.Views
                     ? Visibility.Visible : Visibility.Collapsed;
                 HubStatusText.Text = results.Count == 0
                     ? HubSearchFailurePresentation.NoResultsCaption(query)
-                    : $"{results.Count} GGUF repos for \u201C{query}\u201D";
+                    : $"{results.Count} repositorios GGUF para \u201C{query}\u201D";
             }
             catch (HubSearchException ex)
             {
@@ -3410,7 +3410,7 @@ namespace LlamaApp.Views
                 HubStatusRing.Visibility = Visibility.Collapsed;
                 HubResultsList.Visibility = Visibility.Collapsed;
                 HubStatusText.Text =
-                    "Couldn't reach Hugging Face. Check your connection and try again.";
+                    "No se ha podido conectar con Hugging Face. Comprueba tu conexión y vuelve a intentarlo.";
             }
             catch (Exception ex)
             {
@@ -3418,7 +3418,7 @@ namespace LlamaApp.Views
                 Log.Warn(ex, "hub search failed");
                 HubStatusRing.Visibility = Visibility.Collapsed;
                 HubResultsList.Visibility = Visibility.Collapsed;
-                HubStatusText.Text = "Search failed. Try again.";
+                HubStatusText.Text = "La búsqueda ha fallado. Vuelve a intentarlo.";
             }
         }
 

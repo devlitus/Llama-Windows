@@ -49,7 +49,7 @@ namespace LlamaApp.Views
         /// counts and speed/ETA are all meaningless once the stream is
         /// stopped (the progress ring shows the frozen position).
         /// </summary>
-        public static string FormatPausedDetail() => "Paused";
+        public static string FormatPausedDetail() => "En pausa";
 
         /// <summary>
         /// Coarse ETA label: "~30 s left" under a minute, "~N min left" up to
@@ -58,10 +58,10 @@ namespace LlamaApp.Views
         /// </summary>
         public static string FormatEta(double seconds)
         {
-            if (seconds < 60) return $"~{Math.Max(1, (int)Math.Round(seconds))} s left";
+            if (seconds < 60) return $"~{Math.Max(1, (int)Math.Round(seconds))} s restantes";
             var minutes = seconds / 60;
-            if (minutes < 90) return $"~{Math.Max(1, (int)Math.Round(minutes))} min left";
-            return $"~{(int)Math.Round(minutes / 60)} h left";
+            if (minutes < 90) return $"~{Math.Max(1, (int)Math.Round(minutes))} min restantes";
+            return $"~{(int)Math.Round(minutes / 60)} h restantes";
         }
 
         /// <summary>

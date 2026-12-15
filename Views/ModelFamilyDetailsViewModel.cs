@@ -203,7 +203,7 @@ namespace LlamaApp.Views
 
         /// <summary>The caption shown once the variant is on disk; empty for
         /// downloadable rows.</summary>
-        public string StateCaption => IsInstalled ? "Installed" : "";
+        public string StateCaption => IsInstalled ? "Instalado" : "";
 
         /// <summary>The row's accessible name, e.g. "Balanced, Q4_K_M · 2.5 GB, fits. Download."</summary>
         public string AccessibleName
@@ -215,7 +215,7 @@ namespace LlamaApp.Views
                 if (StateCaption.Length > 0) parts.Add(StateCaption.ToLowerInvariant());
                 if (!IsInstalled && FitLevel is { } level)
                     parts.Add(HardwareFitPresentation.Label(level).ToLowerInvariant());
-                parts.Add(IsInstalled ? "Already installed." : "Download.");
+                parts.Add(IsInstalled ? "Ya instalado." : "Descargar.");
                 return string.Join(", ", parts);
             }
         }
@@ -301,19 +301,19 @@ namespace LlamaApp.Views
 
         // ---- Technical details (secondary — below the actions) ----
 
-        public string Provider => string.IsNullOrWhiteSpace(Family.Brand) ? "Unknown" : Family.Brand;
-        public string License => string.IsNullOrWhiteSpace(Family.License) ? "Unknown" : Family.License;
+        public string Provider => string.IsNullOrWhiteSpace(Family.Brand) ? "Desconocido" : Family.Brand;
+        public string License => string.IsNullOrWhiteSpace(Family.License) ? "Desconocida" : Family.License;
         public string Format => "GGUF";
         public string InputsText => SelectedSize?.Size.InputModalities is { } inputs
-            ? inputs.Count == 0 ? "None declared" : string.Join(", ", inputs.Select(input => input switch
+            ? inputs.Count == 0 ? "Ninguna declarada" : string.Join(", ", inputs.Select(input => input switch
             {
-                "text" => "Text",
-                "image" => "Image",
+                "text" => "Texto",
+                "image" => "Imagen",
                 "audio" => "Audio",
-                "video" => "Video",
+                "video" => "Vídeo",
                 _ => input,
             }))
-            : "Unknown";
+            : "Desconocidas";
 
         // ---- Size selection ----
 

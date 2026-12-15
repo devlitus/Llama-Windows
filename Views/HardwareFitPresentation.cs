@@ -39,9 +39,9 @@ namespace LlamaApp.Views
         /// </summary>
         public static string Label(HardwareFitLevel level) => level switch
         {
-            HardwareFitLevel.Fit => "Fits",
-            HardwareFitLevel.Might => "Might fit",
-            HardwareFitLevel.NoWay => "Won't fit",
+            HardwareFitLevel.Fit => "Cabe",
+            HardwareFitLevel.Might => "Podría caber",
+            HardwareFitLevel.NoWay => "No cabe",
             _ => "",
         };
 

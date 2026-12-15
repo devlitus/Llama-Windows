@@ -1237,7 +1237,7 @@ public sealed class LlamaManager
             // the installer just added (a child process can't update our own
             // environment block).
             if (await SelectBinaryAsync(FindOnPath("llama.exe"), ExistingManagedBinary(), cancel) is not { } chosen)
-                throw new IOException("Install script succeeded but 'llama' was not found on PATH.");
+                throw new IOException("El script de instalación terminó bien, pero no se encuentra 'llama' en el PATH.");
             // Success is only reportable when the binary the app would launch
             // satisfies the pinned runtime: a script that silently delivered an
             // older build — or a result whose version cannot be read — must not
@@ -1246,8 +1246,8 @@ public sealed class LlamaManager
             // floor, not a match.
             if (!LlamaVersion.IsPinnedOrNewer(chosen.Version))
                 throw new IOException(
-                    $"Install script succeeded but the resolved 'llama' at '{chosen.Path}' is not " +
-                    $"{LlamaVersion.LLAMA_VERSION} or newer (version '{chosen.Version ?? "<unreadable>"}').");
+                    $"El script de instalación terminó bien, pero el 'llama' encontrado en '{chosen.Path}' no es la versión " +
+                    $"{LlamaVersion.LLAMA_VERSION} ni posterior (versión '{chosen.Version ?? "<ilegible>"}').");
             BinaryPath = chosen.Path;
             CurrentOrigin = IsManagedPath(BinaryPath) ? Origin.Managed : Origin.External;
             Version = chosen.Version;
@@ -1408,8 +1408,8 @@ public sealed class LlamaManager
     {
         var chosen = SelectStartFailureLine(stderrTail);
         return chosen is null
-            ? "The llama server failed to start."
-            : $"The llama server failed to start: {chosen}";
+            ? "El servidor llama no ha podido iniciarse."
+            : $"El servidor llama no ha podido iniciarse: {chosen}";
     }
 
     /// <summary>
@@ -1429,7 +1429,7 @@ public sealed class LlamaManager
             var message = ServerLaunch.TimeoutMessage(
                 listenAddress, serverPort, TimeSpan.FromSeconds(15));
             var detail = SelectStartFailureLine(stderrTail);
-            return detail is null ? message : $"{message} Last server output: {detail}";
+            return detail is null ? message : $"{message} Última salida del servidor: {detail}";
         }
 
         return FormatStartFailureMessage(stderrTail);
@@ -1476,7 +1476,7 @@ public sealed class LlamaManager
         if (ServerStatus == ServerState.Running) return true;
         if (BinaryPath is null || !File.Exists(BinaryPath))
         {
-            FailureMessage = "The llama server binary is missing.";
+            FailureMessage = "Falta el ejecutable del servidor llama.";
             ServerStatus = ServerState.Failed;
             return false;
         }
@@ -1684,7 +1684,7 @@ public sealed class LlamaManager
             if (!proc.Start())
             {
                 Log.Error("llama server process failed to start (proc.Start returned false)");
-                FailureMessage = "The llama server process failed to start.";
+                FailureMessage = "El proceso del servidor llama no ha podido iniciarse.";
                 ServerStatus = ServerState.Failed;
                 return false;
             }
@@ -2986,7 +2986,7 @@ public sealed class LlamaManager
         if (derived == ServerState.Failed)
         {
             Log.Warn("llama server unreachable; declaring it failed (API-polled)");
-            FailureMessage = "The llama server stopped responding.";
+            FailureMessage = "El servidor llama ha dejado de responder.";
         }
         else if (derived == ServerState.Running)
         {
@@ -3436,7 +3436,7 @@ public sealed class LlamaManager
         if (ServerStatus != ServerState.Running)
         {
             progress?.Report(new ModelDownloadProgress(
-                model.Name, 0, 0, Done: false, Failed: true, Message: "Server is not running"));
+                model.Name, 0, 0, Done: false, Failed: true, Message: "El servidor llama no está en marcha"));
             return false;
         }
 
@@ -3480,7 +3480,7 @@ public sealed class LlamaManager
                 await sseCts.CancelAsync();
                 progress?.Report(new ModelDownloadProgress(
                     modelName, 0, 0, Done: false, Failed: true,
-                    Message: $"Server rejected the request ({(int)postResp.StatusCode}): {body}",
+                    Message: $"El servidor ha rechazado la solicitud ({(int)postResp.StatusCode}): {body}",
                     HttpStatus: (int)postResp.StatusCode));
                 return false;
             }
@@ -3532,7 +3532,7 @@ public sealed class LlamaManager
                     case "download_finished":
                         success = true;
                         progress?.Report(new ModelDownloadProgress(
-                            modelName, 0, 0, Done: true, Failed: false, Message: "Download complete"));
+                            modelName, 0, 0, Done: true, Failed: false, Message: "Descarga completada"));
                         completed = true;
                         break;
 
@@ -3548,7 +3548,7 @@ public sealed class LlamaManager
                         Log.Warn($"server reported download_failed for {modelName}; data: {rawPayload}");
                         progress?.Report(new ModelDownloadProgress(
                             modelName, 0, 0, Done: false, Failed: true,
-                            Message: detail ?? "Download failed"));
+                            Message: detail ?? "La descarga ha fallado"));
                         completed = true;
                         break;
                 }
@@ -3561,7 +3561,7 @@ public sealed class LlamaManager
             // User canceled — ask the server to stop the download.
             await CancelServerDownloadAsync(modelName);
             progress?.Report(new ModelDownloadProgress(
-                modelName, 0, 0, Done: false, Failed: false, Message: "Cancelled"));
+                modelName, 0, 0, Done: false, Failed: false, Message: "Cancelada"));
             throw;
         }
         finally
@@ -3641,7 +3641,7 @@ public sealed class LlamaManager
 
                     case "download_finished":
                         progress?.Report(new ModelDownloadProgress(
-                            repoName, 0, 0, Done: true, Failed: false, Message: "Download complete"));
+                            repoName, 0, 0, Done: true, Failed: false, Message: "Descarga completada"));
                         return true;
 
                     case "download_failed":
@@ -3654,7 +3654,7 @@ public sealed class LlamaManager
                         Log.Warn($"server reported download_failed for {repoName}; data: {watchRawPayload}");
                         progress?.Report(new ModelDownloadProgress(
                             repoName, 0, 0, Done: false, Failed: true,
-                            Message: watchDetail ?? "Download failed"));
+                            Message: watchDetail ?? "La descarga ha fallado"));
                         return false;
                 }
             }
@@ -4985,7 +4985,7 @@ public sealed class LlamaManager
                 (int)resp.StatusCode, resp.RequestMessage?.RequestUri, resp.Content.Headers.ContentLength);
             if (!InstallScriptIntegrity.IsOk(responseVerdict))
                 throw new IOException(
-                    $"Refusing to run install.ps1: {InstallScriptIntegrity.Describe(responseVerdict)}.");
+                    $"No se ejecuta install.ps1: {InstallScriptIntegrity.Describe(responseVerdict)}.");
 
             await using var stream = await resp.Content.ReadAsStreamAsync(budget.Token);
             scriptBytes = await InstallScriptIntegrity.ReadBoundedAsync(stream, cancel: budget.Token);
@@ -5042,7 +5042,7 @@ public sealed class LlamaManager
         using var proc = new Process();
         proc.StartInfo = psi;
         if (!proc.Start())
-            throw new InvalidOperationException("Could not start the install script.");
+            throw new InvalidOperationException("No se ha podido iniciar el script de instalación.");
 
         // Stream output to debug traces for diagnostics; not surfaced to the UI.
         var stdoutTask = proc.StandardOutput.ReadToEndAsync(cancel);
@@ -5056,7 +5056,7 @@ public sealed class LlamaManager
         if (stdout.Length > 0) Log.Debug($"install.ps1 stdout: {stdout.Trim()}");
         if (stderr.Length > 0) Log.Debug($"install.ps1 stderr: {stderr.Trim()}");
         if (proc.ExitCode != 0)
-            throw new IOException($"install.ps1 exited with code {proc.ExitCode}.\n{stderr}");
+            throw new IOException($"install.ps1 terminó con el código {proc.ExitCode}.\n{stderr}");
     }
 
     // ---- Version ----

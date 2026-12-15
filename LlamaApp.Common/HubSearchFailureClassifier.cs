@@ -91,7 +91,7 @@ public static class HubSearchFailureClassifier
         {
             // Never let a classification problem mask the original failure.
             return new HubSearchFailure(
-                HubSearchFailureKind.Unknown, "Search failed.", "Try again.");
+                HubSearchFailureKind.Unknown, "La búsqueda ha fallado.", "Vuelve a intentarlo.");
         }
     }
 
@@ -101,15 +101,15 @@ public static class HubSearchFailureClassifier
     private static HubSearchFailure Create(HubSearchFailureKind kind) => kind switch
     {
         HubSearchFailureKind.RateLimited => new HubSearchFailure(kind,
-            "Searches are rate-limited without an account.",
-            "Add a Hugging Face token in Settings to lift the limits."),
+            "Sin una cuenta, el número de búsquedas está limitado.",
+            "Añade un token de Hugging Face en Configuración para quitar el límite."),
         HubSearchFailureKind.InvalidToken => new HubSearchFailure(kind,
-            "The configured Hugging Face token looks invalid.",
-            "Update or remove it in Settings."),
+            "El token de Hugging Face configurado no parece válido.",
+            "Actualízalo o quítalo en Configuración."),
         // Headline + " " + Guidance must reconstitute the frozen sentences.
         HubSearchFailureKind.Network => new HubSearchFailure(kind,
-            "Couldn't reach Hugging Face.",
-            "Check your connection and try again."),
-        _ => new HubSearchFailure(kind, "Search failed.", "Try again."),
+            "No se ha podido conectar con Hugging Face.",
+            "Comprueba tu conexión y vuelve a intentarlo."),
+        _ => new HubSearchFailure(kind, "La búsqueda ha fallado.", "Vuelve a intentarlo."),
     };
 }

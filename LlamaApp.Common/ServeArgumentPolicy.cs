@@ -62,7 +62,7 @@ public static class ServeArgumentPolicy
     /// </summary>
     public static string? Validate(IReadOnlyList<string> tokens)
         => FindReservedFlag(tokens) is { } flag
-            ? $"{flag} is managed by Llama and can't be used in custom arguments."
+            ? $"{flag} lo gestiona Llama y no se puede usar en los argumentos personalizados."
             : null;
 
     /// <summary>The first reserved flag present, matched as <c>--flag</c> or <c>--flag=value</c> (case-insensitive).</summary>

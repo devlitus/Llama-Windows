@@ -106,8 +106,8 @@ namespace LlamaApp.Views
             {
                 var sizes = string.Join(", ", SizeLabels);
                 return string.IsNullOrEmpty(sizes)
-                    ? Name + ". Open details."
-                    : Name + ". Available sizes: " + sizes + ". Open details.";
+                    ? Name + ". Abrir detalles."
+                    : Name + ". Tamaños disponibles: " + sizes + ". Abrir detalles.";
             }
         }
 

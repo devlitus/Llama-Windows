@@ -102,8 +102,13 @@ public static class DownloadFailureClassifier
         "does not exist",
     };
 
+    // The app's own pre-flight message (LlamaManager.DownloadModelAsync) is
+    // Spanish since the UI translation, so its wording is matched here; the
+    // English pattern stays for the same condition worded by older builds or
+    // by llama.cpp itself, which always speaks English.
     private static readonly string[] ServerNotRunningPatterns =
     {
+        "servidor llama no está en marcha",
         "server is not running",
     };
 
@@ -167,8 +172,8 @@ public static class DownloadFailureClassifier
             // Never let a classification problem mask the original failure.
             return new DownloadFailure(
                 DownloadFailureKind.Unknown,
-                "The download failed for an unknown reason.",
-                "Check the app log for details.",
+                "La descarga ha fallado por un motivo desconocido.",
+                "Consulta el registro de la app para ver los detalles.",
                 detail);
         }
     }
@@ -189,32 +194,32 @@ public static class DownloadFailureClassifier
     private static DownloadFailure Create(DownloadFailureKind kind, string? rawDetail) => kind switch
     {
         DownloadFailureKind.Gated => new DownloadFailure(kind,
-            "This model needs permission to download.",
-            "Add your Hugging Face access token in Settings — only needed for private or gated repos.",
+            "Este modelo necesita permiso para descargarse.",
+            "Añade tu token de acceso de Hugging Face en Configuración (solo hace falta para repositorios privados o restringidos).",
             rawDetail),
         DownloadFailureKind.NotFound => new DownloadFailure(kind,
-            "The model wasn't found on Hugging Face.",
-            "Check the model and quant, or try a different one.",
+            "No se ha encontrado el modelo en Hugging Face.",
+            "Revisa el modelo y la cuantización, o prueba con otro.",
             rawDetail),
         DownloadFailureKind.DiskFull => new DownloadFailure(kind,
-            "Not enough disk space to download the model.",
-            "Free up space on the model cache drive and retry.",
+            "No hay espacio en disco suficiente para descargar el modelo.",
+            "Libera espacio en la unidad de la caché de modelos y vuelve a intentarlo.",
             rawDetail),
         DownloadFailureKind.ConnectionLost => new DownloadFailure(kind,
-            "The connection dropped during the download.",
-            "Check that the llama.cpp server is still running, then retry.",
+            "Se perdió la conexión durante la descarga.",
+            "Comprueba que el servidor llama.cpp sigue en ejecución y vuelve a intentarlo.",
             rawDetail),
         DownloadFailureKind.ServerNotRunning => new DownloadFailure(kind,
-            "The llama.cpp server isn't running.",
-            "Start the server and retry the download.",
+            "El servidor llama.cpp no se está ejecutando.",
+            "Inicia el servidor y vuelve a intentar la descarga.",
             rawDetail),
         DownloadFailureKind.RequestRejected => new DownloadFailure(kind,
-            "The server rejected the download request.",
-            "Check the app log for the server's response, then retry.",
+            "El servidor ha rechazado la solicitud de descarga.",
+            "Consulta la respuesta del servidor en el registro de la app y vuelve a intentarlo.",
             rawDetail),
         _ => new DownloadFailure(kind,
-            "The download failed for an unknown reason.",
-            $"Check the app log for details ({SafeLogDirectory()}).",
+            "La descarga ha fallado por un motivo desconocido.",
+            $"Consulta el registro de la app para ver los detalles ({SafeLogDirectory()}).",
             rawDetail),
     };
 

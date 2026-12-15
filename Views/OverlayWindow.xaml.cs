@@ -195,8 +195,8 @@ public sealed partial class OverlayWindow : Window
                     if (!_imageWaitNotified)
                     {
                         _imageWaitNotified = true;
-                        Notifications.Show("Waiting for an image-capable model",
-                            "The shared image will attach once a model that supports images is loaded — pick one in the chat.");
+                        Notifications.Show("Esperando un modelo compatible con imágenes",
+                            "La imagen compartida se adjuntará cuando haya cargado un modelo que admita imágenes. Elige uno en el chat.");
                     }
                     RetryShareSoon(pending);
                     return;
@@ -606,7 +606,7 @@ public sealed partial class OverlayWindow : Window
     {
         var id = LlamaManager.Shared.LoadedModelId;
         var loaded = id is not null;
-        ModelBadge.Text = loaded ? id! : "No model";
+        ModelBadge.Text = loaded ? id! : "Sin modelo";
         StatusDot.Fill = loaded
             ? new SolidColorBrush(Color.FromArgb(0xFF, 0x3F, 0xB9, 0x50))  // green
             : new SolidColorBrush(Color.FromArgb(0xFF, 0xF5, 0xA6, 0x23)); // amber
