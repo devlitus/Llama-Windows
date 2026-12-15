@@ -1,7 +1,7 @@
 # Traducción al español del panel de ajustes del chat
 
 - **Tipo:** feat(ui)
-- **Estado:** en revisión
+- **Estado:** terminado
 - **Rama:** `feat/002-chat-ui-spanish`
 
 ## Contexto
@@ -74,7 +74,7 @@ Commit: `feat(ui): translate the chat WebUI settings page to Spanish`
 Depende de: T2 · Paralela con: —
 - [x] T3.1 Ejecutar `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release` y `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin fallos nuevos
 - [x] T3.2 Compilar `-r win-x64 -p:Platform=x64` y `-r win-arm64 -p:Platform=ARM64`
-- [ ] T3.3 Revisar con `llama-reviewer` y abrir la PR en `devlitus/Llama-Windows` (con la aprobación del usuario)
+- [x] T3.3 Revisar con `llama-reviewer` y abrir la PR en `devlitus/Llama-Windows` (con la aprobación del usuario)
 
 ## Riesgos
 
