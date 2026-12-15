@@ -18,7 +18,7 @@ namespace LlamaApp.Tests;
 /// </summary>
 public class ServerStatusPresentationTests
 {
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Running_Is_Green_Without_Relaunch()
     {
         var d = ServerStatusPresentation.Describe(
@@ -29,10 +29,10 @@ public class ServerStatusPresentationTests
         Assert.Equal(0x50, d.Dot.B);
         Assert.False(d.CanRelaunch);
         Assert.False(d.ShouldPulse); // steady: only an update pulses
-        Assert.Contains("running", d.ToolTip);
+        Assert.Contains("en ejecución", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Starting_Is_Amber_Without_Relaunch()
     {
         var d = ServerStatusPresentation.Describe(
@@ -41,7 +41,7 @@ public class ServerStatusPresentationTests
         Assert.Equal(0xD2, d.Dot.R);
         Assert.False(d.CanRelaunch);
         Assert.False(d.ShouldPulse); // steady: only an update pulses
-        Assert.Contains("starting", d.ToolTip);
+        Assert.Contains("iniciando", d.ToolTip);
     }
 
     [Fact]
@@ -71,7 +71,7 @@ public class ServerStatusPresentationTests
         Assert.False(d.ShouldPulse);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Stopped_While_Installing_Is_Amber_And_Says_So()
     {
         // First-run binary install: hundreds of MB with no other progress
@@ -82,12 +82,12 @@ public class ServerStatusPresentationTests
         Assert.Equal(0xD2, d.Dot.R); // amber
         Assert.False(d.CanRelaunch);
         Assert.False(d.ShouldPulse); // fresh install is not an update
-        Assert.Contains("installing", d.ToolTip);
+        Assert.Contains("instalando", d.ToolTip);
     }
 
     // ----- In-place llama.cpp runtime update (the one pulsing state) -------
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Update_Of_Existing_Runtime_Pulses_Warm_YellowOrange()
     {
         // Not a first-run install and not an app update: the llama.cpp runtime
@@ -103,12 +103,12 @@ public class ServerStatusPresentationTests
         Assert.Equal(0x20, d.Dot.B);
         Assert.True(d.ShouldPulse);
         Assert.False(d.CanRelaunch);
-        Assert.Contains("updating", d.ToolTip);
-        Assert.DoesNotContain("installing", d.ToolTip);
-        Assert.DoesNotContain("first run", d.ToolTip);
+        Assert.Contains("actualizando", d.ToolTip);
+        Assert.DoesNotContain("instalando", d.ToolTip);
+        Assert.DoesNotContain("la primera vez", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Update_Entry_Wins_Over_A_Stale_Server_Snapshot()
     {
         // Mid-update the server snapshot is stale: still Failed from the crash
@@ -130,13 +130,13 @@ public class ServerStatusPresentationTests
             Assert.Equal(0x20, d.Dot.B);
             Assert.True(d.ShouldPulse);
             Assert.False(d.CanRelaunch);
-            Assert.Contains("updating llama.cpp", d.ToolTip);
-            Assert.DoesNotContain("relaunch", d.ToolTip);
+            Assert.Contains("actualizando llama.cpp", d.ToolTip);
+            Assert.DoesNotContain("reiniciar", d.ToolTip);
             Assert.DoesNotContain("stopped responding", d.ToolTip);
         }
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Update_Keeps_The_Warning_Suffix_And_Still_Pulses()
     {
         // The suspended-preset warning is orthogonal to the update: it rides
@@ -146,7 +146,7 @@ public class ServerStatusPresentationTests
             runtimeAlreadyInstalled: true, suspendedPresetOption: "contxt-size");
 
         Assert.True(d.ShouldPulse);
-        Assert.Contains("updating llama.cpp", d.ToolTip);
+        Assert.Contains("actualizando llama.cpp", d.ToolTip);
         Assert.Contains("contxt-size", d.ToolTip);
         Assert.Contains("models.user.ini", d.ToolTip);
     }
@@ -195,16 +195,16 @@ public class ServerStatusPresentationTests
 
     // ----- FailureMessage surfacing ----------------------------------------
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_Without_Message_Keeps_The_Generic_Tooltip()
     {
         var d = ServerStatusPresentation.Describe(
             LlamaManager.ServerState.Failed, LlamaManager.InstallState.Idle, null);
 
-        Assert.Contains("crashed or failed to start", d.ToolTip);
+        Assert.Contains("se bloqueó o no pudo iniciarse", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_With_Message_Includes_The_Reason()
     {
         // LlamaManager.FailureMessage was set but never read anywhere — the
@@ -214,17 +214,17 @@ public class ServerStatusPresentationTests
             "The llama server stopped responding.");
 
         Assert.Contains("The llama server stopped responding.", d.ToolTip);
-        Assert.Contains("relaunch", d.ToolTip);
+        Assert.Contains("reiniciar", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_Install_With_Message_Includes_The_Reason()
     {
         var d = ServerStatusPresentation.Describe(
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Failed,
             "Install script exited with code 1");
 
-        Assert.Contains("install failed: Install script exited with code 1.", d.ToolTip);
+        Assert.Contains("La instalación falló: Install script exited with code 1.", d.ToolTip);
         Assert.True(d.CanRelaunch);
     }
 
@@ -242,18 +242,18 @@ public class ServerStatusPresentationTests
         Assert.DoesNotContain("second line", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Blank_Message_Falls_Back_To_The_Generic_Tooltip()
     {
         var d = ServerStatusPresentation.Describe(
             LlamaManager.ServerState.Failed, LlamaManager.InstallState.Idle, "   ");
 
-        Assert.Contains("crashed or failed to start", d.ToolTip);
+        Assert.Contains("se bloqueó o no pudo iniciarse", d.ToolTip);
     }
 
     // ----- Suspended preset override warning -------------------------------
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Running_With_Suspended_Preset_Is_Amber_And_Says_No_Relaunch()
     {
         // The overrides are suspended but the server IS running (without
@@ -268,13 +268,13 @@ public class ServerStatusPresentationTests
         Assert.Equal(0x99, d.Dot.G);
         Assert.Equal(0x22, d.Dot.B);
         Assert.False(d.CanRelaunch);
-        Assert.Contains("running", d.ToolTip);
+        Assert.Contains("en ejecución", d.ToolTip);
         Assert.Contains("contxt-size", d.ToolTip); // names the refused option
         Assert.Contains("models.user.ini", d.ToolTip); // and the file
-        Assert.Contains("without a relaunch", d.ToolTip);
+        Assert.Contains("sin reiniciarse", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_With_Message_And_Suspended_Preset_Includes_Both()
     {
         // The warning is separate from FailureMessage: both are user-relevant
@@ -290,10 +290,10 @@ public class ServerStatusPresentationTests
         Assert.Contains("The llama server stopped responding.", d.ToolTip);
         Assert.Contains("cache-type-k", d.ToolTip);
         Assert.Contains("models.user.ini", d.ToolTip);
-        Assert.Contains("relaunch", d.ToolTip);
+        Assert.Contains("reiniciar", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void No_Warning_Keeps_The_Legacy_Tooltips_Verbatim()
     {
         // Byte-for-byte compatibility: no warning (parameter omitted, null,
@@ -303,27 +303,27 @@ public class ServerStatusPresentationTests
             string? failure = null, bool installed = false)
             => ServerStatusPresentation.Describe(s, i, failure, installed).ToolTip;
 
-        Assert.Equal("llama server: running",
+        Assert.Equal("servidor llama: en ejecución",
             Tip(LlamaManager.ServerState.Running, LlamaManager.InstallState.Idle));
-        Assert.Equal("llama server: starting…",
+        Assert.Equal("servidor llama: iniciando…",
             Tip(LlamaManager.ServerState.Starting, LlamaManager.InstallState.Idle));
-        Assert.Equal("llama server: not running (crashed or failed to start) — use the relaunch button",
+        Assert.Equal("servidor llama: detenido (se bloqueó o no pudo iniciarse). Usa el botón de reiniciar",
             Tip(LlamaManager.ServerState.Failed, LlamaManager.InstallState.Idle));
-        Assert.Equal("llama server: not running — The llama server stopped responding. Use the relaunch button.",
+        Assert.Equal("servidor llama: detenido. The llama server stopped responding. Usa el botón de reiniciar.",
             Tip(LlamaManager.ServerState.Failed, LlamaManager.InstallState.Idle,
                 "The llama server stopped responding."));
-        Assert.Equal("llama server: stopped",
+        Assert.Equal("servidor llama: detenido",
             Tip(LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Idle));
-        Assert.Equal("llama server: installing llama.cpp — the first run can take a few minutes…",
+        Assert.Equal("servidor llama: instalando llama.cpp; la primera vez puede tardar unos minutos…",
             Tip(LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Installing));
-        Assert.Equal("llama server: updating llama.cpp…",
+        Assert.Equal("servidor llama: actualizando llama.cpp…",
             Tip(LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Installing,
                 installed: true));
-        Assert.Equal("llama server: stopped (install failed) — use the relaunch button",
+        Assert.Equal("servidor llama: detenido (la instalación falló). Usa el botón de reiniciar",
             Tip(LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Failed));
 
         // An explicitly blank warning is the same as none at all.
-        Assert.Equal("llama server: running",
+        Assert.Equal("servidor llama: en ejecución",
             ServerStatusPresentation.Describe(
                 LlamaManager.ServerState.Running, LlamaManager.InstallState.Idle,
                 suspendedPresetOption: "   ").ToolTip);
@@ -331,7 +331,7 @@ public class ServerStatusPresentationTests
 
     // ----- Model Overrides Apply outcomes ----------------------------------
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Apply_Failed_Reload_Reports_A_Failure()
     {
         var d = OverrideApplyPresentation.Describe(
@@ -340,10 +340,10 @@ public class ServerStatusPresentationTests
 
         Assert.Equal(OverrideApplyOutcome.Failed, d.Outcome);
         Assert.True(d.IsError);
-        Assert.Contains("Couldn't apply", d.StatusText);
+        Assert.Contains("No se han podido aplicar", d.StatusText);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Apply_Suspended_Overrides_Names_The_Refused_Option()
     {
         // A suspension is its own truthful outcome even when the reload
@@ -356,10 +356,10 @@ public class ServerStatusPresentationTests
         Assert.Equal(OverrideApplyOutcome.Suspended, d.Outcome);
         Assert.True(d.IsError);
         Assert.Contains("contxt-size", d.StatusText);
-        Assert.Contains("suspended", d.StatusText);
+        Assert.Contains("en pausa", d.StatusText);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Apply_On_A_Running_App_Managed_Server_Is_Applied()
     {
         // Only an app-managed server (it was launched with --models-preset)
@@ -371,10 +371,10 @@ public class ServerStatusPresentationTests
 
         Assert.Equal(OverrideApplyOutcome.AppliedToRunningServer, d.Outcome);
         Assert.False(d.IsError);
-        Assert.Equal("Overrides applied to the running llama server.", d.StatusText);
+        Assert.Equal("Ajustes aplicados al servidor llama en ejecución.", d.StatusText);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Apply_On_An_Applied_External_Server_Is_Deferred_Not_Applied()
     {
         // An adopted external server answers the reload (HTTP 200) but never
@@ -387,12 +387,12 @@ public class ServerStatusPresentationTests
 
         Assert.Equal(OverrideApplyOutcome.DeferredToFutureServer, d.Outcome);
         Assert.False(d.IsError);
-        Assert.DoesNotContain("applied to the running", d.StatusText);
-        Assert.Contains("deferred", d.StatusText);
-        Assert.Contains("app-managed", d.StatusText);
+        Assert.DoesNotContain("aplicados al servidor llama en ejecución", d.StatusText);
+        Assert.Contains("se aplicarán cuando haya", d.StatusText);
+        Assert.Contains("gestionado por la app", d.StatusText);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Apply_With_No_Server_Running_Is_Deferred_To_The_Next_Run()
     {
         var d = OverrideApplyPresentation.Describe(
@@ -401,6 +401,6 @@ public class ServerStatusPresentationTests
 
         Assert.Equal(OverrideApplyOutcome.Deferred, d.Outcome);
         Assert.False(d.IsError);
-        Assert.Contains("they'll apply when the llama server next runs", d.StatusText);
+        Assert.Contains("se aplicarán la próxima vez que se ejecute el servidor llama", d.StatusText);
     }
 }

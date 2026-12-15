@@ -340,7 +340,7 @@ public class ModelItemStateMachineTests
         Assert.False(item.PausedPercentTextVisible);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Paused_Subtitle_Shows_The_Paused_Marker()
     {
         var item = new ModelItem
@@ -355,13 +355,13 @@ public class ModelItemStateMachineTests
         item.DownloadPaused = true;
         item.IsDownloading = false;
 
-        Assert.Equal("Paused", item.SubtitleText);
+        Assert.Equal("En pausa", item.SubtitleText);
     }
 
     [Fact]
     public void Paused_Subtitle_Falls_Back_To_Size_When_Size_Unknown()
     {
-        // Paused before the server reported a size — no bare "Paused" marker.
+        // Paused before the server reported a size — no bare "En pausa" marker.
         var item = new ModelItem
         {
             Parameters = "20B",
@@ -510,7 +510,7 @@ public class ModelItemStateMachineTests
 
     // ----- Download progress captions --------------------------------------
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Deep_Link_Download_Is_Determinate_As_Soon_As_Total_Is_Known()
     {
         // Deep-link rows are populated by the external SSE watcher. Its first
@@ -526,7 +526,7 @@ public class ModelItemStateMachineTests
         Assert.False(item.IsIndeterminateDownload);
         Assert.True(item.DownloadPercentTextVisible);
         Assert.Equal("0%", item.DownloadProgressText);
-        Assert.Contains("downloading 0%", item.RowAccessibleName);
+        Assert.Contains("descargando 0%", item.RowAccessibleName);
 
         item.DownloadFraction = 0.5;
 
@@ -570,7 +570,7 @@ public class ModelItemStateMachineTests
         Assert.Equal(string.Empty, item.SubtitleText);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Subtitle_Shows_Download_Detail_While_Downloading()
     {
         var item = new ModelItem
@@ -585,7 +585,7 @@ public class ModelItemStateMachineTests
 
         // Speed + ETA only — the byte counts live in the progress ring.
         Assert.StartsWith("45 MB/s · ", item.SubtitleText);
-        Assert.EndsWith("left", item.SubtitleText);
+        Assert.EndsWith("restantes", item.SubtitleText);
 
         // No speed estimate yet → an empty detail line (the ring alone
         // carries the progress).
@@ -747,7 +747,7 @@ public class ModelItemStateMachineTests
         Assert.Contains(detail, item.DownloadFailureTooltip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Clearing_DownloadFailed_Also_Clears_The_Classified_Detail()
     {
         var item = new ModelItem
@@ -764,19 +764,19 @@ public class ModelItemStateMachineTests
 
         Assert.Null(item.DownloadFailureInfo);
         Assert.Equal("12.1 GB", item.SubtitleText);
-        Assert.Equal("Download failed", item.DownloadFailureTooltip);
+        Assert.Equal("La descarga ha fallado", item.DownloadFailureTooltip);
         Assert.Contains(nameof(ModelItem.DownloadFailureInfo), raised);
         Assert.Contains(nameof(ModelItem.SubtitleText), raised);
         Assert.Contains(nameof(ModelItem.DownloadFailureTooltip), raised);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_Row_Without_Classification_Keeps_The_Plain_Tooltip_Label()
     {
         var item = new ModelItem();
         item.DownloadFailed = true;
 
-        Assert.Equal("Download failed", item.DownloadFailureTooltip);
+        Assert.Equal("La descarga ha fallado", item.DownloadFailureTooltip);
     }
 
     [Fact]

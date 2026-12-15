@@ -15,22 +15,22 @@ public class LoadFailurePresentationTests
     private const long AccessViolation = -1073741819;    // 0xC0000005
     private const long CtrlCExit = -1073741510;          // 0xC000013A
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void The_Gpu_Oom_Abort_Reads_As_Memory_Trouble()
     {
         var text = LoadFailurePresentation.Describe(FailFastAbort);
 
-        Assert.Contains("GPU memory", text);
-        Assert.Contains("smaller quant", text);
+        Assert.Contains("memoria de la GPU", text);
+        Assert.Contains("una cuantización o un contexto más pequeños", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void An_Access_Violation_Reads_As_A_Crash()
-        => Assert.Contains("crashed", LoadFailurePresentation.Describe(AccessViolation));
+        => Assert.Contains("se bloqueó", LoadFailurePresentation.Describe(AccessViolation));
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void A_Ctrl_C_Exit_Reads_As_Interrupted()
-        => Assert.Contains("interrupted", LoadFailurePresentation.Describe(CtrlCExit));
+        => Assert.Contains("interrumpió", LoadFailurePresentation.Describe(CtrlCExit));
 
     [Fact]
     public void Unknown_Codes_Keep_The_Raw_Value()
@@ -41,14 +41,14 @@ public class LoadFailurePresentationTests
         Assert.Contains("0xF8A432EB", text); // two's complement hex
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void A_Missing_Code_Reads_As_An_Unconfirmed_Load()
-        => Assert.Contains("never confirmed", LoadFailurePresentation.Describe(null));
+        => Assert.Contains("nunca confirmó", LoadFailurePresentation.Describe(null));
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Every_Message_Keeps_The_Actionable_Hint()
     {
         foreach (long? code in new long?[] { FailFastAbort, AccessViolation, CtrlCExit, -1, null })
-            Assert.Contains("Try again", LoadFailurePresentation.Describe(code));
+            Assert.Contains("Vuelve a intentarlo", LoadFailurePresentation.Describe(code));
     }
 }

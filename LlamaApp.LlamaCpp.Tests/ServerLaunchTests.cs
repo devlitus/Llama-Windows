@@ -162,7 +162,7 @@ public sealed class ServerLaunchTests
         Assert.Null(option);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void BindFailureWithoutListeningLine_ProducesActionablePortError()
     {
         const string stderr = """
@@ -176,13 +176,13 @@ public sealed class ServerLaunchTests
             stderr, 49331, ListenAddresses.Localhost, timedOut: false);
 
         Assert.Contains("49331", message);
-        Assert.Contains("already in use", message);
-        Assert.Contains("Stop the other server or process", message);
-        Assert.Contains("different port", message);
-        Assert.Contains("--port <free-port>", message);
+        Assert.Contains("ya está en uso", message);
+        Assert.Contains("Detén el otro servidor o proceso", message);
+        Assert.Contains("otro puerto", message);
+        Assert.Contains("--port <puerto-libre>", message);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void TimeoutWithoutListeningLine_IsExplicitAndKeepsStderrDetail()
     {
         const string stderr = """
@@ -194,11 +194,11 @@ public sealed class ServerLaunchTests
         var message = LlamaManager.FormatStartFailureMessage(
             stderr, 49331, ListenAddresses.Localhost, timedOut: true);
 
-        Assert.Contains("within 15 seconds", message);
-        Assert.Contains("no successful health check", message);
+        Assert.Contains("en 15 segundos", message);
+        Assert.Contains("ninguna comprobación de estado correcta", message);
         Assert.Contains("49331", message);
         Assert.Contains("still initializing, no listener yet", message);
-        Assert.Contains("different port", message);
+        Assert.Contains("otro puerto", message);
     }
 
     [Fact]

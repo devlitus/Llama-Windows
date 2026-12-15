@@ -12,28 +12,28 @@ namespace LlamaApp.Tests;
 /// </summary>
 public class EmptyStatePresentationTests
 {
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Running_Points_At_Browse_Section()
     {
         var text = EmptyStatePresentation.Describe(
             LlamaManager.ServerState.Running, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: true);
 
-        Assert.Contains("No models installed yet", text);
-        Assert.Contains("below", text);
+        Assert.Contains("Todavía no hay modelos instalados", text);
+        Assert.Contains("de abajo", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Starting_Says_Starting()
     {
         var text = EmptyStatePresentation.Describe(
             LlamaManager.ServerState.Starting, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Starting", text);
+        Assert.Contains("Iniciando", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_Server_Does_Not_Claim_Starting()
     {
         // Regression: a crashed server used to show "Starting the llama
@@ -42,22 +42,22 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Failed, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.DoesNotContain("Starting", text);
-        Assert.Contains("isn't running", text);
+        Assert.DoesNotContain("Iniciando", text);
+        Assert.Contains("no se está ejecutando", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_Install_Does_Not_Claim_Starting()
     {
         var text = EmptyStatePresentation.Describe(
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Failed,
             runtimeAlreadyInstalled: false, initialModelLoadCompleted: false);
 
-        Assert.DoesNotContain("Starting", text);
-        Assert.Contains("Couldn't install", text);
+        Assert.DoesNotContain("Iniciando", text);
+        Assert.Contains("No se ha podido instalar", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Installing_Explains_The_First_Run_Wait()
     {
         // The binary install can pull hundreds of MB — the empty state is the
@@ -66,20 +66,20 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Installing,
             runtimeAlreadyInstalled: false, initialModelLoadCompleted: false);
 
-        Assert.Contains("Installing", text);
+        Assert.Contains("Instalando", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Stopped_And_Idle_Is_The_Startup_Moment()
     {
         var text = EmptyStatePresentation.Describe(
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Starting", text);
+        Assert.Contains("Iniciando", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Installing_With_An_Existing_Runtime_Says_Updating()
     {
         // Repair or reinstall over an existing runtime shares
@@ -90,19 +90,19 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Installing,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Updating", text);
-        Assert.DoesNotContain("Installing", text);
-        Assert.DoesNotContain("first run", text);
+        Assert.Contains("Actualizando", text);
+        Assert.DoesNotContain("Instalando", text);
+        Assert.DoesNotContain("la primera vez", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Running_Before_Initial_Model_Load_Does_Not_Flash_Empty()
     {
         var text = EmptyStatePresentation.Describe(
             LlamaManager.ServerState.Running, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Loading", text);
-        Assert.DoesNotContain("No models installed", text);
+        Assert.Contains("Cargando", text);
+        Assert.DoesNotContain("Todavía no hay modelos instalados", text);
     }
 }

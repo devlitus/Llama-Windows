@@ -11,7 +11,7 @@ namespace LlamaApp.LlamaCpp.Tests;
 /// </summary>
 public sealed class ListenAddressesTests
 {
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void BuildList_AlwaysStartsWithAllInterfacesAndLocalhost()
     {
         var list = ListenAddresses.BuildList(new[]
@@ -19,7 +19,7 @@ public sealed class ListenAddressesTests
             new ListenAddress("Ethernet", "192.168.1.10"),
         });
 
-        Assert.Equal("All interfaces", list[0].Name);
+        Assert.Equal("Todas las interfaces", list[0].Name);
         Assert.Equal(ListenAddresses.AllInterfaces, list[0].Address);
         Assert.Equal("Localhost", list[1].Name);
         Assert.Equal(ListenAddresses.Localhost, list[1].Address);
@@ -38,7 +38,7 @@ public sealed class ListenAddressesTests
         Assert.Contains(list, e => e.Name == "Ethernet" && e.Address == "10.0.0.5");
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void BuildList_SortsInterfacesByNameThenAddress()
     {
         var list = ListenAddresses.BuildList(new[]
@@ -49,7 +49,7 @@ public sealed class ListenAddressesTests
         });
 
         // After the two pseudo-addresses, the interfaces are name-then-IP.
-        Assert.Equal(new[] { "All interfaces", "Localhost", "Ethernet", "Ethernet", "Wi-Fi" },
+        Assert.Equal(new[] { "Todas las interfaces", "Localhost", "Ethernet", "Ethernet", "Wi-Fi" },
             list.Select(e => e.Name));
         Assert.Equal(new[] { "10.0.0.4", "10.0.0.5" },
             list.Skip(2).Take(2).Select(e => e.Address));

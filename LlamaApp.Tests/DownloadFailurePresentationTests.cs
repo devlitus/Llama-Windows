@@ -76,30 +76,30 @@ public class DownloadFailurePresentationTests
 
     // ----- Toast body ------------------------------------------------------
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void ToastBody_Known_Kind_Shows_Headline_And_Guidance_Without_Raw_Detail()
     {
         var failure = DownloadFailureClassifier.Classify(null, "El servidor llama no está en marcha", null);
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.StartsWith("Gemma 3 couldn't be downloaded.", body);
+        Assert.StartsWith("No se ha podido descargar Gemma 3.", body);
         Assert.Contains(failure.Headline, body);
         Assert.Contains(failure.Guidance, body);
-        Assert.DoesNotContain("Server said:", body);
+        Assert.DoesNotContain("Respuesta del servidor:", body);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void ToastBody_Unknown_Kind_Appends_The_Raw_Detail()
     {
         var failure = DownloadFailureClassifier.Classify(500, "weird server text", null);
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.Contains("Server said: weird server text.", body);
+        Assert.Contains("Respuesta del servidor: weird server text.", body);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void ToastBody_Truncates_Long_Raw_Detail_To_140_Chars()
     {
         var detail = new string('x', 200);
@@ -107,7 +107,7 @@ public class DownloadFailurePresentationTests
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.Contains("Server said: " + new string('x', 140) + "….", body);
+        Assert.Contains("Respuesta del servidor: " + new string('x', 140) + "….", body);
         Assert.DoesNotContain(new string('x', 141), body);
     }
 
@@ -118,11 +118,11 @@ public class DownloadFailurePresentationTests
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.DoesNotContain("Server said:", body);
+        Assert.DoesNotContain("Respuesta del servidor:", body);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void ToastBody_Null_Failure_Falls_Back_To_A_Plain_Sentence()
-        => Assert.Equal("Gemma 3 couldn't be downloaded.",
+        => Assert.Equal("No se ha podido descargar Gemma 3.",
             DownloadFailurePresentation.ToastBody("Gemma 3", null));
 }

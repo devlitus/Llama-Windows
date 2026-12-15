@@ -15,7 +15,7 @@ public class HubSearchFailureClassifierTests
 
     // ----- Rate limited (429) ----------------------------------------------
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Theory]
     [InlineData(true)]
     [InlineData(false)]
     public void Rate_limited_status_classifies_as_rate_limited(bool tokenConfigured)
@@ -23,15 +23,15 @@ public class HubSearchFailureClassifierTests
         var failure = HubSearchFailureClassifier.Classify(429, null, tokenConfigured);
 
         Assert.Equal(HubSearchFailureKind.RateLimited, failure.Kind);
-        Assert.Contains("rate-limited", failure.Headline, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("limitado", failure.Headline, StringComparison.OrdinalIgnoreCase);
         // Guidance points at the Settings token as the fix.
         Assert.Contains("token", failure.Guidance, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("Settings", failure.Guidance);
+        Assert.Contains("Configuración", failure.Guidance);
     }
 
     // ----- Invalid token (401/403) -----------------------------------------
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Theory]
     [InlineData(401)]
     [InlineData(403)]
     public void Auth_status_with_token_configured_classifies_as_invalid_token(int status)
@@ -40,11 +40,11 @@ public class HubSearchFailureClassifierTests
 
         Assert.Equal(HubSearchFailureKind.InvalidToken, failure.Kind);
         Assert.Contains("token", failure.Headline, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("Settings", failure.Guidance);
-        Assert.Contains("invalid", failure.Headline, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Configuración", failure.Guidance);
+        Assert.Contains("válido", failure.Headline, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Theory]
     [InlineData(401)]
     [InlineData(403)]
     public void Auth_status_without_token_does_not_show_token_guidance(int status)
@@ -53,13 +53,13 @@ public class HubSearchFailureClassifierTests
 
         // No token to blame — fall back to the generic bucket, never token advice.
         Assert.Equal(HubSearchFailureKind.Unknown, failure.Kind);
-        Assert.Equal("Search failed. Try again.", Text(failure));
+        Assert.Equal("La búsqueda ha fallado. Vuelve a intentarlo.", Text(failure));
         Assert.DoesNotContain("token", Text(failure), StringComparison.OrdinalIgnoreCase);
     }
 
     // ----- Other parseable statuses ----------------------------------------
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Theory]
     [InlineData(500, true)]
     [InlineData(500, false)]
     [InlineData(404, true)]
@@ -69,12 +69,12 @@ public class HubSearchFailureClassifierTests
         var failure = HubSearchFailureClassifier.Classify(status, null, tokenConfigured);
 
         Assert.Equal(HubSearchFailureKind.Unknown, failure.Kind);
-        Assert.Equal("Search failed. Try again.", Text(failure));
+        Assert.Equal("La búsqueda ha fallado. Vuelve a intentarlo.", Text(failure));
     }
 
     // ----- Network transport failures (frozen wording) ---------------------
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Theory]
     [InlineData("HttpRequestException")]
     [InlineData("TaskCanceledException")]
     [InlineData("TimeoutException")]
@@ -85,13 +85,13 @@ public class HubSearchFailureClassifierTests
 
         Assert.Equal(HubSearchFailureKind.Network, failure.Kind);
         Assert.Equal(
-            "Couldn't reach Hugging Face. Check your connection and try again.",
+            "No se ha podido conectar con Hugging Face. Comprueba tu conexión y vuelve a intentarlo.",
             Text(failure));
     }
 
     // ----- Unknown fallback (frozen wording) -------------------------------
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Theory]
     [InlineData(null, null)]
     [InlineData(null, "SocketException")]
     [InlineData(null, "SomeWeirdException")]
@@ -100,7 +100,7 @@ public class HubSearchFailureClassifierTests
         var failure = HubSearchFailureClassifier.Classify(status, exceptionType, tokenConfigured: true);
 
         Assert.Equal(HubSearchFailureKind.Unknown, failure.Kind);
-        Assert.Equal("Search failed. Try again.", Text(failure));
+        Assert.Equal("La búsqueda ha fallado. Vuelve a intentarlo.", Text(failure));
     }
 
     // ----- Totality: never throws, always non-empty -------------------------

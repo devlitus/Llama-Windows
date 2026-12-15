@@ -32,7 +32,7 @@ public class DownloadProgressPresentationTests
             DownloadProgressPresentation.FormatDetail(3_200_000_000, 12_100_000_000, 0));
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void FormatDetail_With_Speed_Shows_Rate_And_Eta()
     {
         // 8.9 GB remaining at 45 MB/s ≈ 198 s ≈ ~3 min.
@@ -40,7 +40,7 @@ public class DownloadProgressPresentationTests
             3_200_000_000, 12_100_000_000, 45_000_000);
 
         Assert.StartsWith("45 MB/s · ", text);
-        Assert.EndsWith("left", text);
+        Assert.EndsWith("restantes", text);
     }
 
     [Fact]
@@ -52,21 +52,21 @@ public class DownloadProgressPresentationTests
         Assert.Equal("45 MB/s", text);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void FormatPausedDetail_Is_Just_The_Paused_Marker()
     {
         // A paused download's byte counts and speed/ETA are meaningless —
         // the progress ring shows the frozen position.
-        Assert.Equal("Paused", DownloadProgressPresentation.FormatPausedDetail());
+        Assert.Equal("En pausa", DownloadProgressPresentation.FormatPausedDetail());
     }
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
-    [InlineData(5, "~5 s left")]
-    [InlineData(59, "~59 s left")]
-    [InlineData(61, "~1 min left")]
-    [InlineData(240, "~4 min left")]
-    [InlineData(5_300, "~88 min left")]
-    [InlineData(5_500, "~2 h left")]
+    [Theory]
+    [InlineData(5, "~5 s restantes")]
+    [InlineData(59, "~59 s restantes")]
+    [InlineData(61, "~1 min restantes")]
+    [InlineData(240, "~4 min restantes")]
+    [InlineData(5_300, "~88 min restantes")]
+    [InlineData(5_500, "~2 h restantes")]
     public void FormatEta_Is_Deliberately_Coarse(double seconds, string expected)
     {
         Assert.Equal(expected, DownloadProgressPresentation.FormatEta(seconds));

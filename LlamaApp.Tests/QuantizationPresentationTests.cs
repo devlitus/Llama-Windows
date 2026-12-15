@@ -11,21 +11,21 @@ namespace LlamaApp.Tests;
 /// </summary>
 public class QuantizationPresentationTests
 {
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
-    [InlineData("Q2_K", "Compact")]
-    [InlineData("Q3_K_M", "Compact")]
-    [InlineData("IQ2_XXS", "Compact")]
-    [InlineData("IQ4_XS", "Compact")]
-    [InlineData("Q4_0", "Balanced")]
-    [InlineData("Q4_K_M", "Balanced")]
-    [InlineData("mxfp4", "Balanced")]
-    [InlineData("MXFP4", "Balanced")]
-    [InlineData("Q5_K_M", "Higher quality")]
-    [InlineData("Q6_K", "Higher quality")]
-    [InlineData("Q8_0", "Higher quality")]
-    [InlineData("F16", "Higher quality")]
-    [InlineData("BF16", "Higher quality")]
-    [InlineData("F32", "Higher quality")]
+    [Theory]
+    [InlineData("Q2_K", "Compacta")]
+    [InlineData("Q3_K_M", "Compacta")]
+    [InlineData("IQ2_XXS", "Compacta")]
+    [InlineData("IQ4_XS", "Compacta")]
+    [InlineData("Q4_0", "Equilibrada")]
+    [InlineData("Q4_K_M", "Equilibrada")]
+    [InlineData("mxfp4", "Equilibrada")]
+    [InlineData("MXFP4", "Equilibrada")]
+    [InlineData("Q5_K_M", "Más calidad")]
+    [InlineData("Q6_K", "Más calidad")]
+    [InlineData("Q8_0", "Más calidad")]
+    [InlineData("F16", "Más calidad")]
+    [InlineData("BF16", "Más calidad")]
+    [InlineData("F32", "Más calidad")]
     public void Known_Quants_Map_To_Friendly_Names(string quant, string expected)
     {
         Assert.Equal(expected, QuantizationPresentation.FriendlyName(quant));
@@ -49,10 +49,10 @@ public class QuantizationPresentationTests
         Assert.Equal(quant ?? "", QuantizationPresentation.FriendlyName(quant));
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Mapping_Is_Case_Insensitive_For_Prefixes()
     {
-        Assert.Equal("Balanced", QuantizationPresentation.FriendlyName("q4_k_m"));
-        Assert.Equal("Compact", QuantizationPresentation.FriendlyName("iq3_k"));
+        Assert.Equal("Equilibrada", QuantizationPresentation.FriendlyName("q4_k_m"));
+        Assert.Equal("Compacta", QuantizationPresentation.FriendlyName("iq3_k"));
     }
 }

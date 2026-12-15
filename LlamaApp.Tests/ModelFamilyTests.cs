@@ -166,12 +166,12 @@ public class ModelFamilyTests
         Assert.Equal("1B · 3B · 4B · 5B · 6B", vm.DisplayParameterSizes);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void AccessibleName_Carries_Name_Sizes_And_Affordance()
     {
         var vm = new ModelFamilyViewModel(Family("Gemma 3", featured: false,
             Size("Gemma 3 1B", "1B"), Size("Gemma 3 4B", "4B")));
 
-        Assert.Equal("Gemma 3. Available sizes: 1B, 4B. Open details.", vm.AccessibleName);
+        Assert.Equal("Gemma 3. Tamaños disponibles: 1B, 4B. Abrir detalles.", vm.AccessibleName);
     }
 }

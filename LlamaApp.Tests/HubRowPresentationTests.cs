@@ -37,29 +37,29 @@ public class HubRowPresentationTests
 
     private static readonly DateTimeOffset Now = new(2026, 6, 15, 12, 0, 0, TimeSpan.Zero);
 
-    [Theory(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
-    [InlineData(0, "just now")]                     // same instant
-    [InlineData(-30, "just now")]                   // future (clock skew) clamps
-    [InlineData(30, "just now")]                    // seconds — below the minute bucket
-    [InlineData(60, "1 minute ago")]
-    [InlineData(5 * 60, "5 minutes ago")]
-    [InlineData(59 * 60, "59 minutes ago")]
-    [InlineData(60 * 60, "1 hour ago")]
-    [InlineData(5 * 3600, "5 hours ago")]
-    [InlineData(23 * 3600, "23 hours ago")]
-    [InlineData(24 * 3600, "1 day ago")]
-    [InlineData(3L * 86400, "3 days ago")]
-    [InlineData(6L * 86400, "6 days ago")]
-    [InlineData(7L * 86400, "1 week ago")]
-    [InlineData(13L * 86400, "1 week ago")]         // 13/7 = 1 (integer)
-    [InlineData(14L * 86400, "2 weeks ago")]
-    [InlineData(29L * 86400, "4 weeks ago")]
-    [InlineData(30L * 86400, "1 month ago")]
-    [InlineData(45L * 86400, "1 month ago")]        // 45/30 = 1
-    [InlineData(95L * 86400, "3 months ago")]
-    [InlineData(364L * 86400, "12 months ago")]
-    [InlineData(365L * 86400, "1 year ago")]
-    [InlineData(800L * 86400, "2 years ago")]
+    [Theory]
+    [InlineData(0, "justo ahora")]                     // same instant
+    [InlineData(-30, "justo ahora")]                   // future (clock skew) clamps
+    [InlineData(30, "justo ahora")]                    // seconds — below the minute bucket
+    [InlineData(60, "hace 1 minuto")]
+    [InlineData(5 * 60, "hace 5 minutos")]
+    [InlineData(59 * 60, "hace 59 minutos")]
+    [InlineData(60 * 60, "hace 1 hora")]
+    [InlineData(5 * 3600, "hace 5 horas")]
+    [InlineData(23 * 3600, "hace 23 horas")]
+    [InlineData(24 * 3600, "hace 1 día")]
+    [InlineData(3L * 86400, "hace 3 días")]
+    [InlineData(6L * 86400, "hace 6 días")]
+    [InlineData(7L * 86400, "hace 1 semana")]
+    [InlineData(13L * 86400, "hace 1 semana")]         // 13/7 = 1 (integer)
+    [InlineData(14L * 86400, "hace 2 semanas")]
+    [InlineData(29L * 86400, "hace 4 semanas")]
+    [InlineData(30L * 86400, "hace 1 mes")]
+    [InlineData(45L * 86400, "hace 1 mes")]        // 45/30 = 1
+    [InlineData(95L * 86400, "hace 3 meses")]
+    [InlineData(364L * 86400, "hace 12 meses")]
+    [InlineData(365L * 86400, "hace 1 año")]
+    [InlineData(800L * 86400, "hace 2 años")]
     public void FormatAge_Buckets_Round_Down_With_Sane_Plurals(long ageSeconds, string expected)
     {
         var lastModified = Now - TimeSpan.FromSeconds(ageSeconds);
@@ -75,7 +75,7 @@ public class HubRowPresentationTests
 
     // ---- MetaText assembly (through the view-model) ----
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void MetaText_Joins_Author_Counts_And_Freshness()
     {
         // MetaText reads the real clock (relative time), so anchor the
@@ -90,22 +90,22 @@ public class HubRowPresentationTests
             LastModified = DateTimeOffset.Now - TimeSpan.FromDays(60),
         };
 
-        Assert.Equal("ggml-org · 1.2M downloads · 312 likes · updated 2 months ago", vm.MetaText);
+        Assert.Equal("ggml-org · 1.2M descargas · 312 me gusta · actualizado hace 2 meses", vm.MetaText);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void MetaText_Omits_Unknown_Parts_Individually()
     {
         var vm = new HubModelItemViewModel { RepoId = "org/repo", Downloads = 999, Likes = 0 };
 
-        Assert.Equal("999 downloads", vm.MetaText); // no author, no likes, no freshness
+        Assert.Equal("999 descargas", vm.MetaText); // no author, no likes, no freshness
 
         var fresh = new HubModelItemViewModel
         {
             RepoId = "org/repo",
             LastModified = DateTimeOffset.Now - TimeSpan.FromSeconds(30),
         };
-        Assert.Equal("updated just now", fresh.MetaText);
+        Assert.Equal("actualizado justo ahora", fresh.MetaText);
     }
 
     [Fact]

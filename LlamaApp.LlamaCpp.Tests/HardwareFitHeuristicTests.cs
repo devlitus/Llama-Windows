@@ -50,7 +50,7 @@ public class HardwareFitHeuristicTests
         Assert.Equal(HardwareFitLevel.Fit, q4.Level);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Fits_Fully_In_Gpu_Vram_Notes_The_Gpu_Run()
     {
         // The user's sample machine: 14143 MiB free on the RTX 4060 Ti.
@@ -58,11 +58,11 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(13UL << 30), devices, 16UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("GPU memory", result.Note);
-        Assert.DoesNotContain("slow", result.Note);
+        Assert.Contains("memoria de GPU", result.Note);
+        Assert.DoesNotContain("lentas", result.Note);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Over_Vram_But_In_The_Combined_Budget_Fits_Split()
     {
         // 12 GB on an 8 GiB GPU + 32 GB RAM machine: llama.cpp splits the
@@ -70,21 +70,21 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(12_000_000_000UL), MidRangeGpu, 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("split", result.Note);
-        Assert.Contains("loading and responses may be slower", result.Note);
+        Assert.Contains("se reparte", result.Note);
+        Assert.Contains("la carga y las respuestas pueden ser más lentas", result.Note);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Cpu_Only_Machine_Fits_In_System_Memory()
     {
         var result = HardwareFitHeuristic.Classify(Estimate(10_000_000_000UL), [], 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("system memory", result.Note);
-        Assert.Contains("loading and responses may be slow", result.Note);
+        Assert.Contains("memoria del sistema", result.Note);
+        Assert.Contains("la carga y las respuestas pueden ser lentas", result.Note);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Failed_Device_Probe_Does_Not_Claim_A_Cpu_Only_First_Launch()
     {
         // Before llama.cpp is installed there is no binary to query. That is
@@ -95,12 +95,12 @@ public class HardwareFitHeuristicTests
             Estimate(4_000_000_000UL), probe, 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Might, result.Level);
-        Assert.Contains("couldn't be checked", result.Note);
-        Assert.DoesNotContain("runs in system memory", result.Note);
-        Assert.DoesNotContain("runs split", result.Note);
+        Assert.Contains("no se ha podido comprobar la GPU", result.Note);
+        Assert.DoesNotContain("se ejecuta en la memoria del sistema", result.Note);
+        Assert.DoesNotContain("se reparte", result.Note);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Successful_Empty_Device_Probe_Still_Means_Cpu_Only()
     {
         var probe = new DeviceProbe(true, []);
@@ -109,10 +109,10 @@ public class HardwareFitHeuristicTests
             Estimate(4_000_000_000UL), probe, 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("runs in system memory", result.Note);
+        Assert.Contains("se ejecuta en la memoria del sistema", result.Note);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Tight_Within_The_Budget_Is_Might()
     {
         // 11.5 GB against a 12 GB budget (16 GB free RAM, no GPU): inside
@@ -120,10 +120,10 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(11_500_000_000UL), [], 16_000_000_000UL);
 
         Assert.Equal(HardwareFitLevel.Might, result.Level);
-        Assert.Contains("Tight fit", result.Note);
+        Assert.Contains("Cabe justo", result.Note);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Slightly_Over_The_Budget_Is_Might()
     {
         // 12.5 GB against a 12 GB budget — within the optimism band (the
@@ -131,16 +131,16 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(12_500_000_000UL), [], 16_000_000_000UL);
 
         Assert.Equal(HardwareFitLevel.Might, result.Level);
-        Assert.Contains("Might fit", result.Note);
+        Assert.Contains("Podría caber", result.Note);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Far_Over_The_Budget_Is_NoWay()
     {
         var result = HardwareFitHeuristic.Classify(Estimate(20_000_000_000UL), [], 16_000_000_000UL);
 
         Assert.Equal(HardwareFitLevel.NoWay, result.Level);
-        Assert.Contains("Won't fit", result.Note);
+        Assert.Contains("No cabe", result.Note);
     }
 
     [Fact]

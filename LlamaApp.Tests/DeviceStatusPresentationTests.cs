@@ -35,7 +35,7 @@ public class DeviceStatusPresentationTests
         Assert.Equal("", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Successful_Empty_Probe_Shows_The_Cpu_Indicator()
     {
         // "(none)" from the CLI = genuinely no accelerator → the dimmed CPU
@@ -44,10 +44,10 @@ public class DeviceStatusPresentationTests
 
         Assert.Equal(DeviceStatusPresentation.IndicatorKind.Cpu, d.Kind);
         Assert.True(d.Visible);
-        Assert.Contains("No accelerator detected", d.ToolTip);
+        Assert.Contains("No se ha detectado ningún acelerador", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Cpu_Only_Devices_Count_As_No_Accelerator()
     {
         // Some builds list the CPU itself as a device — that's still a
@@ -64,10 +64,10 @@ public class DeviceStatusPresentationTests
         var d = DeviceStatusPresentation.Describe(probeSucceeded: true, [cpu]);
 
         Assert.Equal(DeviceStatusPresentation.IndicatorKind.Cpu, d.Kind);
-        Assert.Contains("No accelerator detected", d.ToolTip);
+        Assert.Contains("No se ha detectado ningún acelerador", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Single_Device_Shows_With_Name_And_Free_Memory()
     {
         var d = DeviceStatusPresentation.Describe(probeSucceeded: true,
@@ -76,14 +76,14 @@ public class DeviceStatusPresentationTests
         Assert.Equal(DeviceStatusPresentation.IndicatorKind.Gpu, d.Kind);
 
         Assert.True(d.Visible);
-        Assert.Contains("GPU acceleration available", d.ToolTip);
+        Assert.Contains("Aceleración GPU disponible", d.ToolTip);
         Assert.Contains("NVIDIA GeForce RTX 4060 Ti", d.ToolTip);
-        Assert.Contains("free", d.ToolTip);
-        // No "N devices" count for a single-GPU machine.
-        Assert.DoesNotContain("devices", d.ToolTip);
+        Assert.Contains("libres", d.ToolTip);
+        // No "N dispositivos" count for a single-GPU machine.
+        Assert.DoesNotContain("dispositivos", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Multiple_Devices_List_Each_And_Count_Them()
     {
         var d = DeviceStatusPresentation.Describe(probeSucceeded: true,
@@ -93,18 +93,18 @@ public class DeviceStatusPresentationTests
         ]);
 
         Assert.True(d.Visible);
-        Assert.Contains("2 devices", d.ToolTip);
+        Assert.Contains("2 dispositivos", d.ToolTip);
         Assert.Contains("NVIDIA GeForce RTX 4060 Ti", d.ToolTip);
         Assert.Contains("AMD Radeon RX 7900 XTX", d.ToolTip);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Free_Memory_Uses_The_Same_Format_As_Fit_Messaging()
     {
         const ulong free = 14_143UL << 20;
         var list = DeviceStatusPresentation.DescribeDeviceList([Gpu("GPU", free)]);
 
-        Assert.Equal($"GPU ({MemoryFit.FormatBytes(free)} free)", list);
+        Assert.Equal($"GPU ({MemoryFit.FormatBytes(free)} libres)", list);
     }
 
     [Fact]

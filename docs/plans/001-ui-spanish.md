@@ -73,8 +73,8 @@ Commit: `fix(ui): format counts and sizes with a fixed culture`
 ### T6 — Reactivar los tests desactivados por la traducción (llama-dev)
 Depende de: T2, T3, T4, T5 · Paralela con: —
 Objetivo: ningún `Skip = "Pendiente: el texto esperado está en inglés…"`.
-- [ ] T6.1 Quitar los `Skip` de traducción de `LlamaApp.LlamaCpp.Tests` y poner el texto esperado en español.
-- [ ] T6.2 Quitar los `Skip` de traducción de `LlamaApp.Tests` y poner el texto esperado en español.
+- [x] T6.1 Quitar los `Skip` de traducción de `LlamaApp.LlamaCpp.Tests` y poner el texto esperado en español.
+- [x] T6.2 Quitar los `Skip` de traducción de `LlamaApp.Tests` y poner el texto esperado en español.
 Verificar: las dos suites sin fallos y sin `Skip` de traducción (`grep -rn "Pendiente: el texto esperado" LlamaApp*Tests` vacío).
 Commit: `test(ui): re-enable tests with Spanish expectations`
 

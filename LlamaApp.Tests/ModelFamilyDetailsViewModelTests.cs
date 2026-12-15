@@ -17,7 +17,7 @@ namespace LlamaApp.Tests;
 /// </summary>
 public sealed class ModelFamilyDetailsViewModelTests
 {
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Inputs_Follow_Selected_Size_And_Download()
     {
         var host = new FakeHost();
@@ -30,24 +30,24 @@ public sealed class ModelFamilyDetailsViewModelTests
             ],
         };
         var vm = new ModelFamilyDetailsViewModel(family, host);
-        Assert.Equal("Text, Audio", vm.InputsText);
+        Assert.Equal("Texto, Audio", vm.InputsText);
         var notifications = new List<string?>();
         vm.PropertyChanged += (_, e) => notifications.Add(e.PropertyName);
 
         vm.SelectSize(vm.Sizes[1]);
 
-        Assert.Equal("Text, Image, Video", vm.InputsText);
+        Assert.Equal("Texto, Imagen, Vídeo", vm.InputsText);
         Assert.Contains(nameof(vm.InputsText), notifications);
         vm.DownloadVariant(Assert.Single(vm.Variants));
         Assert.Same(family.Sizes[1], Assert.Single(host.Downloads).size);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Empty_Family_And_Empty_Inputs_Have_Visible_Outcomes()
     {
-        Assert.Equal("Unknown", new ModelFamilyDetailsViewModel(new ModelFamily(), new FakeHost()).InputsText);
+        Assert.Equal("Desconocidas", new ModelFamilyDetailsViewModel(new ModelFamily(), new FakeHost()).InputsText);
         var family = new ModelFamily { Sizes = [new ModelFamilySize { InputModalities = [] }] };
-        Assert.Equal("None declared", new ModelFamilyDetailsViewModel(family, new FakeHost()).InputsText);
+        Assert.Equal("Ninguna declarada", new ModelFamilyDetailsViewModel(family, new FakeHost()).InputsText);
     }
 
     private sealed class FakeHost : IModelFamilyDetailsHost
@@ -117,14 +117,14 @@ public sealed class ModelFamilyDetailsViewModelTests
         Assert.Equal("", vm.Variants[1].StateCaption);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Variants_Lead_With_The_Friendly_Name_And_Carry_The_Raw_Detail()
     {
         var vm = new ModelFamilyDetailsViewModel(Gemma(), new FakeHost());
 
-        Assert.Equal("Balanced", vm.Variants[0].FriendlyName);
+        Assert.Equal("Equilibrada", vm.Variants[0].FriendlyName);
         Assert.Equal("Q4_K_M · 2.5 GB", vm.Variants[0].DetailText);
-        Assert.Equal("Higher quality", vm.Variants[1].FriendlyName);
+        Assert.Equal("Más calidad", vm.Variants[1].FriendlyName);
     }
 
     [Fact]
@@ -152,7 +152,7 @@ public sealed class ModelFamilyDetailsViewModelTests
         Assert.Equal("4B", vm.SelectedSize?.Label);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public void Installed_Variants_Are_Marked_And_Not_Selectable()
     {
         var host = new FakeHost();
@@ -161,7 +161,7 @@ public sealed class ModelFamilyDetailsViewModelTests
 
         Assert.True(vm.Variants[0].IsInstalled);
         Assert.False(vm.Variants[0].IsSelectable);
-        Assert.Equal("Installed", vm.Variants[0].StateCaption);
+        Assert.Equal("Instalado", vm.Variants[0].StateCaption);
         Assert.False(vm.Variants[1].IsInstalled);
         Assert.True(vm.Variants[1].IsSelectable);
     }
@@ -205,14 +205,14 @@ public sealed class ModelFamilyDetailsViewModelTests
     // ---- Fit evaluation ----
 
     /// <summary>Probe that fits builds below a size threshold — the rest
-    /// get a "won't fit" verdict and its note.</summary>
+    /// get a "no cabe" verdict and its note.</summary>
     private static Func<ModelFamilySize, ModelFamilyBuild, CancellationToken, Task<VariantFitVerdict>>
         FitBelow(ulong thresholdBytes) =>
         (_, build, _) => Task.FromResult(new VariantFitVerdict(
             build.SizeBytes < thresholdBytes ? HardwareFitLevel.Fit : HardwareFitLevel.NoWay,
-            build.SizeBytes < thresholdBytes ? null : "Won't fit: needs about 99 GB."));
+            build.SizeBytes < thresholdBytes ? null : "No cabe: necesita unos 99 GB."));
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public async Task Unfit_Variants_Tint_Red_And_Carry_The_Fit_Note()
     {
         // Only the 2.5 GB build fits: the 4.9 GB one must turn red (but
@@ -226,13 +226,13 @@ public sealed class ModelFamilyDetailsViewModelTests
         Assert.Null(fits.RowTooltip); // no note from the probe → no tooltip
 
         Assert.Equal(HardwareFitLevel.NoWay, unfit.FitLevel);
-        Assert.Equal("Won't fit: needs about 99 GB.", unfit.RowTooltip);
+        Assert.Equal("No cabe: necesita unos 99 GB.", unfit.RowTooltip);
         Assert.True(unfit.IsSelectable); // red, not disabled
         // The color shows the level on screen; the accessible name words it.
-        Assert.Contains("won't fit", unfit.AccessibleName);
+        Assert.Contains("no cabe", unfit.AccessibleName);
     }
 
-    [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
+    [Fact]
     public async Task Variant_Rows_Tint_Green_Yellow_Red_By_Level()
     {
         // One build per level: the row's level must map through to the
@@ -248,7 +248,7 @@ public sealed class ModelFamilyDetailsViewModelTests
 
         Assert.Equal(HardwareFitLevel.Fit, vm.Variants[0].FitLevel);
         Assert.Equal(HardwareFitLevel.Might, vm.Variants[1].FitLevel);
-        Assert.Contains("might fit", vm.Variants[1].AccessibleName);
+        Assert.Contains("podría caber", vm.Variants[1].AccessibleName);
 
         vm.SelectSize(vm.Sizes[1]);
         var red = Assert.Single(vm.Variants);
@@ -269,7 +269,7 @@ public sealed class ModelFamilyDetailsViewModelTests
 
         Assert.False(vm.Sizes[1].FitsOnDevice);
         Assert.Equal(0.4, vm.Sizes[1].CellOpacity);
-        Assert.StartsWith("Won't fit", vm.Sizes[1].CellTooltip);
+        Assert.StartsWith("No cabe", vm.Sizes[1].CellTooltip);
     }
 
     [Fact]
