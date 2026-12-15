@@ -64,52 +64,52 @@ Habrá una tarjeta nueva en Configuración > Llama, con la lógica de la interfa
 ### T1 — Emitir los flags de agente en el lanzamiento (llama-dev)
 Depende de: — · Paralela con: T2
 Objetivo: `LlamaManager` traduce las cuatro opciones a flags con una lista de herramientas normalizada, y un cambio en ellas cuenta como ajuste de lanzamiento.
-- [ ] T1.1 Añadir `internal static readonly IReadOnlyList<string> SupportedServerTools` con las 7 herramientas en el orden de la ayuda. Comentario *why*: lista explícita, nunca `all`, para que una subida del runtime no active herramientas nuevas sin aviso — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.SupportedServerTools`)
-- [ ] T1.2 Añadir `internal static string NormalizeServerTools(string? csv)`: separa por comas, recorta, descarta lo que no esté en la lista, quita duplicados y devuelve un CSV en orden canónico (`""` si no queda nada) — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.NormalizeServerTools`)
-- [ ] T1.3 Añadir las propiedades `ChatAgentMode`, `ServerTools`, `McpProxy` y `McpProxyAllowPrivateUrls`, con doc-comment al estilo de `CacheTypeK` (solo servidores lanzados por la app) — `LlamaApp.LlamaCpp/LlamaManager.cs`
-- [ ] T1.4 Añadir al final del record `bool ChatAgentMode = false, string? ServerTools = null, bool McpProxy = false, bool McpProxyAllowPrivateUrls = false` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.LaunchSettings`)
-- [ ] T1.5 Normalizar `ServerTools` con `NormalizeServerTools` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.ApplyLaunchSettings`, bloque `next = next with`)
-- [ ] T1.6 Comparar los cuatro campos nuevos — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.LaunchDiffers`)
-- [ ] T1.7 Incluir los cuatro campos en el snapshot — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.CurrentLaunchSettings`)
-- [ ] T1.8 Copiar los cuatro valores a las propiedades — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.ApplyLaunchSettings`)
-- [ ] T1.9 Añadir los parámetros opcionales equivalentes tras `modelsDir` y emitir los flags antes de `--models-preset` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.BuildServeArguments`):
+- [x] T1.1 Añadir `internal static readonly IReadOnlyList<string> SupportedServerTools` con las 7 herramientas en el orden de la ayuda. Comentario *why*: lista explícita, nunca `all`, para que una subida del runtime no active herramientas nuevas sin aviso — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.SupportedServerTools`)
+- [x] T1.2 Añadir `internal static string NormalizeServerTools(string? csv)`: separa por comas, recorta, descarta lo que no esté en la lista, quita duplicados y devuelve un CSV en orden canónico (`""` si no queda nada) — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.NormalizeServerTools`)
+- [x] T1.3 Añadir las propiedades `ChatAgentMode`, `ServerTools`, `McpProxy` y `McpProxyAllowPrivateUrls`, con doc-comment al estilo de `CacheTypeK` (solo servidores lanzados por la app) — `LlamaApp.LlamaCpp/LlamaManager.cs`
+- [x] T1.4 Añadir al final del record `bool ChatAgentMode = false, string? ServerTools = null, bool McpProxy = false, bool McpProxyAllowPrivateUrls = false` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.LaunchSettings`)
+- [x] T1.5 Normalizar `ServerTools` con `NormalizeServerTools` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.ApplyLaunchSettings`, bloque `next = next with`)
+- [x] T1.6 Comparar los cuatro campos nuevos — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.LaunchDiffers`)
+- [x] T1.7 Incluir los cuatro campos en el snapshot — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.CurrentLaunchSettings`)
+- [x] T1.8 Copiar los cuatro valores a las propiedades — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.ApplyLaunchSettings`)
+- [x] T1.9 Añadir los parámetros opcionales equivalentes tras `modelsDir` y emitir los flags antes de `--models-preset` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.BuildServeArguments`):
   - Con el modo apagado no se emite nada.
   - Con el modo encendido, `--ui-agent`.
   - `--tools <csv normalizado>` si la lista no queda vacía.
   - `--ui-mcp-proxy` si está activo.
   - `--ui-mcp-proxy-allow-private-urls` solo junto con el proxy.
   - Comentario: nunca `--agent` ni `--allow-unauthenticated-tools`.
-- [ ] T1.10 Pasar los cuatro valores — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.StartServerCoreAsync`, llamada a `BuildServeArguments`)
-- [ ] T1.11 Añadir los flags a la línea del log `starting llama server:` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.StartServerCoreAsync`)
-- [ ] T1.12 Test: por defecto no se emite `--ui-agent`, `--tools`, `--ui-mcp-proxy*`, `--agent` ni `--allow-unauthenticated-tools` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
-- [ ] T1.13 Test: con el modo apagado, herramientas y proxy se ignoran — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
-- [ ] T1.14 Test: el modo encendido emite `--ui-agent` antes de `--models-preset` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
-- [ ] T1.15 Test: `--tools` lleva el CSV normalizado y nunca `all` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
-- [ ] T1.16 Test: `--ui-mcp-proxy-allow-private-urls` solo aparece con `--ui-mcp-proxy` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
-- [ ] T1.17 Test: los argumentos personalizados siguen al final con todo activo — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
-- [ ] T1.18 Test (`[Theory]`): `NormalizeServerTools` con nulo/vacío, nombres desconocidos, espacios, duplicados, desorden y `all` → CSV canónico — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
-- [ ] T1.19 Test: cada campo nuevo hace verdadero `LaunchDiffers` y deja falso `EndpointDiffers` — `LlamaApp.LlamaCpp.Tests/LlamaManagerLaunchSettingsTests.cs`
-- [ ] T1.20 Test: dos CSV equivalentes en otro orden no cuentan como cambio tras `ApplyLaunchSettings` — `LlamaApp.LlamaCpp.Tests/LlamaManagerLaunchSettingsTests.cs`
+- [x] T1.10 Pasar los cuatro valores — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.StartServerCoreAsync`, llamada a `BuildServeArguments`)
+- [x] T1.11 Añadir los flags a la línea del log `starting llama server:` — `LlamaApp.LlamaCpp/LlamaManager.cs` (`LlamaManager.StartServerCoreAsync`)
+- [x] T1.12 Test: por defecto no se emite `--ui-agent`, `--tools`, `--ui-mcp-proxy*`, `--agent` ni `--allow-unauthenticated-tools` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
+- [x] T1.13 Test: con el modo apagado, herramientas y proxy se ignoran — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
+- [x] T1.14 Test: el modo encendido emite `--ui-agent` antes de `--models-preset` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
+- [x] T1.15 Test: `--tools` lleva el CSV normalizado y nunca `all` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
+- [x] T1.16 Test: `--ui-mcp-proxy-allow-private-urls` solo aparece con `--ui-mcp-proxy` — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
+- [x] T1.17 Test: los argumentos personalizados siguen al final con todo activo — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
+- [x] T1.18 Test (`[Theory]`): `NormalizeServerTools` con nulo/vacío, nombres desconocidos, espacios, duplicados, desorden y `all` → CSV canónico — `LlamaApp.LlamaCpp.Tests/LlamaManagerArgumentsTests.cs`
+- [x] T1.19 Test: cada campo nuevo hace verdadero `LaunchDiffers` y deja falso `EndpointDiffers` — `LlamaApp.LlamaCpp.Tests/LlamaManagerLaunchSettingsTests.cs`
+- [x] T1.20 Test: dos CSV equivalentes en otro orden no cuentan como cambio tras `ApplyLaunchSettings` — `LlamaApp.LlamaCpp.Tests/LlamaManagerLaunchSettingsTests.cs`
 Verificar: `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release --filter "FullyQualifiedName~LlamaManagerArgumentsTests|FullyQualifiedName~LlamaManagerLaunchSettingsTests"`
 Commit: `feat(runtime): launch the server with chat agent mode, server tools and MCP proxy flags`
 
 ### T2 — Guardar las opciones en Settings (llama-dev)
 Depende de: — · Paralela con: T1
 Objetivo: cuatro ajustes persistidos, desactivados por defecto (`Settings` ya está en `SettingsJsonContext` y `List<string>` ya se serializa en `ModelFolders`).
-- [ ] T2.1 Añadir `public bool EnableChatAgentMode { get; set; } = false;` con doc-comment *why* — `Settings.cs`
-- [ ] T2.2 Añadir `public List<string> ChatServerTools { get; set; } = [];` con un doc-comment: se filtra al lanzar y la lista se reemplaza al guardar, no se modifica — `Settings.cs`
-- [ ] T2.3 Añadir `public bool EnableMcpProxy { get; set; } = false;` — `Settings.cs`
-- [ ] T2.4 Añadir `public bool McpProxyAllowPrivateUrls { get; set; } = false;` — `Settings.cs`
-- [ ] T2.5 Test: los cuatro valores por defecto (false y lista vacía) — `LlamaApp.Tests/SettingsChatAgentTests.cs`
-- [ ] T2.6 Test: un JSON antiguo sin las propiedades da los valores por defecto — `LlamaApp.Tests/SettingsChatAgentTests.cs`
-- [ ] T2.7 Test: round-trip JSON con todo activo y dos herramientas — `LlamaApp.Tests/SettingsChatAgentTests.cs`
+- [x] T2.1 Añadir `public bool EnableChatAgentMode { get; set; } = false;` con doc-comment *why* — `Settings.cs`
+- [x] T2.2 Añadir `public List<string> ChatServerTools { get; set; } = [];` con un doc-comment: se filtra al lanzar y la lista se reemplaza al guardar, no se modifica — `Settings.cs`
+- [x] T2.3 Añadir `public bool EnableMcpProxy { get; set; } = false;` — `Settings.cs`
+- [x] T2.4 Añadir `public bool McpProxyAllowPrivateUrls { get; set; } = false;` — `Settings.cs`
+- [x] T2.5 Test: los cuatro valores por defecto (false y lista vacía) — `LlamaApp.Tests/SettingsChatAgentTests.cs`
+- [x] T2.6 Test: un JSON antiguo sin las propiedades da los valores por defecto — `LlamaApp.Tests/SettingsChatAgentTests.cs`
+- [x] T2.7 Test: round-trip JSON con todo activo y dos herramientas — `LlamaApp.Tests/SettingsChatAgentTests.cs`
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release --filter "FullyQualifiedName~SettingsChatAgentTests"`
 Commit: `feat(settings): persist chat agent mode, server tools and MCP proxy preferences`
 
 ### T3 — Lógica pura de la tarjeta (llama-dev)
 Depende de: T1 · Paralela con: T2
 Objetivo: los textos, la habilitación de los controles y los avisos, probados sin WinUI.
-- [ ] T3.1 Crear la clase estática con `ToolLabels`, un diccionario ordenado de id de herramienta → etiqueta en español aprobada en la pregunta 5 — `Views/ChatAgentSettingsPresentation.cs` (`ChatAgentSettingsPresentation.ToolLabels`)
+- [ ] T3.1 Crear la clase estática con `ToolLabels` (en el orden real de `LlamaManager.SupportedServerTools`, el de `llama serve --help`: read_file, file_glob_search, grep_search, exec_shell_command, write_file, edit_file, get_info), un diccionario ordenado de id de herramienta → etiqueta en español aprobada en la pregunta 5 — `Views/ChatAgentSettingsPresentation.cs` (`ChatAgentSettingsPresentation.ToolLabels`)
 - [ ] T3.2 Añadir `ToolsAndProxyEnabled(bool agentMode)` — `Views/ChatAgentSettingsPresentation.cs`
 - [ ] T3.3 Añadir `PrivateUrlsEnabled(bool agentMode, bool proxy)` — `Views/ChatAgentSettingsPresentation.cs`
 - [ ] T3.4 Añadir `Warning(bool agentMode, IReadOnlyCollection<string> tools, bool proxy, bool privateUrls)`, que devuelve `string?` y concatena los avisos de la pregunta 5 (null si no aplica ninguno) — `Views/ChatAgentSettingsPresentation.cs`
@@ -125,7 +125,7 @@ Commit: `feat(settings): add presentation logic for the chat agent mode card`
 ### T4 — Conectar la tarjeta y el arranque (llama-dev)
 Depende de: T1, T2, T3 · Paralela con: —
 Objetivo: el usuario configura el modo agente en Configuración > Llama y el servidor de la app se reinicia con los flags.
-- [ ] T4.1 Pasar `EnableChatAgentMode`, `string.Join(",", ChatServerTools)`, `EnableMcpProxy` y `McpProxyAllowPrivateUrls` — `App.xaml.cs` (`App.BuildLaunchSettings`)
+- [ ] T4.1 Pasar `EnableChatAgentMode`, `string.Join(",", ChatServerTools ?? [])` (un settings.json editado a mano puede traer `null`), `EnableMcpProxy` y `McpProxyAllowPrivateUrls` — `App.xaml.cs` (`App.BuildLaunchSettings`)
 - [ ] T4.2 Añadir una `RowDefinition` «Chat agent mode» tras «Key/Value cache» — `SettingsWindow.xaml` (página Llama)
 - [ ] T4.3 Renumerar a `Grid.Row` 5/6/7 las tarjetas «Custom serve arguments», «Model overrides» e «Installation folder» — `SettingsWindow.xaml`
 - [ ] T4.4 Añadir en `Grid.Row="4"` (`Grid.ColumnSpan="2"`) la tarjeta con título, descripción y `CheckBox x:Name="ChatAgentModeBox"` (`Click="ChatAgentOption_Click"`) — `SettingsWindow.xaml`
@@ -173,3 +173,10 @@ Depende de: T4 · Paralela con: —
 - **Argumentos personalizados:** `--ui-agent` no tiene forma negativa, y un `--agent` o `--tools` en los argumentos personalizados gana al interruptor (ver la pregunta 7).
 - **Subidas del runtime:** la lista de herramientas y los nombres de los flags pueden cambiar. Si se renombra un flag, el servidor lo rechaza y el motivo sale en el punto de estado. Hay que repasar `SupportedServerTools` al subir `LlamaVersion.LLAMA_VERSION`.
 - **Paridad con Mac:** no hay ajuste equivalente referenciado; es una diferencia nueva.
+
+## Pendientes
+
+Hallazgos no bloqueantes de la revisión de T1:
+- `LaunchDiffers` cuenta como cambio `ServerTools`/`McpProxy`/`McpProxyAllowPrivateUrls` aunque `ChatAgentMode` esté apagado (reinicio innecesario, solo editando settings.json a mano). Arreglo opcional: compararlos solo si el modo agente está activo en alguno de los dos snapshots.
+- Falta un test directo de `LaunchDiffers` con dos CSV equivalentes en otro orden (el actual pasaría también sin normalizar).
+- `EquivalentToolLists_InAnotherOrder_AreNotAChange` llama a `Reset()` al final sin `try/finally`.
