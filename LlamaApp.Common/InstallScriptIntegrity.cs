@@ -132,8 +132,8 @@ public static class InstallScriptIntegrity
         var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
         if (encoded.Length > MaxEncodedCommandChars)
             throw new InvalidDataException(
-                $"install.ps1 is too large to execute in memory ({encoded.Length} > {MaxEncodedCommandChars} encoded characters). " +
-                "Refusing to write it to disk.");
+                $"install.ps1 es demasiado grande para ejecutarlo en memoria ({encoded.Length} > {MaxEncodedCommandChars} caracteres codificados). " +
+                "No se escribe en disco.");
         return encoded;
     }
 
@@ -151,7 +151,7 @@ public static class InstallScriptIntegrity
         while ((read = await stream.ReadAsync(chunk, cancel)) > 0)
         {
             if (buffer.Length + read > maxBytes)
-                throw new InvalidDataException($"install.ps1 exceeds the {maxBytes}-byte limit.");
+                throw new InvalidDataException($"install.ps1 supera el límite de {maxBytes} bytes.");
             buffer.Write(chunk, 0, read);
         }
         return buffer.ToArray();
@@ -160,10 +160,10 @@ public static class InstallScriptIntegrity
     /// <summary>Human-readable reason for refusing a script.</summary>
     public static string Describe(InstallScriptVerdict verdict) => verdict switch
     {
-        InstallScriptVerdict.HttpError => "the server returned a non-200 response",
-        InstallScriptVerdict.Redirected => "the server redirected the download (redirects are refused)",
-        InstallScriptVerdict.WrongUri => $"the response did not come from {ExpectedScriptUrl}",
-        InstallScriptVerdict.TooLarge => $"the script exceeds the {MaxBytes}-byte limit",
-        _ => "the response was accepted",
+        InstallScriptVerdict.HttpError => "el servidor devolvió una respuesta distinta de 200",
+        InstallScriptVerdict.Redirected => "el servidor redirigió la descarga (no se admiten redirecciones)",
+        InstallScriptVerdict.WrongUri => $"la respuesta no procede de {ExpectedScriptUrl}",
+        InstallScriptVerdict.TooLarge => $"el script supera el límite de {MaxBytes} bytes",
+        _ => "se aceptó la respuesta",
     };
 }

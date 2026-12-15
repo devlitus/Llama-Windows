@@ -79,7 +79,7 @@ public static class LocalModelImport
     public static LocalModelImportResult Import(string sourcePath, string modelsDir)
     {
         if (!File.Exists(sourcePath))
-            throw new FileNotFoundException("Model file not found.", sourcePath);
+            throw new FileNotFoundException("No se ha encontrado el archivo del modelo.", sourcePath);
 
         // An mmproj sidecar opened directly: it's a projector, not a model —
         // resolve to the main model file sitting next to it.
@@ -247,8 +247,8 @@ public static class LocalModelImport
             return candidates[0];
 
         throw new IOException(
-            $"'{Path.GetFileName(sidecarPath)}' is a multimodal projector sidecar, not a model. " +
-            "Open the model file it belongs to (the other .gguf in the same folder) instead.");
+            $"'{Path.GetFileName(sidecarPath)}' es un proyector multimodal auxiliar, no un modelo. " +
+            "Abre el archivo del modelo al que pertenece (el otro .gguf de la misma carpeta).");
     }
 
     private static LocalModelImportResult ImportSingleFile(
@@ -349,8 +349,11 @@ public static class LocalModelImport
         var needed = new FileInfo(sourcePath).Length;
         if (!DiskSpace.HasEnoughSpace(volumeHintDir, (ulong)needed, out var freeBytes))
             throw new IOException(
-                $"Not enough space on the models drive " +
-                $"({freeBytes / 1_073_741_824.0:F1} GiB free, {needed / 1_073_741_824.0:F1} GiB needed)");
+                // InvariantCulture: numbers in the UI use a decimal point
+                // whatever the Windows language (same rule as FormatBytes).
+                string.Create(System.Globalization.CultureInfo.InvariantCulture,
+                    $"No hay espacio suficiente en la unidad de modelos " +
+                    $"({freeBytes / 1_073_741_824.0:F1} GiB libres, {needed / 1_073_741_824.0:F1} GiB necesarios)"));
         File.Copy(sourcePath, targetPath, overwrite: true);
         return false;
     }
@@ -387,7 +390,7 @@ public static class LocalModelImport
             stem = shardBase;
         if (string.IsNullOrWhiteSpace(stem))
             throw new ArgumentException(
-                $"The file '{Path.GetFileName(sourcePath)}' has no usable name.", nameof(sourcePath));
+                $"El archivo '{Path.GetFileName(sourcePath)}' no tiene un nombre utilizable.", nameof(sourcePath));
         return stem;
     }
 
