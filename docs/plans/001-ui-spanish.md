@@ -1,7 +1,7 @@
 # Traducción de la interfaz al español
 
 - **Tipo:** feat(ui)
-- **Estado:** en curso
+- **Estado:** en revisión
 - **Rama:** `feat/001-ui-spanish`
 
 ## Contexto
@@ -80,8 +80,8 @@ Commit: `test(ui): re-enable tests with Spanish expectations`
 
 ### T7 — Verificar y entregar (Claude)
 Depende de: T6 · Paralela con: —
-- [ ] T7.1 Ejecutar las dos suites sin fallos ni `Skip` de traducción.
-- [ ] T7.2 Compilar x64 y ARM64.
+- [x] T7.1 Ejecutar las dos suites sin fallos ni `Skip` de traducción.
+- [x] T7.2 Compilar x64 y ARM64.
 - [ ] T7.3 Revisión de toda la rama con `llama-reviewer` y PR a `devlitus/Llama-Windows` (con aprobación del usuario).
 
 ## Riesgos
