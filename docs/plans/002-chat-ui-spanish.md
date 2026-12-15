@@ -57,8 +57,8 @@ Commit: `feat(ui): add a Spanish translation script for the chat WebUI settings 
 ### T2 — Inyectar el script en el WebView2 del chat (llama-dev)
 Depende de: T1 · Paralela con: —
 Objetivo: que la página Settings del chat se vea en español desde la primera carga, sin afectar al resto del chat.
-- [ ] T2.1 Llamar a `await core.AddScriptToExecuteOnDocumentCreatedAsync(WebUiSettingsTranslation.BuildScript())` antes de la primera navegación. Va en su propio `try/catch` con `Common.Log.Warn`, para que un fallo de la traducción nunca impida mostrar el chat — `Views/OverlayWindow.xaml.cs` (`OverlayWindow.ConfigureWebViewThenNavigateAsync`)
-- [ ] T2.2 Añadir un comentario que explique el *porqué*: la web UI de llama.cpp no tiene i18n, solo se traduce Settings por decisión del usuario y la traducción falla sin romper nada si cambia el DOM — `Views/OverlayWindow.xaml.cs` (`OverlayWindow.ConfigureWebViewThenNavigateAsync`)
+- [x] T2.1 Llamar a `await core.AddScriptToExecuteOnDocumentCreatedAsync(WebUiSettingsTranslation.BuildScript())` antes de la primera navegación. Va en su propio `try/catch` con `Common.Log.Warn`, para que un fallo de la traducción nunca impida mostrar el chat — `Views/OverlayWindow.xaml.cs` (`OverlayWindow.ConfigureWebViewThenNavigateAsync`)
+- [x] T2.2 Añadir un comentario que explique el *porqué*: la web UI de llama.cpp no tiene i18n, solo se traduce Settings por decisión del usuario y la traducción falla sin romper nada si cambia el DOM — `Views/OverlayWindow.xaml.cs` (`OverlayWindow.ConfigureWebViewThenNavigateAsync`)
 Verificar:
 - `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` (compila la app).
 - Manual, con Alt+Espacio:
@@ -355,3 +355,6 @@ Hallazgos no bloqueantes de la revisión de T1:
 - El test de escapado añade claves al diccionario estático `WebUiSettingsTranslation.Strings` y las quita en un `finally`. Hoy es seguro, pero conviene exponer `Strings`/`Templates` como de solo lectura y añadir una sobrecarga `BuildScript(strings, templates)` para los tests.
 - La plantilla `{0} tools` (`^(.+) tools$`) podría traducir un texto de terceros que acabe en " tools" (p. ej. la descripción de una herramienta MCP) dentro de la página Settings. No se ha confirmado que ocurra; se podría limitar el argumento a una palabra (`(\S+)`).
 - `Strings_TranslationsAreNotKeys` no comprueba que ninguna traducción encaje con una plantilla (la otra vía por la que el observador podría entrar en bucle).
+
+Detalle menor de la revisión de T2:
+- El comentario de `_settingsTranslationRegistered` (`Views/OverlayWindow.xaml.cs`) describe un reintento con un CoreWebView2 superviviente que no puede ocurrir; el flag es solo una protección defensiva. Reescribir el comentario.
