@@ -32,12 +32,13 @@ Objetivo: que ningún mensaje que llega a la interfaz desde las librerías siga 
 - [x] T2.1 `LlamaManager.FormatStartFailureMessage` y "Last server output" — `LlamaApp.LlamaCpp/LlamaManager.cs`
 - [x] T2.2 Errores de instalación (`InstallAsync`, `DownloadAndRunInstallerAsync`) — `LlamaApp.LlamaCpp/LlamaManager.cs`
 - [x] T2.3 Mensajes de descarga "Server is not running" y "Server rejected the request" — `LlamaApp.LlamaCpp/LlamaManager.cs` (`DownloadModelAsync`)
-- [ ] T2.4 Errores de `LocalModelImport.Import` (llegan a la notificación "No se ha podido abrir…" vía `ex.Message` en `App.xaml.cs`) — `LlamaApp.LlamaCpp/LocalModelImport.cs`
-- [ ] T2.5 Detalles de `MemoryFit`: confirmar si llegan a la interfaz y, si es así, traducirlos — `LlamaApp.LlamaCpp/MemoryFit.cs`
-- [ ] T2.6 `OverlayPromptInjection.ComposerPlaceholder` ("Ask anything...") y su test — `Views/OverlayPromptInjection.cs`, `LlamaApp.Tests/OverlayPromptInjectionTests.cs`
-- [ ] T2.7 Revisar los mensajes de `UserModelOverrides` y `InstallScriptIntegrity.Describe` que llegan a la interfaz y traducirlos — `LlamaApp.LlamaCpp/UserModelOverrides.cs`, `LlamaApp.Common/InstallScriptIntegrity.cs`
+- [x] T2.4 Errores de `LocalModelImport.Import` (llegan a la notificación "No se ha podido abrir…" vía `ex.Message` en `App.xaml.cs`) — `LlamaApp.LlamaCpp/LocalModelImport.cs`
+- [x] T2.5 Detalles de `MemoryFit`: confirmar si llegan a la interfaz y, si es así, traducirlos — `LlamaApp.LlamaCpp/MemoryFit.cs`
+- [x] T2.6 `OverlayPromptInjection.ComposerPlaceholder` ("Ask anything...") y su test — `Views/OverlayPromptInjection.cs`, `LlamaApp.Tests/OverlayPromptInjectionTests.cs`
+- [x] T2.7 Revisar los mensajes de `UserModelOverrides` y `InstallScriptIntegrity.Describe` que llegan a la interfaz y traducirlos — `LlamaApp.LlamaCpp/UserModelOverrides.cs`, `LlamaApp.Common/InstallScriptIntegrity.cs`
 Verificar: `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release` sin fallos nuevos.
 Commit: `feat(ui): translate remaining core messages to Spanish`
+Resultado: T2.5 y T2.6 se dejan en inglés a propósito: los `Details` de `MemoryFit` solo van al log, y `ComposerPlaceholder` ("Ask anything...") tiene que coincidir con el placeholder en inglés de la web UI de llama.cpp para encontrar el cuadro de texto.
 
 ### T3 — Mantener las cadenas emparejadas (llama-dev)
 Depende de: T2 · Paralela con: —
@@ -61,9 +62,9 @@ Commit: `feat(ui): translate remaining window text to Spanish`
 Depende de: — · Paralela con: T2, T4
 Objetivo: que `FormatCount`/`FormatBytes` den un resultado estable; hoy dependen de la cultura del sistema y 8 tests fallan en un Windows en español.
 - [x] T5.1 Decisión del usuario (2026-12-15): la UI muestra `1.2 GB` / `1.2M`, con punto decimal, sea cual sea el idioma de Windows (como ya esperan los tests `*_Like_The_Catalog`).
-- [ ] T5.2 Formatear con `CultureInfo.InvariantCulture` en `HubRowPresentation.FormatCount` — `Views/HubRowPresentation.cs`
-- [ ] T5.3 Formatear con `CultureInfo.InvariantCulture` en `DownloadProgressPresentation.FormatBytes` — `Views/DownloadProgressPresentation.cs`
-- [ ] T5.4 Buscar otros formateos de números visibles con `:0.#`/`:F1` que dependan de la cultura y alinearlos.
+- [x] T5.2 Formatear con `CultureInfo.InvariantCulture` en `HubRowPresentation.FormatCount` — `Views/HubRowPresentation.cs`
+- [x] T5.3 Formatear con `CultureInfo.InvariantCulture` en `DownloadProgressPresentation.FormatBytes` — `Views/DownloadProgressPresentation.cs`
+- [x] T5.4 Buscar otros formateos de números visibles con `:0.#`/`:F1` que dependan de la cultura y alinearlos.
 - [ ] T5.5 Formatear con `CultureInfo.InvariantCulture` el espacio libre del aviso "sin espacio" (hallado en T5.4; fuera de los archivos de T5 mientras T2/T4 trabajaban en paralelo) — `Views/MainWindow.xaml.cs` (`ShowInsufficientSpaceFlyout`)
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin esos 8 fallos, con los tests sin cambios (ya esperan punto).
 Commit: `fix(ui): format counts and sizes with a fixed culture`
@@ -90,3 +91,4 @@ Depende de: T6 · Paralela con: —
 ## Pendientes
 
 - ~~Unificar `Alt+Space` / `Alt+Espacio`~~: decidido `Alt+Espacio` (2026-12-15), pasa a T4.3.
+- Detalle menor (revisión de T2): los `ArgumentException` traducidos de `LocalModelImport` y `UserModelOverrides` muestran en la interfaz el sufijo en inglés de .NET " (Parameter 'sourcePath')". Solo en casos raros; arreglarlo cambiaría el tipo de excepción que esperan los tests. Sin decidir.
