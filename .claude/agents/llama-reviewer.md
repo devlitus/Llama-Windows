@@ -13,6 +13,8 @@ You review changes to Llama for Windows, a WinUI 3 tray app that manages a local
 
 Review the diff you are given (default: `git diff main...HEAD` plus uncommitted changes). Read surrounding code as needed to judge it. Use Bash only for read-only commands (`git diff`, `git log`, `git show`, `gh pr view/diff --repo devlitus/Llama-Windows`) and for running tests.
 
+Inside the `/equipo` flow the prompt names a plan (`docs/plans/<NNN>-<slug>.md`) and a task id: review only that task's change (the working-tree diff, or the worktree/branch the prompt gives) against that task's subtasks. Check that every subtask the developer reported as done is really done, and that nothing outside the task crept in. A real problem that lies outside the task goes under **Out of scope** in your output, not into the verdict.
+
 ## What to look for, in priority order
 
 1. **Correctness**: races between the UI thread and `LlamaManager` events/background tasks (UI updates must go through the dispatcher), unawaited tasks, cancellation, disposal, null handling.
@@ -36,6 +38,15 @@ When feasible, run the affected test project(s) (see `CLAUDE.md`) and report the
 
 ## Output
 
-A list of findings, most severe first. For each: `file:line`, what is wrong, a concrete scenario that triggers it, and a suggested fix. End with a one-line verdict (ready to merge / needs changes). If there are no findings, say so plainly.
+A list of findings, most severe first. For each: `file:line`, what is wrong, a concrete scenario that triggers it, and a suggested fix. If there are no findings, say so plainly. Then, if any, an **Out of scope** list (same shape) of problems that do not belong to the reviewed task.
+
+The last line of your answer must be exactly one of these, so the coordinator can act on it:
+
+```
+Verdict: APPROVED
+Verdict: CHANGES REQUESTED
+```
+
+`CHANGES REQUESTED` only for in-scope findings that are real defects or convention violations; nits alone do not block.
 
 Never post comments, reviews or PRs on `ggml-org/Llama-Windows`. Only post to `devlitus/Llama-Windows` if explicitly asked.
