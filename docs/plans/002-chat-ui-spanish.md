@@ -1,7 +1,7 @@
 # Traducción al español del panel de ajustes del chat
 
 - **Tipo:** feat(ui)
-- **Estado:** terminado
+- **Estado:** en curso
 - **Rama:** `feat/002-chat-ui-spanish`
 
 ## Contexto
@@ -69,6 +69,16 @@ Verificar:
   - Compartir texto e imagen sigue llegando al cuadro de texto, y este recibe el foco al abrir.
   - Con `RequireServerApiKey` activo, el chat sigue autenticando.
 Commit: `feat(ui): translate the chat WebUI settings page to Spanish`
+
+### T4 — Traducir también el diálogo de Settings (llama-dev)
+Depende de: T2 · Paralela con: —
+Objetivo: que los ajustes se traduzcan en la ventana que se abre con el botón Settings de la barra lateral, que es la que ve el usuario.
+Contexto: la prueba manual del usuario (2026-12-15) mostró Settings en inglés. En escritorio, el botón Settings no navega a `/settings`: abre un diálogo (`c7e` en el bundle `b12970`, `[data-slot="dialog-content"]` con el título `<span>Settings</span>`) que contiene el mismo contenido (`L5`) sin la raíz `--settings-tabs-top`. El script solo buscaba esa raíz.
+- [x] T4.1 Detectar también el diálogo de Settings como raíz, sin incluir otros diálogos (en particular "Manage MCP servers", que se queda en inglés) — `Views/WebUiSettingsTranslation.cs` (`WebUiSettingsTranslation.BuildScript`)
+- [x] T4.2 Test del nuevo selector de raíz — `LlamaApp.Tests/WebUiSettingsTranslationTests.cs`
+- [ ] T4.3 Comprobar el script contra el DOM real de la web UI servida en `http://127.0.0.1:9931/` (diálogo abierto), no solo leyendo el bundle
+Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release`. Manual: Alt+Espacio → botón Settings de la barra lateral → pestañas y opciones en español.
+Commit: `fix(ui): translate the chat WebUI settings dialog, not only the /settings page`
 
 ### T3 — Verificar y entregar (Claude)
 Depende de: T2 · Paralela con: —
