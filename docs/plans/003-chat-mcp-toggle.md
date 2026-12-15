@@ -109,16 +109,16 @@ Commit: `feat(settings): persist chat agent mode, server tools and MCP proxy pre
 ### T3 — Lógica pura de la tarjeta (llama-dev)
 Depende de: T1 · Paralela con: T2
 Objetivo: los textos, la habilitación de los controles y los avisos, probados sin WinUI.
-- [ ] T3.1 Crear la clase estática con `ToolLabels` (en el orden real de `LlamaManager.SupportedServerTools`, el de `llama serve --help`: read_file, file_glob_search, grep_search, exec_shell_command, write_file, edit_file, get_info), un diccionario ordenado de id de herramienta → etiqueta en español aprobada en la pregunta 5 — `Views/ChatAgentSettingsPresentation.cs` (`ChatAgentSettingsPresentation.ToolLabels`)
-- [ ] T3.2 Añadir `ToolsAndProxyEnabled(bool agentMode)` — `Views/ChatAgentSettingsPresentation.cs`
-- [ ] T3.3 Añadir `PrivateUrlsEnabled(bool agentMode, bool proxy)` — `Views/ChatAgentSettingsPresentation.cs`
-- [ ] T3.4 Añadir `Warning(bool agentMode, IReadOnlyCollection<string> tools, bool proxy, bool privateUrls)`, que devuelve `string?` y concatena los avisos de la pregunta 5 (null si no aplica ninguno) — `Views/ChatAgentSettingsPresentation.cs`
-- [ ] T3.5 Test: las claves de `ToolLabels` coinciden, en el mismo orden, con `LlamaManager.SupportedServerTools`, y ninguna etiqueta está vacía — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
-- [ ] T3.6 Test: la habilitación de los controles en función de la casilla principal y del proxy — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
-- [ ] T3.7 Test: `Warning` es null con todo apagado o solo con el modo agente activo — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
-- [ ] T3.8 Test: `Warning` incluye el aviso de herramientas peligrosas con `write_file`, `edit_file` o `exec_shell_command` — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
-- [ ] T3.9 Test: `Warning` incluye el aviso de direcciones privadas solo si el proxy está activo — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
-- [ ] T3.10 Test: `Warning` incluye el aviso de CORS con cualquier herramienta o con el proxy — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
+- [x] T3.1 Crear la clase estática con `ToolLabels` (en el orden real de `LlamaManager.SupportedServerTools`, el de `llama serve --help`: read_file, file_glob_search, grep_search, exec_shell_command, write_file, edit_file, get_info), un diccionario ordenado de id de herramienta → etiqueta en español aprobada en la pregunta 5 — `Views/ChatAgentSettingsPresentation.cs` (`ChatAgentSettingsPresentation.ToolLabels`)
+- [x] T3.2 Añadir `ToolsAndProxyEnabled(bool agentMode)` — `Views/ChatAgentSettingsPresentation.cs`
+- [x] T3.3 Añadir `PrivateUrlsEnabled(bool agentMode, bool proxy)` — `Views/ChatAgentSettingsPresentation.cs`
+- [x] T3.4 Añadir `Warning(bool agentMode, IReadOnlyCollection<string> tools, bool proxy, bool privateUrls)`, que devuelve `string?` y concatena los avisos de la pregunta 5 (null si no aplica ninguno) — `Views/ChatAgentSettingsPresentation.cs`
+- [x] T3.5 Test: las claves de `ToolLabels` coinciden, en el mismo orden, con `LlamaManager.SupportedServerTools`, y ninguna etiqueta está vacía — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
+- [x] T3.6 Test: la habilitación de los controles en función de la casilla principal y del proxy — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
+- [x] T3.7 Test: `Warning` es null con todo apagado o solo con el modo agente activo — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
+- [x] T3.8 Test: `Warning` incluye el aviso de herramientas peligrosas con `write_file`, `edit_file` o `exec_shell_command` — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
+- [x] T3.9 Test: `Warning` incluye el aviso de direcciones privadas solo si el proxy está activo — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
+- [x] T3.10 Test: `Warning` incluye el aviso de CORS con cualquier herramienta o con el proxy — `LlamaApp.Tests/ChatAgentSettingsPresentationTests.cs`
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release --filter "FullyQualifiedName~ChatAgentSettingsPresentationTests"`
 Commit: `feat(settings): add presentation logic for the chat agent mode card`
 
@@ -180,3 +180,7 @@ Hallazgos no bloqueantes de la revisión de T1:
 - `LaunchDiffers` cuenta como cambio `ServerTools`/`McpProxy`/`McpProxyAllowPrivateUrls` aunque `ChatAgentMode` esté apagado (reinicio innecesario, solo editando settings.json a mano). Arreglo opcional: compararlos solo si el modo agente está activo en alguno de los dos snapshots.
 - Falta un test directo de `LaunchDiffers` con dos CSV equivalentes en otro orden (el actual pasaría también sin normalizar).
 - `EquivalentToolLists_InAnotherOrder_AreNotAChange` llama a `Reset()` al final sin `try/finally`.
+
+Hallazgos no bloqueantes de la revisión de T3:
+- `ChatAgentSettingsPresentation.Warning` muestra el aviso de CORS con `tools.Count > 0` sobre la lista sin filtrar; con ids desconocidos (settings.json editado a mano) avisaría sin que se emita `--tools`. T4 debe pasarle solo los `Tag` marcados.
+- `ToolLabels` se construye con `ToDictionary`; el orden de iteración de `Dictionary` no está garantizado (el test lo fija). Opción estricta: `OrderedDictionary<,>`.
