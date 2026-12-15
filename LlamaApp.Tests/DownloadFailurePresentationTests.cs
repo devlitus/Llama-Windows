@@ -79,7 +79,7 @@ public class DownloadFailurePresentationTests
     [Fact(Skip = "Pendiente: el texto esperado está en inglés y la UI se ha traducido al español (feat/ui-spanish).")]
     public void ToastBody_Known_Kind_Shows_Headline_And_Guidance_Without_Raw_Detail()
     {
-        var failure = DownloadFailureClassifier.Classify(null, "Server is not running", null);
+        var failure = DownloadFailureClassifier.Classify(null, "El servidor llama no está en marcha", null);
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 

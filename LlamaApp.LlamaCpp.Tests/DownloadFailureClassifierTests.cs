@@ -179,7 +179,7 @@ public class DownloadFailureClassifierTests
             DownloadFailureKind.NotFound => DownloadFailureClassifier.Classify(404, null, null),
             DownloadFailureKind.DiskFull => DownloadFailureClassifier.Classify(null, "no space left on device", null),
             DownloadFailureKind.ConnectionLost => DownloadFailureClassifier.Classify(null, null, "SocketException"),
-            DownloadFailureKind.ServerNotRunning => DownloadFailureClassifier.Classify(null, "Server is not running", null),
+            DownloadFailureKind.ServerNotRunning => DownloadFailureClassifier.Classify(null, "El servidor llama no está en marcha", null),
             DownloadFailureKind.RequestRejected => DownloadFailureClassifier.Classify(400, null, null),
             _ => DownloadFailureClassifier.Classify(null, null, null),
         };
