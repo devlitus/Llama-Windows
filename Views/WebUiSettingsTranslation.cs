@@ -292,6 +292,31 @@ internal static class WebUiSettingsTranslation
     internal const string RootSelector = "div[class*=\"--settings-tabs-top\"]";
 
     /// <summary>
+    /// CSS selector of the dialogs the WebUI portals to the body. The desktop
+    /// Settings button in the sidebar does NOT navigate to <c>/settings</c>: it
+    /// opens a <c>dialog-content</c> (<c>c7e</c> in the b12970 bundle) that
+    /// renders the same settings content without the
+    /// <c>--settings-tabs-top</c> root, so <see cref="RootSelector"/> alone left
+    /// the real app in English. Every dialog matches here, so a dialog is only
+    /// a root when its title is one of <see cref="DialogTitles"/>; the "MCP
+    /// Servers" dialog (kept in English on purpose; its "Manage MCP servers"
+    /// opener button inside Settings is translated) and any other dialog are
+    /// skipped.
+    /// </summary>
+    internal const string DialogSelector = "[data-slot=\"dialog-content\"]";
+
+    /// <summary>Selector of the title element inside a dialog.</summary>
+    internal const string DialogTitleSelector = "[data-slot=\"dialog-title\"]";
+
+    /// <summary>
+    /// Titles that identify the Settings dialog: the English original and its
+    /// own translation. The title is itself rewritten to "Ajustes" by the first
+    /// pass, so matching only "Settings" would make the dialog stop being a
+    /// root on the next pass (and on every re-render) and half-translate it.
+    /// </summary>
+    internal static readonly string[] DialogTitles = ["Settings", "Ajustes"];
+
+    /// <summary>
     /// Portals the WebUI renders outside the root: the Theme select options,
     /// the reset/delete confirmation dialogs and the per-field reset tooltips.
     /// </summary>
@@ -321,7 +346,7 @@ internal static class WebUiSettingsTranslation
     /// with a <c>MutationObserver</c>, because Svelte renders Settings
     /// client-side after navigation and rewrites a node whenever a value
     /// changes. Mutations are coalesced into one pass per animation frame and
-    /// a pass is a no-op unless the Settings root exists, which keeps the
+    /// a pass is a no-op unless a Settings root (route or dialog) exists, which keeps the
     /// observer cheap while a response streams in. Translations are never
     /// keys of the dictionary, so re-translating already translated text can't
     /// loop.
@@ -331,6 +356,9 @@ internal static class WebUiSettingsTranslation
         var strings = JsonSerializer.Serialize(Strings, ViewsJsonContext.Default.DictionaryStringString);
         var templates = JsonSerializer.Serialize(Templates, ViewsJsonContext.Default.DictionaryStringString);
         var root = JsonSerializer.Serialize(RootSelector, ViewsJsonContext.Default.String);
+        var dialog = JsonSerializer.Serialize(DialogSelector, ViewsJsonContext.Default.String);
+        var dialogTitle = JsonSerializer.Serialize(DialogTitleSelector, ViewsJsonContext.Default.String);
+        var dialogTitles = JsonSerializer.Serialize(DialogTitles, ViewsJsonContext.Default.StringArray);
         var portals = JsonSerializer.Serialize(PortalSelectors, ViewsJsonContext.Default.StringArray);
         var excluded = JsonSerializer.Serialize(ExcludedSelector, ViewsJsonContext.Default.String);
 
@@ -342,6 +370,9 @@ internal static class WebUiSettingsTranslation
                 const strings = {{strings}};
                 const templates = {{templates}};
                 const rootSelector = {{root}};
+                const dialogSelector = {{dialog}};
+                const dialogTitleSelector = {{dialogTitle}};
+                const dialogTitles = {{dialogTitles}};
                 const portalSelectors = {{portals}};
                 const excludedSelector = {{excluded}};
                 const attributes = ['placeholder', 'title', 'aria-label'];
@@ -403,10 +434,24 @@ internal static class WebUiSettingsTranslation
                     }
                 }
 
+                // Settings is either the /settings route or a dialog (desktop
+                // sidebar button). Other dialogs (MCP Servers, ...) are
+                // left alone. With no dialog open this is two empty queries.
+                function settingsRoots() {
+                    const roots = [];
+                    const route = document.querySelector(rootSelector);
+                    if (route) roots.push(route);
+                    for (const dialog of document.querySelectorAll(dialogSelector)) {
+                        const title = dialog.querySelector(dialogTitleSelector);
+                        if (title && dialogTitles.includes(title.textContent.trim())) roots.push(dialog);
+                    }
+                    return roots;
+                }
+
                 function pass() {
-                    const root = document.querySelector(rootSelector);
-                    if (!root) return;
-                    walk(root);
+                    const roots = settingsRoots();
+                    if (roots.length === 0) return;
+                    for (const root of roots) walk(root);
                     for (const selector of portalSelectors) {
                         for (const portal of document.querySelectorAll(selector)) walk(portal);
                     }

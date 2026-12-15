@@ -86,9 +86,9 @@ public sealed class WebUiSettingsTranslationTests
         Assert.Equal(3, WebUiSettingsTranslation.PortalSelectors.Length);
 
         // A pass without the root must do nothing (cheap during streaming).
-        var guard = script.IndexOf("if (!root) return;", StringComparison.Ordinal);
+        var guard = script.IndexOf("if (roots.length === 0) return;", StringComparison.Ordinal);
         var walkRoot = script.IndexOf("walk(root)", StringComparison.Ordinal);
-        Assert.True(guard >= 0 && walkRoot > guard, "pass() must bail out before walking when the root is missing");
+        Assert.True(guard >= 0 && walkRoot > guard, "pass() must bail out before walking when there is no root");
 
         // The document is only observed, never translated wholesale.
         Assert.DoesNotContain("walk(document", script);
@@ -96,6 +96,34 @@ public sealed class WebUiSettingsTranslationTests
         Assert.Contains("requestAnimationFrame", script);
         Assert.Contains("characterData: true", script);
     }
+
+    [Fact]
+    public void BuildScript_IncludesTheSettingsDialogButOnlyByTitle()
+    {
+        var script = WebUiSettingsTranslation.BuildScript();
+
+        // The desktop Settings button opens a dialog, not /settings.
+        Assert.Equal("[data-slot=\"dialog-content\"]", Decode(script, "dialogSelector"));
+        Assert.Equal("[data-slot=\"dialog-title\"]", Decode(script, "dialogTitleSelector"));
+        // The route root is still a root.
+        Assert.Contains("document.querySelector(rootSelector)", script);
+
+        // Only the Settings title qualifies, in both languages: the first pass
+        // rewrites "Settings" to "Ajustes" and the dialog must stay a root.
+        var titles = JsonSerializer.Deserialize(
+            ExtractLiteral(script, "dialogTitles"), ViewsJsonContext.Default.StringArray)!;
+        Assert.Equal(new[] { "Settings", "Ajustes" }, titles);
+        Assert.Equal("Ajustes", WebUiSettingsTranslation.Strings["Settings"]);
+        Assert.Contains("dialogTitles.includes(title.textContent.trim())", script);
+
+        // The "MCP Servers" dialog must never be a root.
+        Assert.DoesNotContain("MCP Servers", titles);
+        // Dialogs are never walked as generic portals (that would translate all).
+        Assert.DoesNotContain(WebUiSettingsTranslation.DialogSelector, WebUiSettingsTranslation.PortalSelectors);
+    }
+
+    private static string Decode(string script, string name)
+        => JsonSerializer.Deserialize(ExtractLiteral(script, name), ViewsJsonContext.Default.String)!;
 
     [Theory]
     [InlineData("textarea")]
