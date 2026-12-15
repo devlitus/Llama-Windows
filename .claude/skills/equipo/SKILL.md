@@ -72,6 +72,11 @@ de su línea `Depende de:` están terminadas (todas sus casillas marcadas).
    `isolation: "worktree"`. En el prompt, además de lo de 4a: «trabajas en un worktree
    aislado; al terminar, haz **un** commit en tu worktree con el mensaje de la línea
    `Commit:` de la tarea y devuelve la ruta del worktree y el nombre de su rama».
+   **El worktree nace de `main`, no de la rama del plan**, así que el prompt debe
+   empezar con: «Antes de nada: `git merge --ff-only <rama-del-plan>` en tu worktree y
+   comprueba con `git log --oneline -1` que HEAD es `<último commit de la rama>`; si el
+   fast-forward falla, para e informa». Un worktree sin cambios se borra solo al
+   terminar el agente: si se para antes de editar, hay que relanzarlo, no reutilizarlo.
 3. Cada tarea pasa su revisión (4c) dentro de su worktree.
 4. Integra en orden de número de tarea: `git merge --no-ff <rama-del-worktree>` en la
    rama del plan. Si hay conflicto, resuélvelo tú solo si es mecánico. Si toca lógica,
