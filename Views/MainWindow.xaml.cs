@@ -956,11 +956,10 @@ namespace LlamaApp.Views
         /// </summary>
         private static void ShowInsufficientSpaceFlyout(FrameworkElement target, ModelItem item, long freeBytes)
         {
-            // Free space is realistically GB-scale; drop to MB below that so a
-            // nearly-full drive doesn't read "0 GB".
-            var freeText = freeBytes >= 1_000_000_000
-                ? $"{freeBytes / 1_000_000_000.0:0.#} GB"
-                : $"{Math.Max(0, freeBytes) / 1_000_000.0:0} MB";
+            // Shared invariant-culture formatter (GB, dropping to MB below that so a
+            // nearly-full drive doesn't read "0 GB"): "1.2 GB" keeps its decimal
+            // point whatever the Windows display language, like the download rows.
+            var freeText = DownloadProgressPresentation.FormatBytes(Math.Max(0, freeBytes));
 
             var flyout = new Flyout
             {
