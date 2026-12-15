@@ -44,9 +44,10 @@ Resultado: T2.5 y T2.6 se dejan en inglés a propósito: los `Details` de `Memor
 Depende de: T2 · Paralela con: —
 Objetivo: que ninguna clasificación por texto se rompa con la traducción.
 - [x] T3.1 `DownloadFailureClassifier.ServerNotRunningPatterns` reconoce el mensaje en español y conserva el inglés — `LlamaApp.Common/DownloadFailureClassifier.cs`
-- [ ] T3.2 Buscar otros clasificadores o comparaciones de texto (`HubSearchFailureClassifier`, `Contains`/`StartsWith` sobre mensajes) que dependan de un mensaje traducido.
+- [x] T3.2 Buscar otros clasificadores o comparaciones de texto (`HubSearchFailureClassifier`, `Contains`/`StartsWith` sobre mensajes) que dependan de un mensaje traducido.
 Verificar: `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release`.
 Commit: `fix(ui): keep message classifiers in step with the Spanish text`
+Resultado: T3.2 no necesitó cambios en producción: los demás patrones comparan texto de llama.cpp, Hugging Face o .NET, que sigue en inglés, y `HubSearchFailureClassifier` solo usa el código HTTP y el tipo de excepción. Solo se pasaron al español las muestras de test que imitan el mensaje "servidor no en marcha" de la app; las que no influyen en la clasificación se dejan en inglés.
 
 ### T4 — Traducir lo que queda en XAML y code-behind (llama-dev)
 Depende de: T1 · Paralela con: T2
