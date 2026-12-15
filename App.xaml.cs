@@ -412,7 +412,12 @@ namespace LlamaApp
                 Settings.Current.MaxLoadedModels,
                 Settings.Current.CacheTypeK,
                 Settings.Current.CacheTypeV,
-                Settings.Current.CustomServeArguments);
+                Settings.Current.CustomServeArguments,
+                Settings.Current.EnableChatAgentMode,
+                // A hand-edited settings.json can carry "ChatServerTools": null.
+                string.Join(",", Settings.Current.ChatServerTools ?? []),
+                Settings.Current.EnableMcpProxy,
+                Settings.Current.McpProxyAllowPrivateUrls);
 
         /// <summary>
         /// Pushes just-saved Settings into the llama manager and, when a

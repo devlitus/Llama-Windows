@@ -503,4 +503,95 @@ public sealed class LlamaManagerArgumentsTests
     {
         Assert.Null(LlamaManager.PreferManagedBinary(null, null, null));
     }
+
+    // ---- Chat agent mode (--ui-agent / --tools / --ui-mcp-proxy*) ----
+
+    private static List<string> AgentArgs(
+        bool mode, string? tools = null, bool proxy = false, bool priv = false,
+        IReadOnlyList<string>? custom = null)
+        => LlamaManager.BuildServeArguments(
+            9931, "127.0.0.1", -1, 0, null, null, "preset.ini", custom, null,
+            mode, tools, proxy, priv);
+
+    [Fact]
+    public void BuildServeArguments_ChatAgentFlags_AbsentByDefault()
+    {
+        var args = LlamaManager.BuildServeArguments(9931, "127.0.0.1", -1, 0, null, null, "preset.ini", null);
+
+        Assert.DoesNotContain("--ui-agent", args);
+        Assert.DoesNotContain("--tools", args);
+        Assert.DoesNotContain("--ui-mcp-proxy", args);
+        Assert.DoesNotContain("--ui-mcp-proxy-allow-private-urls", args);
+        Assert.DoesNotContain("--agent", args);
+        Assert.DoesNotContain("--allow-unauthenticated-tools", args);
+    }
+
+    [Fact]
+    public void BuildServeArguments_AgentModeOff_IgnoresToolsAndProxy()
+    {
+        var args = AgentArgs(false, "read_file,write_file", proxy: true, priv: true);
+
+        Assert.DoesNotContain("--ui-agent", args);
+        Assert.DoesNotContain("--tools", args);
+        Assert.DoesNotContain("--ui-mcp-proxy", args);
+        Assert.DoesNotContain("--ui-mcp-proxy-allow-private-urls", args);
+    }
+
+    [Fact]
+    public void BuildServeArguments_AgentMode_EmitsUiAgentBeforeModelsPreset()
+    {
+        var args = AgentArgs(true);
+
+        Assert.Contains("--ui-agent", args);
+        Assert.True(args.IndexOf("--ui-agent") < args.IndexOf("--models-preset"));
+        Assert.DoesNotContain("--tools", args);
+        Assert.DoesNotContain("--ui-mcp-proxy", args);
+    }
+
+    [Fact]
+    public void BuildServeArguments_Tools_UseNormalizedCsvAndNeverAll()
+    {
+        var args = AgentArgs(true, "write_file, read_file,bogus,read_file");
+
+        Assert.Equal("read_file,write_file", args[args.IndexOf("--tools") + 1]);
+
+        var all = AgentArgs(true, "all");
+        Assert.DoesNotContain("--tools", all);
+        Assert.DoesNotContain("all", all);
+    }
+
+    [Theory]
+    [InlineData(false, false, false)]
+    [InlineData(true, false, false)]
+    [InlineData(true, true, true)]
+    [InlineData(false, true, false)] // private-urls without the proxy is dropped
+    public void BuildServeArguments_PrivateUrlsFlag_OnlyWithProxy(bool proxy, bool priv, bool expectPrivate)
+    {
+        var args = AgentArgs(true, proxy: proxy, priv: priv);
+
+        Assert.Equal(proxy, args.Contains("--ui-mcp-proxy"));
+        Assert.Equal(expectPrivate, args.Contains("--ui-mcp-proxy-allow-private-urls"));
+    }
+
+    [Fact]
+    public void BuildServeArguments_CustomArguments_StayLastWithAgentFlags()
+    {
+        var args = AgentArgs(true, "read_file", proxy: true, priv: true, custom: new[] { "--verbose", "--cors-origins", "*" });
+
+        Assert.Equal(new[] { "--verbose", "--cors-origins", "*" }, args.TakeLast(3));
+        Assert.True(args.IndexOf("--ui-mcp-proxy-allow-private-urls") < args.IndexOf("--verbose"));
+    }
+
+    [Theory]
+    [InlineData(null, "")]
+    [InlineData("", "")]
+    [InlineData("   ", "")]
+    [InlineData("all", "")]
+    [InlineData("nope,other", "")]
+    [InlineData(" read_file , grep_search ", "read_file,grep_search")]
+    [InlineData("edit_file,read_file,edit_file", "read_file,edit_file")]
+    [InlineData("get_info,all,exec_shell_command,read_file", "read_file,exec_shell_command,get_info")]
+    [InlineData("READ_FILE", "")] // names are case-sensitive on the server
+    public void NormalizeServerTools_ReturnsCanonicalCsv(string? input, string expected)
+        => Assert.Equal(expected, LlamaManager.NormalizeServerTools(input));
 }

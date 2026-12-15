@@ -178,4 +178,43 @@ public sealed class LlamaManagerLaunchSettingsTests
 
         Assert.False(await Manager.RestartServerAsync());
     }
+
+    // ---- Chat agent mode fields ----
+
+    public static TheoryData<string> AgentFieldChanges => new()
+    {
+        nameof(LlamaManager.LaunchSettings.ChatAgentMode),
+        nameof(LlamaManager.LaunchSettings.ServerTools),
+        nameof(LlamaManager.LaunchSettings.McpProxy),
+        nameof(LlamaManager.LaunchSettings.McpProxyAllowPrivateUrls),
+    };
+
+    [Theory]
+    [MemberData(nameof(AgentFieldChanges))]
+    public void ChatAgentFieldChange_IsALaunchChangeButNotAnEndpointChange(string field)
+    {
+        var next = field switch
+        {
+            nameof(LlamaManager.LaunchSettings.ChatAgentMode) => Baseline() with { ChatAgentMode = true },
+            nameof(LlamaManager.LaunchSettings.ServerTools) => Baseline() with { ServerTools = "read_file" },
+            nameof(LlamaManager.LaunchSettings.McpProxy) => Baseline() with { McpProxy = true },
+            _ => Baseline() with { McpProxyAllowPrivateUrls = true },
+        };
+
+        Assert.True(LlamaManager.LaunchDiffers(Baseline(), next));
+        Assert.False(LlamaManager.EndpointDiffers(Baseline(), next));
+    }
+
+    [Fact]
+    public void EquivalentToolLists_InAnotherOrder_AreNotAChange()
+    {
+        Reset();
+        Assert.True(Manager.ApplyLaunchSettings(
+            CurrentBaseline() with { ChatAgentMode = true, ServerTools = "write_file,read_file" }));
+
+        Assert.False(Manager.ApplyLaunchSettings(
+            CurrentBaseline() with { ChatAgentMode = true, ServerTools = " read_file,write_file,read_file,bogus " }));
+        Assert.Equal("read_file,write_file", Manager.ServerTools);
+        Reset();
+    }
 }

@@ -478,6 +478,7 @@
                                 <RowDefinition Height="Auto" /> <!-- Port + listen address -->
                                 <RowDefinition Height="Auto" /> <!-- Idle unload + max loaded models -->
                                 <RowDefinition Height="Auto" /> <!-- Key/Value cache -->
+                                <RowDefinition Height="Auto" /> <!-- Chat agent mode -->
                                 <RowDefinition Height="Auto" /> <!-- Custom serve arguments -->
                                 <RowDefinition Height="Auto" /> <!-- Model overrides -->
                                 <RowDefinition Height="Auto" /> <!-- Installation folder -->
@@ -803,8 +804,84 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Custom serve arguments (free-form, appended last) -->
+                            <!-- Chat agent mode: launch flags (ui-agent, tools,
+                                 ui-mcp-proxy). Everything is off by default and
+                                 the tool list is an explicit allow-list, because
+                                 some tools run commands / write files with the
+                                 user's permissions. The tool checkboxes are
+                                 generated from code (ToolLabels) so the list
+                                 cannot drift from the supported ids. -->
                             <Border Grid.Row="4"
+                                    Grid.ColumnSpan="2"
+                                    Padding="16,14"
+                                    CornerRadius="8"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1">
+                                <StackPanel Spacing="10">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0"
+                                                Width="36" Height="36"
+                                                CornerRadius="{ThemeResource ControlCornerRadius}"
+                                                Background="{StaticResource BrandAccentBrush}"
+                                                VerticalAlignment="Center">
+                                            <FontIcon Glyph="&#xE99A;"
+                                                      FontSize="16"
+                                                      Foreground="White"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock Grid.Column="1"
+                                                   Text="Modo agente en el chat"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                    <TextBlock Text="Activa las pestañas Herramientas y Agentes del chat: el modelo puede usar herramientas del navegador y los servidores MCP que añadas en el chat (Ajustes &gt; Agentes &gt; Activar MCP). Los servidores MCP se conectan desde el chat y deben admitir CORS, salvo que actives el proxy. Si el servidor está en marcha, Llama lo reinicia para aplicar el cambio; si lo iniciaste tú fuera de Llama, añade tú los flags."
+                                               FontSize="12"
+                                               Opacity="0.6"
+                                               TextWrapping="WrapWholeWords" />
+                                    <CheckBox x:Name="ChatAgentModeBox"
+                                              Content="Modo agente en el chat (herramientas y MCP)"
+                                              Click="ChatAgentOption_Click"
+                                              ToolTipService.ToolTip="Inicia el servidor con --ui-agent" />
+                                    <StackPanel Spacing="4">
+                                        <TextBlock x:Name="ServerToolsHeader" Text="Herramientas del servidor (experimental)"
+                                                   FontSize="12"
+                                                   Opacity="0.8" />
+                                        <StackPanel x:Name="ServerToolsPanel" Spacing="0" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="4">
+                                        <CheckBox x:Name="McpProxyBox"
+                                                  Content="Proxy MCP (experimental)"
+                                                  Click="ChatAgentOption_Click"
+                                                  ToolTipService.ToolTip="Inicia el servidor con --ui-mcp-proxy" />
+                                        <TextBlock Text="Permite conectar servidores MCP públicos sin CORS a través del servidor llama"
+                                                   FontSize="12"
+                                                   Opacity="0.6"
+                                                   Margin="32,0,0,0"
+                                                   TextWrapping="WrapWholeWords" />
+                                        <CheckBox x:Name="McpProxyPrivateUrlsBox"
+                                                  Content="Permitir direcciones locales y de la red"
+                                                  Margin="32,0,0,0"
+                                                  Click="ChatAgentOption_Click"
+                                                  ToolTipService.ToolTip="Inicia el servidor con --ui-mcp-proxy-allow-private-urls" />
+                                    </StackPanel>
+                                    <TextBlock x:Name="ChatAgentWarningText"
+                                               Text=""
+                                               FontSize="12"
+                                               Foreground="#F85149"
+                                               TextWrapping="Wrap"
+                                               Visibility="Collapsed" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Custom serve arguments (free-form, appended last) -->
+                            <Border Grid.Row="5"
                                     Grid.ColumnSpan="2"
                                     Padding="16,14"
                                     CornerRadius="8"
@@ -859,7 +936,7 @@
                                  %USERPROFILE%\.llama). Open and Apply are
                                  immediate actions — nothing here goes through
                                  settings.json / the Save button. -->
-                            <Border Grid.Row="5"
+                            <Border Grid.Row="6"
                                     Grid.ColumnSpan="2"
                                     Padding="16,14"
                                     CornerRadius="8"
@@ -924,7 +1001,7 @@
 
                             <!-- Installation folder (read-only — informational,
                                  not a setting) -->
-                            <Border Grid.Row="6"
+                            <Border Grid.Row="7"
                                     Grid.ColumnSpan="2"
                                     Padding="16,14"
                                     CornerRadius="8"
