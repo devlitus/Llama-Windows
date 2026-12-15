@@ -125,7 +125,7 @@
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"
                             AutomationProperties.Name="{x:Bind Model.RowAccessibleName, Mode=OneWay}"
-                            AutomationProperties.HelpText="Open model details">
+                            AutomationProperties.HelpText="Abrir detalles del modelo">
                         <Button.Resources>
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
                             <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
@@ -160,7 +160,7 @@
                                  HorizontalAlignment="Right"
                                  VerticalAlignment="Bottom"
                                  Margin="0,0,-2,-2"
-                                 ToolTipService.ToolTip="Running" />
+                                 ToolTipService.ToolTip="En ejecución" />
                     </Grid>
 
                     <StackPanel Grid.Column="1"
@@ -245,7 +245,7 @@
                                     Height="16"
                                     VerticalAlignment="Center"
                                     Visibility="{x:Bind Model.Audio, Mode=OneWay}"
-                                    ToolTipService.ToolTip="Supports audio input">
+                                    ToolTipService.ToolTip="Admite audio como entrada">
                                 <TextBlock Text="Audio"
                                            FontSize="10"
                                            VerticalAlignment="Center"
@@ -257,8 +257,8 @@
                                     Height="16"
                                     VerticalAlignment="Center"
                                     Visibility="{x:Bind Model.Video, Mode=OneWay}"
-                                    ToolTipService.ToolTip="Supports video input">
-                                <TextBlock Text="Video"
+                                    ToolTipService.ToolTip="Admite vídeo como entrada">
+                                <TextBlock Text="Vídeo"
                                            FontSize="10"
                                            VerticalAlignment="Center"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -310,8 +310,8 @@
                                 MinWidth="0" MinHeight="0"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                AutomationProperties.Name="Retry download"
-                                ToolTipService.ToolTip="Retry download">
+                                AutomationProperties.Name="Reintentar descarga"
+                                ToolTipService.ToolTip="Reintentar descarga">
                             <FontIcon Glyph="&#xE72C;"
                                       FontSize="16"
                                       Opacity="0.5" />
@@ -337,8 +337,8 @@
                                 MinWidth="0" MinHeight="0"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                AutomationProperties.Name="Retry load"
-                                ToolTipService.ToolTip="Retry load">
+                                AutomationProperties.Name="Reintentar carga"
+                                ToolTipService.ToolTip="Reintentar carga">
                             <FontIcon Glyph="&#xE72C;"
                                       FontSize="16"
                                       Opacity="0.5" />
@@ -357,8 +357,8 @@
                                 MinWidth="0" MinHeight="0"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                AutomationProperties.Name="Show model folder in Explorer"
-                                ToolTipService.ToolTip="Open the model's containing folder in Explorer (including sidecar files)">
+                                AutomationProperties.Name="Mostrar la carpeta del modelo en el Explorador"
+                                ToolTipService.ToolTip="Abrir en el Explorador la carpeta que contiene el modelo (con sus archivos auxiliares)">
                             <FontIcon Glyph="&#xE8B7;"
                                       FontSize="16"
                                       Opacity="0.5" />
@@ -377,19 +377,19 @@
                                 MinWidth="0" MinHeight="0"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                AutomationProperties.Name="Delete model"
-                                ToolTipService.ToolTip="Delete model">
+                                AutomationProperties.Name="Eliminar modelo"
+                                ToolTipService.ToolTip="Eliminar modelo">
                             <Button.Flyout>
                                 <Flyout Placement="Bottom">
                                     <StackPanel Spacing="10" MaxWidth="240">
-                                        <TextBlock Text="Delete this model?"
+                                        <TextBlock Text="¿Eliminar este modelo?"
                                                    FontSize="13"
                                                    FontWeight="SemiBold" />
-                                        <TextBlock Text="The downloaded files are removed from disk. You can download the model again at any time."
+                                        <TextBlock Text="Los archivos descargados se borran del disco. Puedes volver a descargar el modelo cuando quieras."
                                                    FontSize="12"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                    TextWrapping="Wrap" />
-                                        <Button Content="Delete"
+                                        <Button Content="Eliminar"
                                                 Click="LocalModelDeleteConfirm_Click"
                                                 Foreground="#F85149"
                                                 HorizontalAlignment="Right" />
@@ -409,8 +409,8 @@
                                 MinWidth="0" MinHeight="0"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                AutomationProperties.Name="Load model"
-                                ToolTipService.ToolTip="Load model">
+                                AutomationProperties.Name="Cargar modelo"
+                                ToolTipService.ToolTip="Cargar modelo">
                             <FontIcon Glyph="&#xE768;"
                                       FontSize="16"
                                       Opacity="0.5" />
@@ -434,8 +434,8 @@
                                 Background="Transparent"
                                 BorderThickness="0"
                                 VerticalAlignment="Center"
-                                AutomationProperties.Name="Pause download"
-                                ToolTipService.ToolTip="Pause download">
+                                AutomationProperties.Name="Pausar descarga"
+                                ToolTipService.ToolTip="Pausar descarga">
                             <Button.Resources>
                                 <!-- Chromeless like the row body: the ring +
                                      caption sit on the bare row, no pill behind
@@ -485,8 +485,8 @@
                                 Background="Transparent"
                                 BorderThickness="0"
                                 VerticalAlignment="Center"
-                                AutomationProperties.Name="Resume download"
-                                ToolTipService.ToolTip="Resume download">
+                                AutomationProperties.Name="Reanudar descarga"
+                                ToolTipService.ToolTip="Reanudar descarga">
                             <Button.Resources>
                                 <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
                                 <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
@@ -530,8 +530,8 @@
                                 Background="Transparent"
                                 BorderThickness="0"
                                 VerticalAlignment="Center"
-                                AutomationProperties.Name="Cancel download"
-                                ToolTipService.ToolTip="Cancel download">
+                                AutomationProperties.Name="Cancelar descarga"
+                                ToolTipService.ToolTip="Cancelar descarga">
                             <FontIcon Glyph="&#xE711;"
                                       FontSize="16"
                                       Opacity="0.5" />
@@ -572,8 +572,8 @@
                                 MinWidth="0" MinHeight="0"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                AutomationProperties.Name="Chat with model"
-                                ToolTipService.ToolTip="Chat with model">
+                                AutomationProperties.Name="Chatear con el modelo"
+                                ToolTipService.ToolTip="Chatear con el modelo">
                             <FontIcon Glyph="&#xE8A7;"
                                       FontSize="16"
                                       Opacity="0.5" />
@@ -590,8 +590,8 @@
                                 MinWidth="0" MinHeight="0"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                AutomationProperties.Name="Stop model"
-                                ToolTipService.ToolTip="Stop model">
+                                AutomationProperties.Name="Detener modelo"
+                                ToolTipService.ToolTip="Detener modelo">
                             <FontIcon Glyph="&#xE71A;"
                                       FontSize="16"
                                       Opacity="0.5" />
@@ -618,7 +618,7 @@
                                VerticalAlignment="Center"
                                Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
                     <TextBlock Grid.Column="1"
-                               Text="Browse more"
+                               Text="Ver más"
                                FontSize="11"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                VerticalAlignment="Center" />
@@ -655,7 +655,7 @@
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"
                             AutomationProperties.Name="{x:Bind Family.AccessibleName}"
-                            AutomationProperties.HelpText="Open family details"
+                            AutomationProperties.HelpText="Abrir detalles de la familia"
                             Opacity="{x:Bind Family.RowOpacity, Mode=OneWay}">
                         <Grid ColumnSpacing="10">
                             <Grid.ColumnDefinitions>
@@ -785,8 +785,8 @@
                             Background="Transparent"
                             BorderThickness="0"
                             VerticalAlignment="Center"
-                            AutomationProperties.Name="Download model"
-                            ToolTipService.ToolTip="Download model">
+                            AutomationProperties.Name="Descargar modelo"
+                            ToolTipService.ToolTip="Descargar modelo">
                         <Button.Resources>
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
                             <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
@@ -846,14 +846,14 @@
                         HorizontalContentAlignment="Center"
                         Background="Transparent"
                         BorderThickness="0"
-                        AutomationProperties.Name="Show more results"
-                        ToolTipService.ToolTip="Show more results">
+                        AutomationProperties.Name="Mostrar más resultados"
+                        ToolTipService.ToolTip="Mostrar más resultados">
                     <Button.Resources>
                         <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
                         <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
                     </Button.Resources>
                     <Grid>
-                        <TextBlock Text="Show more"
+                        <TextBlock Text="Mostrar más"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    HorizontalAlignment="Center"
@@ -862,7 +862,7 @@
                                                  IsIndeterminate="True"
                                                  HorizontalAlignment="Center"
                                                  Visibility="{x:Bind LoadMoreBusyVisible, Mode=OneWay}" />
-                        <TextBlock Text="Couldn't load more results — Retry"
+                        <TextBlock Text="No se han podido cargar más resultados. Reintentar"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    HorizontalAlignment="Center"
@@ -934,8 +934,8 @@
                     VerticalAlignment="Center"
                     Background="Transparent"
                     BorderThickness="0"
-                    AutomationProperties.Name="Open llama.app"
-                    ToolTipService.ToolTip="Open llama.app">
+                    AutomationProperties.Name="Abrir llama.app"
+                    ToolTipService.ToolTip="Abrir llama.app">
                 <Image Source="{ThemeResource BrandLogoSource}"
                        Width="20" Height="20"
                        Stretch="Uniform" />
@@ -953,9 +953,9 @@
                     Padding="10,3,6,3"
                     CornerRadius="6"
                     Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
-                    AutomationProperties.Name="Update available">
+                    AutomationProperties.Name="Actualización disponible">
                 <StackPanel Orientation="Horizontal" Spacing="4">
-                    <TextBlock Text="New version available"
+                    <TextBlock Text="Nueva versión disponible"
                                MaxWidth="160"
                                VerticalAlignment="Center"
                                FontSize="12"
@@ -965,8 +965,8 @@
                                      Padding="4,0"
                                      FontSize="12"
                                      VerticalAlignment="Center"
-                                     AutomationProperties.Name="Open the release page"
-                                     ToolTipService.ToolTip="Open the release page in your browser" />
+                                     AutomationProperties.Name="Abrir la página de la versión"
+                                     ToolTipService.ToolTip="Abrir la página de la versión en el navegador" />
                 </StackPanel>
             </Border>
 
@@ -989,8 +989,8 @@
                         Background="Transparent"
                         BorderThickness="0"
                         Visibility="Collapsed"
-                        AutomationProperties.Name="Open your Hugging Face profile"
-                        ToolTipService.ToolTip="Open your Hugging Face profile">
+                        AutomationProperties.Name="Abrir tu perfil de Hugging Face"
+                        ToolTipService.ToolTip="Abrir tu perfil de Hugging Face">
                     <Grid Width="20" Height="20">
                         <PersonPicture x:Name="AvatarPicture"
                                        Width="20" Height="20" />
@@ -1009,8 +1009,8 @@
                         VerticalAlignment="Center"
                         Background="Transparent"
                         BorderThickness="0"
-                        AutomationProperties.Name="Settings"
-                        ToolTipService.ToolTip="Settings">
+                        AutomationProperties.Name="Configuración"
+                        ToolTipService.ToolTip="Configuración">
                     <FontIcon Glyph="&#xE713;"
                               FontSize="14" />
                 </Button>
@@ -1020,8 +1020,8 @@
                         VerticalAlignment="Center"
                         Background="Transparent"
                         BorderThickness="0"
-                        AutomationProperties.Name="Quit"
-                        ToolTipService.ToolTip="Quit">
+                        AutomationProperties.Name="Salir"
+                        ToolTipService.ToolTip="Salir">
                     <FontIcon Glyph="&#xE7E8;"
                               FontSize="14" />
                 </Button>
@@ -1068,11 +1068,11 @@
                     <!-- "Models" heading + link that opens the running
                          server's WebUI. The link is styled gray/non-bold (not
                          white/bold) to read as a subtle href. Its tooltip says
-                         "Open chat", as on the Mac, not "Open WebUI". -->
+                         "Abrir chat", as on the Mac, not "Open WebUI". -->
                     <StackPanel Grid.Row="0"
                                 Orientation="Horizontal" Spacing="8"
                                 Margin="0,0,-2,4">
-                        <TextBlock Text="Models"
+                        <TextBlock Text="Modelos"
                                    FontSize="13"
                                    FontWeight="SemiBold"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -1083,8 +1083,8 @@
                                 MinHeight="0"
                                 Opacity="0.55"
                                 VerticalAlignment="Center"
-                                ToolTipService.ToolTip="Open chat"
-                                AutomationProperties.Name="Open chat">
+                                ToolTipService.ToolTip="Abrir chat"
+                                AutomationProperties.Name="Abrir chat">
                             <FontIcon Glyph="&#xE8A7;"
                                       FontSize="14" />
                         </Button>
@@ -1104,7 +1104,7 @@
                             CornerRadius="6"
                             Visibility="Collapsed"
                             Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
-                            AutomationProperties.Name="Model overrides ignored">
+                            AutomationProperties.Name="Ajustes personalizados de modelos ignorados">
                         <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -1125,12 +1125,12 @@
                             <Button x:Name="PresetWarningSettingsButton"
                                     Grid.Column="2"
                                     Click="PresetWarningSettings_Click"
-                                    Content="Open settings"
+                                    Content="Abrir configuración"
                                     FontSize="12"
                                     Padding="10,3"
                                     MinHeight="0"
                                     VerticalAlignment="Center"
-                                    ToolTipService.ToolTip="Open the Settings → Llama page" />
+                                    ToolTipService.ToolTip="Abrir la página Configuración → Llama" />
                         </Grid>
                     </Border>
 
@@ -1142,7 +1142,7 @@
                          server is down. -->
                     <TextBlock x:Name="NoLocalModelsText"
                                Grid.Row="2"
-                               Text="Starting the llama server…"
+                               Text="Iniciando el servidor llama…"
                                FontSize="13"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                HorizontalAlignment="Center"
@@ -1188,14 +1188,14 @@
                                                  IsIndeterminate="True"
                                                  HorizontalAlignment="Center" />
                         <TextBlock x:Name="BrowseStatusText"
-                                   Text="Loading models…"
+                                   Text="Cargando modelos…"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                    HorizontalAlignment="Center"
                                    TextAlignment="Center"
                                    TextWrapping="Wrap" />
                         <Button x:Name="RetryCatalogButton"
-                                Content="Try again"
+                                Content="Reintentar"
                                 Click="RetryCatalog_Click"
                                 HorizontalAlignment="Center"
                                 Visibility="Collapsed"
@@ -1257,14 +1257,14 @@
                 </Border>
                 <AutoSuggestBox x:Name="HubSearchBox"
                                 Grid.Column="1"
-                                PlaceholderText="Search models ..."
+                                PlaceholderText="Buscar modelos..."
                                 QueryIcon="Find"
                                 TextMemberPath="RepoId"
                                 FontSize="13"
                                 ItemTemplate="{StaticResource HubSuggestionTemplate}"
                                 TextChanged="HubSearchBox_TextChanged"
                                 QuerySubmitted="HubSearchBox_QuerySubmitted"
-                                AutomationProperties.Name="Search for models" />
+                                AutomationProperties.Name="Buscar modelos" />
             </Grid>
 
             <!-- Search results: hidden until the first query. The status
@@ -1307,8 +1307,8 @@
                             VerticalAlignment="Center"
                             Background="Transparent"
                             BorderThickness="0"
-                            AutomationProperties.Name="Hide search results"
-                            ToolTipService.ToolTip="Hide search results">
+                            AutomationProperties.Name="Ocultar resultados de búsqueda"
+                            ToolTipService.ToolTip="Ocultar resultados de búsqueda">
                         <FontIcon Glyph="&#xE711;"
                                   FontSize="10"
                                   Opacity="0.6" />
@@ -1378,7 +1378,7 @@
                        VerticalAlignment="Center"
                        Visibility="Collapsed"
                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                       ToolTipService.ToolTip="Development build (unpackaged)" />
+                       ToolTipService.ToolTip="Compilación de desarrollo (sin empaquetar)" />
             <!-- Device indicator: the GPU card glyph (accent color) when the
                  llama binary's device probe (llama - -list-devices) reports
                  accelerator devices (CUDA / Vulkan) — the tooltip names them
@@ -1390,7 +1390,7 @@
                       FontSize="13"
                       VerticalAlignment="Center"
                       Visibility="Collapsed"
-                      AutomationProperties.Name="GPU acceleration available">
+                      AutomationProperties.Name="Aceleración GPU disponible">
                 <!-- The accent brush by hand: this Windows App SDK has no
                      "SystemAccentColorBrush" theme resource (referencing it
                      throws a XAML parse error at startup), but the base
@@ -1405,7 +1405,7 @@
                       Opacity="0.7"
                       VerticalAlignment="Center"
                       Visibility="Collapsed"
-                      AutomationProperties.Name="No accelerator detected" />
+                      AutomationProperties.Name="No se ha detectado ningún acelerador" />
             <!-- API-key indicator: a closed lock when the server requires the
                  app-generated API key (mandatory beyond localhost, opt-in on
                  loopback — Settings → Llama), an open lock when it doesn't.
@@ -1419,14 +1419,14 @@
                     Background="Transparent"
                     BorderThickness="0"
                     VerticalAlignment="Center"
-                    AutomationProperties.Name="Server API key — copy to clipboard">
+                    AutomationProperties.Name="Clave de API del servidor: copiar al portapapeles">
                 <FontIcon x:Name="ApiKeyLockIcon"
                           Glyph="&#xE785;"
                           FontSize="12"
                           Opacity="0.7" />
             </Button>
             <TextBlock x:Name="ApiKeyCopiedText"
-                       Text="Copied!"
+                       Text="¡Copiada!"
                        FontSize="11"
                        VerticalAlignment="Center"
                        Visibility="Collapsed"
@@ -1440,8 +1440,8 @@
                     BorderThickness="0"
                     VerticalAlignment="Center"
                     Visibility="Collapsed"
-                    AutomationProperties.Name="Relaunch the llama server"
-                    ToolTipService.ToolTip="Relaunch the llama server">
+                    AutomationProperties.Name="Reiniciar el servidor llama"
+                    ToolTipService.ToolTip="Reiniciar el servidor llama">
                 <FontIcon Glyph="&#xE72C;"
                           FontSize="11"
                           Opacity="0.7" />

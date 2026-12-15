@@ -172,6 +172,6 @@ public class ModelFamilyTests
         var vm = new ModelFamilyViewModel(Family("Gemma 3", featured: false,
             Size("Gemma 3 1B", "1B"), Size("Gemma 3 4B", "4B")));
 
-        Assert.Equal("Gemma 3. Available sizes: 1B, 4B. Open details.", vm.AccessibleName);
+        Assert.Equal("Gemma 3. Tamaños disponibles: 1B, 4B. Abrir detalles.", vm.AccessibleName);
     }
 }

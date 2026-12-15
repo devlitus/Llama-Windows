@@ -23,10 +23,10 @@ public class HubSearchFailureClassifierTests
         var failure = HubSearchFailureClassifier.Classify(429, null, tokenConfigured);
 
         Assert.Equal(HubSearchFailureKind.RateLimited, failure.Kind);
-        Assert.Contains("rate-limited", failure.Headline, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("limitado", failure.Headline, StringComparison.OrdinalIgnoreCase);
         // Guidance points at the Settings token as the fix.
         Assert.Contains("token", failure.Guidance, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("Settings", failure.Guidance);
+        Assert.Contains("Configuración", failure.Guidance);
     }
 
     // ----- Invalid token (401/403) -----------------------------------------
@@ -40,8 +40,8 @@ public class HubSearchFailureClassifierTests
 
         Assert.Equal(HubSearchFailureKind.InvalidToken, failure.Kind);
         Assert.Contains("token", failure.Headline, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("Settings", failure.Guidance);
-        Assert.Contains("invalid", failure.Headline, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Configuración", failure.Guidance);
+        Assert.Contains("válido", failure.Headline, StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
@@ -53,7 +53,7 @@ public class HubSearchFailureClassifierTests
 
         // No token to blame — fall back to the generic bucket, never token advice.
         Assert.Equal(HubSearchFailureKind.Unknown, failure.Kind);
-        Assert.Equal("Search failed. Try again.", Text(failure));
+        Assert.Equal("La búsqueda ha fallado. Vuelve a intentarlo.", Text(failure));
         Assert.DoesNotContain("token", Text(failure), StringComparison.OrdinalIgnoreCase);
     }
 
@@ -69,7 +69,7 @@ public class HubSearchFailureClassifierTests
         var failure = HubSearchFailureClassifier.Classify(status, null, tokenConfigured);
 
         Assert.Equal(HubSearchFailureKind.Unknown, failure.Kind);
-        Assert.Equal("Search failed. Try again.", Text(failure));
+        Assert.Equal("La búsqueda ha fallado. Vuelve a intentarlo.", Text(failure));
     }
 
     // ----- Network transport failures (frozen wording) ---------------------
@@ -85,7 +85,7 @@ public class HubSearchFailureClassifierTests
 
         Assert.Equal(HubSearchFailureKind.Network, failure.Kind);
         Assert.Equal(
-            "Couldn't reach Hugging Face. Check your connection and try again.",
+            "No se ha podido conectar con Hugging Face. Comprueba tu conexión y vuelve a intentarlo.",
             Text(failure));
     }
 
@@ -100,7 +100,7 @@ public class HubSearchFailureClassifierTests
         var failure = HubSearchFailureClassifier.Classify(status, exceptionType, tokenConfigured: true);
 
         Assert.Equal(HubSearchFailureKind.Unknown, failure.Kind);
-        Assert.Equal("Search failed. Try again.", Text(failure));
+        Assert.Equal("La búsqueda ha fallado. Vuelve a intentarlo.", Text(failure));
     }
 
     // ----- Totality: never throws, always non-empty -------------------------

@@ -545,7 +545,7 @@ public sealed class ModelItem : IModel, INotifyPropertyChanged
     /// request leaves the ring spinning forever otherwise).</summary>
     public DateTime LoadingSinceUtc { get; private set; }
 
-    private string _loadFailureTooltip = "Couldn't load the model.";
+    private string _loadFailureTooltip = "No se ha podido cargar el modelo.";
 
     /// <summary>Why the load failed — shown on the failure dot. Fed by the
     /// model-state poller from the server's failed/exit-code report (see
@@ -732,7 +732,7 @@ public sealed class ModelItem : IModel, INotifyPropertyChanged
         ? string.IsNullOrWhiteSpace(failure.RawDetail)
             ? $"{failure.Headline} {failure.Guidance}"
             : $"{failure.Headline} {failure.Guidance}\n{failure.RawDetail}"
-        : "Download failed";
+        : "La descarga ha fallado";
 
     // ---- Row state signals ----
     // The running state is a green badge pinned to the logo tile; every other
@@ -747,12 +747,12 @@ public sealed class ModelItem : IModel, INotifyPropertyChanged
     public string RowAccessibleName => $"{RowDisplayName}, {AccessibleStatusText}";
 
     private string AccessibleStatusText =>
-        IsDownloading ? (HasDeterminateDownload ? $"downloading {DownloadProgressPercent:0}%" : "downloading")
-        : DownloadPaused ? "download paused"
+        IsDownloading ? (HasDeterminateDownload ? $"descargando {DownloadProgressPercent:0}%" : "descargando")
+        : DownloadPaused ? "descarga en pausa"
         : DownloadFailed || LoadFailed ? "error"
-        : IsLoaded ? "running"
-        : IsLoading ? "starting"
-        : "ready";
+        : IsLoaded ? "en ejecución"
+        : IsLoading ? "iniciando"
+        : "listo";
 
     /// <summary>Re-notifies the row's accessible name (called from the state setters).</summary>
     private void NotifyAccessibleNameChanged()

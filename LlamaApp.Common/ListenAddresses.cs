@@ -104,7 +104,7 @@ public static class ListenAddresses
     {
         var result = new List<ListenAddress>
         {
-            new("All interfaces", AllInterfaces),
+            new("Todas las interfaces", AllInterfaces),
             new("Localhost", Localhost),
         };
 

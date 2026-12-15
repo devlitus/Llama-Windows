@@ -58,8 +58,8 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(13UL << 30), devices, 16UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("GPU memory", result.Note);
-        Assert.DoesNotContain("slow", result.Note);
+        Assert.Contains("memoria de GPU", result.Note);
+        Assert.DoesNotContain("lentas", result.Note);
     }
 
     [Fact]
@@ -70,8 +70,8 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(12_000_000_000UL), MidRangeGpu, 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("split", result.Note);
-        Assert.Contains("loading and responses may be slower", result.Note);
+        Assert.Contains("se reparte", result.Note);
+        Assert.Contains("la carga y las respuestas pueden ser más lentas", result.Note);
     }
 
     [Fact]
@@ -80,8 +80,8 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(10_000_000_000UL), [], 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("system memory", result.Note);
-        Assert.Contains("loading and responses may be slow", result.Note);
+        Assert.Contains("memoria del sistema", result.Note);
+        Assert.Contains("la carga y las respuestas pueden ser lentas", result.Note);
     }
 
     [Fact]
@@ -95,9 +95,9 @@ public class HardwareFitHeuristicTests
             Estimate(4_000_000_000UL), probe, 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Might, result.Level);
-        Assert.Contains("couldn't be checked", result.Note);
-        Assert.DoesNotContain("runs in system memory", result.Note);
-        Assert.DoesNotContain("runs split", result.Note);
+        Assert.Contains("no se ha podido comprobar la GPU", result.Note);
+        Assert.DoesNotContain("se ejecuta en la memoria del sistema", result.Note);
+        Assert.DoesNotContain("se reparte", result.Note);
     }
 
     [Fact]
@@ -109,7 +109,7 @@ public class HardwareFitHeuristicTests
             Estimate(4_000_000_000UL), probe, 32UL << 30);
 
         Assert.Equal(HardwareFitLevel.Fit, result.Level);
-        Assert.Contains("runs in system memory", result.Note);
+        Assert.Contains("se ejecuta en la memoria del sistema", result.Note);
     }
 
     [Fact]
@@ -120,7 +120,7 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(11_500_000_000UL), [], 16_000_000_000UL);
 
         Assert.Equal(HardwareFitLevel.Might, result.Level);
-        Assert.Contains("Tight fit", result.Note);
+        Assert.Contains("Cabe justo", result.Note);
     }
 
     [Fact]
@@ -131,7 +131,7 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(12_500_000_000UL), [], 16_000_000_000UL);
 
         Assert.Equal(HardwareFitLevel.Might, result.Level);
-        Assert.Contains("Might fit", result.Note);
+        Assert.Contains("Podría caber", result.Note);
     }
 
     [Fact]
@@ -140,7 +140,7 @@ public class HardwareFitHeuristicTests
         var result = HardwareFitHeuristic.Classify(Estimate(20_000_000_000UL), [], 16_000_000_000UL);
 
         Assert.Equal(HardwareFitLevel.NoWay, result.Level);
-        Assert.Contains("Won't fit", result.Note);
+        Assert.Contains("No cabe", result.Note);
     }
 
     [Fact]

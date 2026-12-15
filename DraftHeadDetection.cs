@@ -292,9 +292,9 @@ internal static class DraftHeadDetection
     private static void NotifyLoadedMissed(string modelId)
     {
         Common.Log.Info($"draft heads: '{modelId}' is loaded without its draft head — a reload engages it");
-        Notifications.Show("Faster drafting available",
-            $"'{modelId}' supports speculative decoding — reload it and generation gets up to ~2x faster.",
-            new ToastAction("Reload now",
+        Notifications.Show("Generación más rápida disponible",
+            $"'{modelId}' admite decodificación especulativa: recárgalo y la generación será hasta ~2 veces más rápida.",
+            new ToastAction("Recargar ahora",
                 ("action", "reloadDraftHead"),
                 ("id", modelId)));
     }

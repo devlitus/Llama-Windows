@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace LlamaApp.Views
 {
     /// <summary>
@@ -16,11 +18,14 @@ namespace LlamaApp.Views
         /// </summary>
         public static string FormatBytes(double bytes)
         {
-            if (bytes >= 1_000_000_000_000) return $"{bytes / 1_000_000_000_000.0:0.#} TB";
-            if (bytes >= 1_000_000_000) return $"{bytes / 1_000_000_000.0:0.#} GB";
-            if (bytes >= 1_000_000) return $"{bytes / 1_000_000.0:0} MB";
-            if (bytes >= 1_000) return $"{bytes / 1_000.0:0} KB";
-            return $"{(long)bytes} B";
+            // Invariant on purpose (user decision): a fixed decimal point, matching
+            // the Hugging Face catalog, regardless of the Windows display language.
+            var c = CultureInfo.InvariantCulture;
+            if (bytes >= 1_000_000_000_000) return string.Create(c, $"{bytes / 1_000_000_000_000.0:0.#} TB");
+            if (bytes >= 1_000_000_000) return string.Create(c, $"{bytes / 1_000_000_000.0:0.#} GB");
+            if (bytes >= 1_000_000) return string.Create(c, $"{bytes / 1_000_000.0:0} MB");
+            if (bytes >= 1_000) return string.Create(c, $"{bytes / 1_000.0:0} KB");
+            return string.Create(c, $"{(long)bytes} B");
         }
 
         /// <summary>
@@ -49,7 +54,7 @@ namespace LlamaApp.Views
         /// counts and speed/ETA are all meaningless once the stream is
         /// stopped (the progress ring shows the frozen position).
         /// </summary>
-        public static string FormatPausedDetail() => "Paused";
+        public static string FormatPausedDetail() => "En pausa";
 
         /// <summary>
         /// Coarse ETA label: "~30 s left" under a minute, "~N min left" up to
@@ -58,10 +63,10 @@ namespace LlamaApp.Views
         /// </summary>
         public static string FormatEta(double seconds)
         {
-            if (seconds < 60) return $"~{Math.Max(1, (int)Math.Round(seconds))} s left";
+            if (seconds < 60) return $"~{Math.Max(1, (int)Math.Round(seconds))} s restantes";
             var minutes = seconds / 60;
-            if (minutes < 90) return $"~{Math.Max(1, (int)Math.Round(minutes))} min left";
-            return $"~{(int)Math.Round(minutes / 60)} h left";
+            if (minutes < 90) return $"~{Math.Max(1, (int)Math.Round(minutes))} min restantes";
+            return $"~{(int)Math.Round(minutes / 60)} h restantes";
         }
 
         /// <summary>

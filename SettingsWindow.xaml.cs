@@ -44,7 +44,7 @@ namespace LlamaApp
         public SettingsWindow()
         {
             InitializeComponent();
-            Title = "Settings";
+            Title = "Configuración";
             Configure();
             SizeAndCenterOnScreen();
             LoadCurrent();
@@ -201,10 +201,10 @@ namespace LlamaApp
             ApiKeyRequiredBox.IsEnabled = !forced;
             ApiKeyRequiredBox.IsChecked = forced || _apiKeyRequiredChoice;
             ApiKeyNoteText.Text = forced
-                ? "Required — the server is reachable from other devices on your network. " +
-                  "Copy the key from the lock icon in the Llama flyout's footer if the WebUI asks for it."
-                : "Optional on localhost — when on, other apps on this PC also need the key. " +
-                  "Copy it from the lock icon in the Llama flyout's footer if the WebUI asks for it.";
+                ? "Obligatoria: otros dispositivos de tu red pueden acceder al servidor. " +
+                  "Si la WebUI te la pide, copia la clave desde el icono del candado en el pie del panel de Llama."
+                : "Opcional en localhost: si se activa, las demás apps de este equipo también necesitan la clave. " +
+                  "Si la WebUI te la pide, cópiala desde el icono del candado en el pie del panel de Llama.";
         }
 
         private void ListenAddressBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -259,16 +259,16 @@ namespace LlamaApp
             {
                 path = Path.GetDirectoryName(mgr.BinaryPath)!;
                 InstallDescriptionText.Text =
-                    "Using an external llama installation found on PATH. It isn't managed by Llama — emptying is only available for the app-managed install.";
+                    "Se está usando una instalación externa de llama encontrada en el PATH. No la gestiona Llama: solo se puede vaciar la instalación que gestiona la app.";
                 canEmpty = false;
             }
             else
             {
                 path = Llama.LlamaManager.ManagedInstallDir;
                 InstallDescriptionText.Text =
-                    "Where Llama installs the llama server binary. The folder is shared " +
-                    "with other apps' aliases — removing Llama's files from it frees disk space " +
-                    "and never touches theirs. The binary is downloaded again on next launch.";
+                    "Dónde instala Llama el ejecutable del servidor llama. La carpeta se comparte " +
+                    "con los alias de otras apps: eliminar de ella los archivos de Llama libera espacio " +
+                    "y nunca toca los suyos. El ejecutable se vuelve a descargar en el siguiente inicio.";
                 canEmpty = true;
             }
 
@@ -326,11 +326,11 @@ namespace LlamaApp
 
             if (overrides.SuspendedOption is { } badOption)
                 SetOverrideStatus(
-                    $"Overrides are suspended: the server rejected the option \"{badOption}\". " +
-                    "Fix or remove it in the file — overrides are retried as soon as the file changes.",
+                    $"Los ajustes personalizados están en pausa: el servidor rechazó la opción \"{badOption}\". " +
+                    "Corrígela o quítala del archivo; se vuelven a probar en cuanto el archivo cambia.",
                     error: true);
             else
-                SetOverrideStatus("Applies the next time the model list is refreshed — or press Apply Overrides to push it now.");
+                SetOverrideStatus("Se aplica la próxima vez que se actualice la lista de modelos, o pulsa Aplicar ajustes para enviarlo ahora.");
         }
 
         /// <summary>
@@ -357,14 +357,14 @@ namespace LlamaApp
                 var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(overrides.FilePath);
                 bool ok = await Windows.System.Launcher.LaunchFileAsync(file);
                 SetOverrideStatus(ok
-                    ? "Opened models.user.ini in your default editor."
-                    : "Windows couldn't open the file — open it manually from the path above.",
+                    ? "Se ha abierto models.user.ini en tu editor predeterminado."
+                    : "Windows no ha podido abrir el archivo. Ábrelo a mano desde la ruta de arriba.",
                     error: !ok);
             }
             catch (Exception ex)
             {
                 Common.Log.Warn(ex, "open override file failed");
-                SetOverrideStatus("Couldn't open the file — open it manually from the path above.", error: true);
+                SetOverrideStatus("No se ha podido abrir el archivo. Ábrelo a mano desde la ruta de arriba.", error: true);
             }
             finally
             {
@@ -393,7 +393,7 @@ namespace LlamaApp
             ApplyOverridesButton.IsEnabled = false;
             ApplyOverridesRing.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
             ApplyOverridesRing.IsActive = true;
-            SetOverrideStatus("Applying overrides…");
+            SetOverrideStatus("Aplicando los ajustes…");
             try
             {
                 bool ok = await Llama.LlamaManager.Shared.ReloadModelPresetsAsync();
@@ -411,7 +411,7 @@ namespace LlamaApp
             catch (Exception ex)
             {
                 Common.Log.Warn(ex, "apply overrides failed");
-                SetOverrideStatus("Couldn't apply the overrides — try again.", error: true);
+                SetOverrideStatus("No se han podido aplicar los ajustes. Vuelve a intentarlo.", error: true);
             }
             finally
             {
@@ -444,13 +444,13 @@ namespace LlamaApp
             var confirm = new Microsoft.UI.Xaml.Controls.ContentDialog
             {
                 XamlRoot = Content.XamlRoot,
-                Title = "Remove Llama's install files?",
-                Content = $"This stops the llama server (if running) and removes Llama's " +
-                    $"files from:\n\n{path}\n\nThat folder is shared with other apps' " +
-                    $"aliases — their files are left untouched. The llama binary is " +
-                    $"downloaded again the next time Llama needs it.",
-                PrimaryButtonText = "Remove",
-                CloseButtonText = "Cancel",
+                Title = "¿Eliminar los archivos de instalación de Llama?",
+                Content = $"Se detendrá el servidor llama (si está en marcha) y se eliminarán los " +
+                    $"archivos de Llama de:\n\n{path}\n\nEsa carpeta se comparte con los alias de otras " +
+                    $"apps; sus archivos no se tocan. El ejecutable de llama se vuelve a " +
+                    $"descargar la próxima vez que Llama lo necesite.",
+                PrimaryButtonText = "Eliminar",
+                CloseButtonText = "Cancelar",
                 DefaultButton = Microsoft.UI.Xaml.Controls.ContentDialogButton.Close,
             };
             if (await confirm.ShowAsync() != Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary)
@@ -470,23 +470,23 @@ namespace LlamaApp
                     (failed > 0 ? $" ({failed} failed - likely in use)" : ""));
 
                 if (failed > 0)
-                    await ShowMessageAsync("Some files couldn't be removed",
-                        $"{deleted} file(s) removed. A file is probably still in use — " +
-                        "close any program using the folder and try again.");
+                    await ShowMessageAsync("No se han podido eliminar algunos archivos",
+                        $"Archivos eliminados: {deleted}. Probablemente algún archivo sigue en uso; " +
+                        "cierra los programas que usen la carpeta y vuelve a intentarlo.");
                 else if (deleted > 0)
-                    await ShowMessageAsync("Llama files removed",
-                        "The llama binary will be downloaded again the next time it's needed.");
+                    await ShowMessageAsync("Archivos de Llama eliminados",
+                        "El ejecutable de llama se volverá a descargar la próxima vez que haga falta.");
                 else
-                    await ShowMessageAsync("Nothing to remove",
-                        "No Llama install files were found in that folder.");
+                    await ShowMessageAsync("No hay nada que eliminar",
+                        "No se han encontrado archivos de instalación de Llama en esa carpeta.");
             }
             catch (Exception ex)
             {
                 // The raw exception is logged, not shown — a user-facing
                 // dialog gets an actionable message, not ex.Message.
                 Common.Log.Warn(ex, "removing install files failed");
-                await ShowMessageAsync("Couldn't remove Llama's files",
-                    "Some files may still be in use. Close any program using the folder and try again.");
+                await ShowMessageAsync("No se han podido eliminar los archivos de Llama",
+                    "Puede que algunos archivos sigan en uso. Cierra los programas que usen la carpeta y vuelve a intentarlo.");
             }
 
             LoadInstallInfo();
@@ -499,7 +499,7 @@ namespace LlamaApp
                 XamlRoot = Content.XamlRoot,
                 Title = title,
                 Content = message,
-                CloseButtonText = "OK",
+                CloseButtonText = "Aceptar",
             };
             await d.ShowAsync();
         }
@@ -515,8 +515,8 @@ namespace LlamaApp
                 XamlRoot = Content.XamlRoot,
                 Title = title,
                 Content = message,
-                PrimaryButtonText = "Continue",
-                CloseButtonText = "Cancel",
+                PrimaryButtonText = "Continuar",
+                CloseButtonText = "Cancelar",
                 DefaultButton = Microsoft.UI.Xaml.Controls.ContentDialogButton.Primary,
             };
             var result = await d.ShowAsync();
@@ -534,7 +534,7 @@ namespace LlamaApp
             // the legacy Windows.Storage.Pickers picker.
             var picker = new Microsoft.Windows.Storage.Pickers.FolderPicker(AppWindow.Id)
             {
-                Title = "Choose the model cache folder",
+                Title = "Elige la carpeta de caché de modelos",
                 SettingsIdentifier = "LlamaCacheDirectoryPicker",
             };
 
@@ -556,7 +556,7 @@ namespace LlamaApp
             // Same modern FolderPicker as the cache card (see Browse_Click).
             var picker = new Microsoft.Windows.Storage.Pickers.FolderPicker(AppWindow.Id)
             {
-                Title = "Choose a folder to look for models in",
+                Title = "Elige una carpeta donde buscar modelos",
                 SettingsIdentifier = "LlamaModelFolderPicker",
             };
 
@@ -613,11 +613,11 @@ namespace LlamaApp
                 try
                 {
                     confirmed = await ConfirmAsync(
-                        "Expose the llama server?",
-                        "Devices on your network will be able to reach the llama server. " +
-                        "Llama protects it with an API key — copy it from the lock icon " +
-                        "in the Llama flyout's footer if the WebUI asks — but anyone who learns the key " +
-                        "can load, run and delete your models. Continue?");
+                        "¿Exponer el servidor llama?",
+                        "Los dispositivos de tu red podrán acceder al servidor llama. " +
+                        "Llama lo protege con una clave de API (si la WebUI te la pide, cópiala desde el icono del candado " +
+                        "en el pie del panel de Llama), pero cualquiera que conozca la clave " +
+                        "podrá cargar, ejecutar y eliminar tus modelos. ¿Quieres continuar?");
                 }
                 catch (Exception ex)
                 {
@@ -871,26 +871,26 @@ namespace LlamaApp
         {
             if (!reloadSucceeded)
                 return new(OverrideApplyOutcome.Failed,
-                    "Couldn't apply the overrides — check the file's syntax, then try again.",
+                    "No se han podido aplicar los ajustes. Revisa la sintaxis del archivo y vuelve a intentarlo.",
                     IsError: true);
 
             if (suspendedOption is { } badOption)
                 return new(OverrideApplyOutcome.Suspended,
-                    $"Overrides are suspended: the server rejected the option \"{badOption}\". " +
-                    "Fix or remove it in the file, then apply again.",
+                    $"Los ajustes personalizados están en pausa: el servidor rechazó la opción \"{badOption}\". " +
+                    "Corrígela o quítala del archivo y vuelve a aplicarlos.",
                     IsError: true);
 
             if (serverRunning)
                 return serverUsesModelPresets
                     ? new(OverrideApplyOutcome.AppliedToRunningServer,
-                        "Overrides applied to the running llama server.", IsError: false)
+                        "Ajustes aplicados al servidor llama en ejecución.", IsError: false)
                     : new(OverrideApplyOutcome.DeferredToFutureServer,
-                        "Overrides saved but deferred to a future app-managed server — " +
-                        "the running server isn't managed by Llama and doesn't use them.",
+                        "Ajustes guardados, pero se aplicarán cuando haya un servidor gestionado por la app: " +
+                        "el servidor actual no lo gestiona Llama y no los usa.",
                         IsError: false);
 
             return new(OverrideApplyOutcome.Deferred,
-                "Overrides saved — they'll apply when the llama server next runs.",
+                "Ajustes guardados: se aplicarán la próxima vez que se ejecute el servidor llama.",
                 IsError: false);
         }
     }

@@ -54,7 +54,7 @@
       <Extensions>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="gguf">
-            <uap:DisplayName>GGUF Model</uap:DisplayName>
+            <uap:DisplayName>Modelo GGUF</uap:DisplayName>
             <uap:SupportedFileTypes>
               <uap:FileType>.gguf</uap:FileType>
             </uap:SupportedFileTypes>
@@ -70,7 +70,7 @@
              file shares never match this target; Bitmap covers raw-pixel
              shares (screenshot tools); Text covers selected text. -->
         <uap:Extension Category="windows.shareTarget">
-          <uap:ShareTarget Description="Send to Llama">
+          <uap:ShareTarget Description="Enviar a Llama">
             <uap:SupportedFileTypes>
               <uap:FileType>.gguf</uap:FileType>
               <uap:FileType>.jpg</uap:FileType>
@@ -89,7 +89,7 @@
              matched against the server's model list before anything loads. -->
         <uap:Extension Category="windows.protocol">
           <uap:Protocol Name="llama">
-            <uap:DisplayName>Chat with Llama</uap:DisplayName>
+            <uap:DisplayName>Chatear con Llama</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
       </Extensions>

@@ -40,7 +40,7 @@ public class DownloadProgressPresentationTests
             3_200_000_000, 12_100_000_000, 45_000_000);
 
         Assert.StartsWith("45 MB/s · ", text);
-        Assert.EndsWith("left", text);
+        Assert.EndsWith("restantes", text);
     }
 
     [Fact]
@@ -57,16 +57,16 @@ public class DownloadProgressPresentationTests
     {
         // A paused download's byte counts and speed/ETA are meaningless —
         // the progress ring shows the frozen position.
-        Assert.Equal("Paused", DownloadProgressPresentation.FormatPausedDetail());
+        Assert.Equal("En pausa", DownloadProgressPresentation.FormatPausedDetail());
     }
 
     [Theory]
-    [InlineData(5, "~5 s left")]
-    [InlineData(59, "~59 s left")]
-    [InlineData(61, "~1 min left")]
-    [InlineData(240, "~4 min left")]
-    [InlineData(5_300, "~88 min left")]
-    [InlineData(5_500, "~2 h left")]
+    [InlineData(5, "~5 s restantes")]
+    [InlineData(59, "~59 s restantes")]
+    [InlineData(61, "~1 min restantes")]
+    [InlineData(240, "~4 min restantes")]
+    [InlineData(5_300, "~88 min restantes")]
+    [InlineData(5_500, "~2 h restantes")]
     public void FormatEta_Is_Deliberately_Coarse(double seconds, string expected)
     {
         Assert.Equal(expected, DownloadProgressPresentation.FormatEta(seconds));

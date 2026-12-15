@@ -29,7 +29,27 @@ dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release   # add --arch x64 o
 
 If you touched app code, `LlamaApp.Tests` is also the compile check for the WinUI app.
 
+## Working inside the `/equipo` flow
+
+When the prompt names a plan (`docs/plans/<NNN>-<slug>.md`) and a task id (`T3`):
+
+- Do **only** that task's subtasks. If one is wrong or impossible as written, stop and say so instead of improvising a different change.
+- **Do not edit the plan file.** The coordinator ticks the boxes from your report; parallel developers editing it would conflict.
+- Do not commit in the main working tree. In a worktree (the prompt says so), make exactly one commit with the task's `Commit:` line when your tests pass.
+- Review feedback arrives as a follow-up message: fix only what it lists, re-run the tests, and send a new report.
+- End with this report, and nothing after it:
+
+```
+Task: T<n>
+Done: T<n>.1, T<n>.2, ...
+Not done: T<n>.<m> — <why>   (or "—")
+Files: <changed paths>
+Tests: <command> → <passed/failed/skipped counts>
+Worktree: <path and branch>   (only in a worktree)
+Notes: <decisions the user should know about, or "—">
+```
+
 ## Git
 
 - Never commit to `main` directly; use a branch named `<type>/<short-topic>` and Conventional Commit messages with a scope (`fix(ui): ...`, `feat(models): ...`).
-- Commit, push or open PRs only when asked. PRs go ONLY to `devlitus/Llama-Windows` (`gh pr create --repo devlitus/Llama-Windows`). NEVER open PRs, issues or comments on `ggml-org/Llama-Windows`.
+- Commit, push or open PRs only when asked (inside `/equipo`, see the worktree rule above). PRs go ONLY to `devlitus/Llama-Windows` (`gh pr create --repo devlitus/Llama-Windows`). NEVER open PRs, issues or comments on `ggml-org/Llama-Windows`.

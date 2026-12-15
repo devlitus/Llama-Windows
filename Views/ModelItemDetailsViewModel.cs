@@ -214,10 +214,10 @@ public sealed class ModelItemDetailsViewModel : INotifyPropertyChanged, IDisposa
 
     /// <summary>The chat row's label, following the model's transient state.</summary>
     public string ChatActionText => Model.IsDownloading
-        ? "Downloading…"
+        ? "Descargando…"
         : Model.IsLoading
-            ? "Loading model…"
-            : "Chat with model";
+            ? "Cargando el modelo…"
+            : "Chatear con el modelo";
 
     /// <summary>Delete is offered for installed models, and only while unloaded and idle.</summary>
     public bool CanDelete => IsInstalled && !IsBusy && Model.PlayGlyphVisible;
@@ -274,7 +274,7 @@ public sealed class ModelItemDetailsViewModel : INotifyPropertyChanged, IDisposa
     /// Empty when there is no override (the line hides).
     /// </summary>
     public string ContextSizeOverrideDisplay => ContextSizeOverride is { } value
-        ? $"ctx-size = {value} — set in models.user.ini"
+        ? $"ctx-size = {value} (definido en models.user.ini)"
         : "";
 
     /// <summary>
@@ -316,7 +316,7 @@ public sealed class ModelItemDetailsViewModel : INotifyPropertyChanged, IDisposa
         catch (Exception ex)
         {
             Log.Warn(ex, "edit models.user.ini failed: " + ServerModelId);
-            ErrorMessage = "Couldn't open models.user.ini for editing.";
+            ErrorMessage = "No se ha podido abrir models.user.ini para editarlo.";
         }
         finally
         {
@@ -499,7 +499,7 @@ public sealed class ModelItemDetailsViewModel : INotifyPropertyChanged, IDisposa
         catch (Exception ex)
         {
             Log.Warn(ex, "model details load failed: " + ServerModelId);
-            ErrorMessage = "Couldn't load the model's details.";
+            ErrorMessage = "No se han podido cargar los detalles del modelo.";
         }
         finally
         {

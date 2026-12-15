@@ -29,7 +29,7 @@ namespace LlamaApp.Views
             catch
             {
                 return new HubSearchFailure(
-                    HubSearchFailureKind.Unknown, "Search failed.", "Try again.");
+                    HubSearchFailureKind.Unknown, "La búsqueda ha fallado.", "Vuelve a intentarlo.");
             }
         }
 
@@ -46,6 +46,6 @@ namespace LlamaApp.Views
         /// nudge sentence so a no-results search isn't a dead end.
         /// </summary>
         public static string NoResultsCaption(string query)
-            => $"No GGUF models found for \u201C{query}\u201D. Try a shorter or more general search.";
+            => $"No se han encontrado modelos GGUF para \u201C{query}\u201D. Prueba con una búsqueda más corta o más general.";
     }
 }

@@ -50,7 +50,7 @@
                        Width="16" Height="16"
                        Stretch="Uniform"
                        VerticalAlignment="Center" />
-                <TextBlock Text="Settings"
+                <TextBlock Text="Configuración"
                            FontSize="12"
                            FontWeight="SemiBold"
                            Opacity="0.85"
@@ -94,21 +94,21 @@
                     <NavigationViewItem Content="General"
                                         Tag="general"
                                         IsSelected="True"
-                                        ToolTipService.ToolTip="Startup and storage">
+                                        ToolTipService.ToolTip="Inicio y almacenamiento">
                         <NavigationViewItem.Icon>
                             <FontIcon Glyph="&#xE713;" />
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
-                    <NavigationViewItem Content="Identity"
+                    <NavigationViewItem Content="Identidad"
                                         Tag="identity"
-                                        ToolTipService.ToolTip="Hugging Face account">
+                                        ToolTipService.ToolTip="Cuenta de Hugging Face">
                         <NavigationViewItem.Icon>
                             <FontIcon Glyph="&#xE77B;" />
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
                     <NavigationViewItem Content="Llama"
                                         Tag="llama"
-                                        ToolTipService.ToolTip="Local llama server">
+                                        ToolTipService.ToolTip="Servidor llama local">
                         <NavigationViewItem.Icon>
                             <ImageIcon Source="{ThemeResource BrandLogoSource}" />
                         </NavigationViewItem.Icon>
@@ -167,10 +167,10 @@
                                                   VerticalAlignment="Center" />
                                     </Border>
                                     <StackPanel Grid.Column="1" Spacing="2">
-                                        <TextBlock Text="Launch at startup"
+                                        <TextBlock Text="Iniciar con Windows"
                                                    FontSize="14"
                                                    FontWeight="SemiBold" />
-                                        <TextBlock Text="Start Llama automatically when you sign in to Windows."
+                                        <TextBlock Text="Abre Llama automáticamente al iniciar sesión en Windows."
                                                    FontSize="12"
                                                    Opacity="0.6"
                                                    TextWrapping="WrapWholeWords" />
@@ -179,7 +179,7 @@
                                               Grid.Column="2"
                                               VerticalAlignment="Top"
                                               MinWidth="0"
-                                              ToolTipService.ToolTip="Run Llama when Windows starts" />
+                                              ToolTipService.ToolTip="Ejecutar Llama al iniciar Windows" />
                                 </Grid>
                             </Border>
 
@@ -208,15 +208,15 @@
                                                   VerticalAlignment="Center" />
                                     </Border>
                                     <StackPanel Grid.Column="1" Spacing="2">
-                                        <TextBlock Text="Chat overlay"
+                                        <TextBlock Text="Chat superpuesto"
                                                    FontSize="14"
                                                    FontWeight="SemiBold" />
                                         <TextBlock FontSize="12"
                                                    Opacity="0.6"
                                                    TextWrapping="WrapWholeWords">
-                                            <Run Text="Press" />
-                                            <Run Text="Alt+Space" FontWeight="SemiBold" />
-                                            <Run Text="anywhere to open the chat overlay for the loaded model. Press Esc to dismiss it." />
+                                            <Run Text="Pulsa" />
+                                            <Run Text="Alt+Espacio" FontWeight="SemiBold" />
+                                            <Run Text="en cualquier sitio para abrir el chat superpuesto con el modelo cargado. Pulsa Esc para cerrarlo." />
                                         </TextBlock>
                                     </StackPanel>
                                 </Grid>
@@ -246,12 +246,12 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Local Models Cache"
+                                                   Text="Caché local de modelos"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
-                                    <TextBlock Text="Where downloaded model files are stored on disk. Pick a drive with enough free space for the models you plan to keep."
+                                    <TextBlock Text="Dónde se guardan en el disco los modelos descargados. Elige una unidad con espacio libre suficiente para los modelos que quieras conservar."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -262,14 +262,14 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBox x:Name="CacheBox"
                                                  Grid.Column="0"
-                                                 PlaceholderText="Path to model folder"
+                                                 PlaceholderText="Ruta de la carpeta de modelos"
                                                  IsReadOnly="False"
-                                                 ToolTipService.ToolTip="Path to the local models cache" />
+                                                 ToolTipService.ToolTip="Ruta de la caché local de modelos" />
                                         <Button x:Name="BrowseButton"
                                                 Grid.Column="1"
-                                                Content="Browse…"
+                                                Content="Examinar…"
                                                 Click="Browse_Click"
-                                                ToolTipService.ToolTip="Pick a folder" />
+                                                ToolTipService.ToolTip="Elegir una carpeta" />
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -300,12 +300,12 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Model folders"
+                                                   Text="Carpetas de modelos"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
-                                    <TextBlock Text="Folders to look for models you already have — scanned recursively, and nothing is copied or moved. Downloads keep going to the cache folder above; add folders here for models kept elsewhere."
+                                    <TextBlock Text="Carpetas donde buscar modelos que ya tienes. Se recorren con sus subcarpetas y no se copia ni se mueve nada. Las descargas siguen yendo a la carpeta de caché de arriba; añade aquí las carpetas con modelos guardados en otros sitios."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -325,21 +325,21 @@
                                                                TextTrimming="CharacterEllipsis"
                                                                ToolTipService.ToolTip="{x:Bind}" />
                                                     <Button Grid.Column="1"
-                                                            Content="Remove"
+                                                            Content="Quitar"
                                                             FontSize="12"
                                                             Padding="10,3"
                                                             Tag="{x:Bind}"
                                                             Click="RemoveModelFolder_Click"
-                                                            ToolTipService.ToolTip="Stop looking for models in this folder" />
+                                                            ToolTipService.ToolTip="Dejar de buscar modelos en esta carpeta" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
                                     <Button x:Name="AddModelFolderButton"
-                                            Content="Add a folder…"
+                                            Content="Añadir una carpeta…"
                                             HorizontalAlignment="Left"
                                             Click="AddModelFolder_Click"
-                                            ToolTipService.ToolTip="Pick a folder to scan for models" />
+                                            ToolTipService.ToolTip="Elegir una carpeta donde buscar modelos" />
                                 </StackPanel>
                             </Border>
 
@@ -369,21 +369,21 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Logs"
+                                                   Text="Registros"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
-                                    <TextBlock Text="Where Llama writes its daily log files — include them when reporting a problem."
+                                    <TextBlock Text="Dónde guarda Llama sus registros diarios. Inclúyelos cuando informes de un problema."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
                                     <StackPanel Orientation="Horizontal"
                                                 Spacing="8">
                                         <Button x:Name="OpenLogFolderButton"
-                                                Content="Open Folder"
+                                                Content="Abrir carpeta"
                                                 Click="OpenLogFolder_Click"
-                                                ToolTipService.ToolTip="Show the log folder in File Explorer" />
+                                                ToolTipService.ToolTip="Mostrar la carpeta de registros en el Explorador de archivos" />
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
@@ -397,7 +397,7 @@
                                   HorizontalScrollBarVisibility="Disabled"
                                   HorizontalScrollMode="Disabled">
                         <StackPanel Spacing="10" Padding="8,4,20,8">
-                            <TextBlock Text="Identity"
+                            <TextBlock Text="Identidad"
                                        Style="{ThemeResource SubtitleTextBlockStyle}"
                                        Margin="4,4,0,10" />
 
@@ -426,7 +426,7 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Hugging Face Token"
+                                                   Text="Token de Hugging Face"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
@@ -450,7 +450,7 @@
                                     <PasswordBox x:Name="TokenBox"
                                                  PlaceholderText="hf_…"
                                                  PasswordRevealMode="Peek"
-                                                 ToolTipService.ToolTip="Paste your Hugging Face access token" />
+                                                 ToolTipService.ToolTip="Pega tu token de acceso de Hugging Face" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -525,13 +525,13 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Llama Server Port"
+                                                   Text="Puerto del servidor llama"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock Grid.Row="1"
-                                               Text="Port the local llama server listens on (1–65535). Llama restarts a running server to apply the change."
+                                               Text="Puerto en el que escucha el servidor llama local (1–65535). Si el servidor está en marcha, Llama lo reinicia para aplicar el cambio."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -543,7 +543,7 @@
                                                SmallChange="1"
                                                LargeChange="10"
                                                SpinButtonPlacementMode="Hidden"
-                                               ToolTipService.ToolTip="Port for the local llama server (1–65535)" />
+                                               ToolTipService.ToolTip="Puerto del servidor llama local (1–65535)" />
                                 </Grid>
                             </Border>
 
@@ -579,13 +579,13 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Listen On"
+                                                   Text="Escuchar en"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock Grid.Row="1"
-                                               Text="Network address the llama server binds to — localhost (127.0.0.1, this machine only), a specific interface's IP, or all interfaces (0.0.0.0). Beyond localhost the server is reachable from other devices on your network; Llama then requires an API key it generates for you. Llama restarts a running server to apply the change."
+                                               Text="Dirección de red en la que escucha el servidor llama: localhost (127.0.0.1, solo este equipo), la IP de una interfaz concreta o todas las interfaces (0.0.0.0). Fuera de localhost, otros dispositivos de tu red pueden acceder al servidor, y Llama exige entonces una clave de API que genera por ti. Si el servidor está en marcha, Llama lo reinicia para aplicar el cambio."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -594,7 +594,7 @@
                                                 VerticalAlignment="Bottom">
                                         <ComboBox x:Name="ListenAddressBox"
                                                   HorizontalAlignment="Stretch"
-                                                  ToolTipService.ToolTip="Address the llama server listens on" />
+                                                  ToolTipService.ToolTip="Dirección en la que escucha el servidor llama" />
                                         <!-- API key requirement: forced on for a non-loopback
                                              bind, opt-in on loopback (defense in depth against
                                              other local processes). The key itself is never
@@ -603,9 +603,9 @@
                                              dialog, so the user needs to paste it there). -->
                                         <StackPanel Spacing="4">
                                             <CheckBox x:Name="ApiKeyRequiredBox"
-                                                      Content="Require an API key"
+                                                      Content="Exigir una clave de API"
                                                       Click="ApiKeyRequiredBox_Click"
-                                                      ToolTipService.ToolTip="The llama server rejects requests without the key. The chat overlay and Llama itself connect automatically." />
+                                                      ToolTipService.ToolTip="El servidor llama rechaza las solicitudes sin la clave. El chat superpuesto y el propio Llama se conectan automáticamente." />
                                             <TextBlock x:Name="ApiKeyNoteText"
                                                        FontSize="12"
                                                        Opacity="0.6"
@@ -647,13 +647,13 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Unload Model When Idle"
+                                                   Text="Descargar el modelo de memoria si está inactivo"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock Grid.Row="1"
-                                               Text="Free the model's memory after it's been idle for a while. The model stays available — the next chat request reloads it automatically. Llama restarts a running server to apply the change."
+                                               Text="Libera la memoria del modelo cuando lleva un rato sin usarse. El modelo sigue disponible: la siguiente petición de chat lo vuelve a cargar automáticamente. Si el servidor está en marcha, Llama lo reinicia para aplicar el cambio."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -661,11 +661,11 @@
                                               Grid.Row="2"
                                               VerticalAlignment="Bottom"
                                               HorizontalAlignment="Stretch"
-                                              ToolTipService.ToolTip="How long a loaded model may stay idle before it's unloaded from memory">
-                                        <ComboBoxItem Content="After 5 minutes" Tag="300" />
-                                        <ComboBoxItem Content="After 15 minutes" Tag="900" />
-                                        <ComboBoxItem Content="After 1 hour" Tag="3600" />
-                                        <ComboBoxItem Content="Never" Tag="-1" />
+                                              ToolTipService.ToolTip="Cuánto tiempo puede estar inactivo un modelo cargado antes de liberarlo de la memoria">
+                                        <ComboBoxItem Content="Tras 5 minutos" Tag="300" />
+                                        <ComboBoxItem Content="Tras 15 minutos" Tag="900" />
+                                        <ComboBoxItem Content="Tras 1 hora" Tag="3600" />
+                                        <ComboBoxItem Content="Nunca" Tag="-1" />
                                     </ComboBox>
                                 </Grid>
                             </Border>
@@ -702,13 +702,13 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Max Loaded Models"
+                                                   Text="Máximo de modelos cargados"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock Grid.Row="1"
-                                               Text="Maximum number of models the router keeps loaded at the same time. 0 (the default) keeps as many models loaded as fit in memory, always leaving a 1024 MiB margin — it does not mean unlimited memory use. Any positive number is an explicit cap. Llama restarts a running server to apply the change."
+                                               Text="Número máximo de modelos que el router mantiene cargados a la vez. Con 0 (valor predeterminado) mantiene cargados todos los que quepan en memoria, dejando siempre un margen de 1024 MiB; no significa uso ilimitado de memoria. Cualquier número positivo es un límite explícito. Si el servidor está en marcha, Llama lo reinicia para aplicar el cambio."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -719,7 +719,7 @@
                                                SmallChange="1"
                                                LargeChange="4"
                                                SpinButtonPlacementMode="Hidden"
-                                               ToolTipService.ToolTip="Maximum number of models loaded at once (0 = bounded by memory with a 1024 MiB margin)" />
+                                               ToolTipService.ToolTip="Número máximo de modelos cargados a la vez (0 = limitado por la memoria, con un margen de 1024 MiB)" />
                                 </Grid>
                             </Border>
 
@@ -749,12 +749,12 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Key/Value Cache"
+                                                   Text="Caché de claves/valores"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
-                                    <TextBlock Text="Quantize the key and value tensors independently. Lower precision shrinks the KV cache, which can make a larger context window fit on consumer/prosumer GPUs, with some quality trade-off. Llama restarts a running server to apply the change."
+                                    <TextBlock Text="Cuantiza por separado los tensores de claves y de valores. Una precisión menor reduce la caché KV, lo que puede permitir una ventana de contexto mayor en GPU domésticas o semiprofesionales, a costa de algo de calidad. Si el servidor está en marcha, Llama lo reinicia para aplicar el cambio."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -764,12 +764,12 @@
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" Spacing="6">
-                                            <TextBlock Text="Key Quantization (K)"
+                                            <TextBlock Text="Cuantización de claves (K)"
                                                        FontSize="12"
                                                        Opacity="0.8" />
                                             <ComboBox x:Name="KvCacheKBox"
                                                       HorizontalAlignment="Stretch"
-                                                      ToolTipService.ToolTip="Quantization type for the KV cache key tensor">
+                                                      ToolTipService.ToolTip="Tipo de cuantización del tensor de claves de la caché KV">
                                                 <ComboBoxItem Content="f32" Tag="f32" />
                                                 <ComboBoxItem Content="f16" Tag="f16" />
                                                 <ComboBoxItem Content="bf16" Tag="bf16" />
@@ -782,12 +782,12 @@
                                             </ComboBox>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Spacing="6">
-                                            <TextBlock Text="Value Quantization (V)"
+                                            <TextBlock Text="Cuantización de valores (V)"
                                                        FontSize="12"
                                                        Opacity="0.8" />
                                             <ComboBox x:Name="KvCacheVBox"
                                                       HorizontalAlignment="Stretch"
-                                                      ToolTipService.ToolTip="Quantization type for the KV cache value tensor">
+                                                      ToolTipService.ToolTip="Tipo de cuantización del tensor de valores de la caché KV">
                                                 <ComboBoxItem Content="f32" Tag="f32" />
                                                 <ComboBoxItem Content="f16" Tag="f16" />
                                                 <ComboBoxItem Content="bf16" Tag="bf16" />
@@ -829,12 +829,12 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Custom Serve Arguments"
+                                                   Text="Argumentos personalizados del servidor"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
-                                    <TextBlock Text="Extra arguments appended after the built-in ones, so they can override them. Use the same syntax as the llama.cpp command line — quote values that contain spaces. The server's bind flags (--host, --port), --api-key, --models-preset and --models-dir are managed by Llama and can't be used here. Llama restarts a running server to apply the change; if the server rejects a flag, the failure reason appears on the status dot."
+                                    <TextBlock Text="Argumentos adicionales que se añaden después de los predeterminados, así que pueden sustituirlos. Usa la misma sintaxis que la línea de comandos de llama.cpp y pon entre comillas los valores con espacios. Los parámetros de escucha del servidor (--host, --port), --api-key, --models-preset y --models-dir los gestiona Llama y no se pueden usar aquí. Si el servidor está en marcha, Llama lo reinicia para aplicar el cambio; si el servidor rechaza un parámetro, el motivo aparece en el punto de estado."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -844,7 +844,7 @@
                                              MinHeight="72"
                                              MaxHeight="140"
                                              PlaceholderText="--threads 4 --flash-attn"
-                                             ToolTipService.ToolTip="Additional llama serve arguments, appended after the built-in ones" />
+                                             ToolTipService.ToolTip="Argumentos adicionales de llama serve, añadidos después de los predeterminados" />
                                     <TextBlock x:Name="CustomArgsErrorText"
                                                Text=""
                                                FontSize="12"
@@ -884,12 +884,12 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Model Overrides"
+                                                   Text="Ajustes personalizados por modelo"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
                                     </Grid>
-                                    <TextBlock Text="Pin settings — context size, sampler values — per model in models.user.ini, on top of the ones the app picks. The file is yours: you edit it, Llama only ever reads it, so your edits survive. The seeded comments show the syntax."
+                                    <TextBlock Text="Fija ajustes por modelo (tamaño de contexto, valores de muestreo) en models.user.ini, por encima de los que elige la app. El archivo es tuyo: tú lo editas y Llama solo lo lee, así que tus cambios se conservan. Los comentarios iniciales muestran la sintaxis."
                                                FontSize="12"
                                                Opacity="0.6"
                                                TextWrapping="WrapWholeWords" />
@@ -898,17 +898,17 @@
                                     <TextBox x:Name="OverridePathBox"
                                              IsReadOnly="True"
                                              TextWrapping="NoWrap"
-                                             ToolTipService.ToolTip="Per-model override file (read-only)" />
+                                             ToolTipService.ToolTip="Archivo de ajustes personalizados por modelo (solo lectura)" />
                                     <StackPanel Orientation="Horizontal"
                                                 Spacing="8">
                                         <Button x:Name="OpenOverrideFileButton"
-                                                Content="Open Override File"
+                                                Content="Abrir archivo de ajustes"
                                                 Click="OpenOverrideFile_Click"
-                                                ToolTipService.ToolTip="Open models.user.ini in your default editor" />
+                                                ToolTipService.ToolTip="Abrir models.user.ini en tu editor predeterminado" />
                                         <Button x:Name="ApplyOverridesButton"
-                                                Content="Apply Overrides"
+                                                Content="Aplicar ajustes"
                                                 Click="ApplyOverrides_Click"
-                                                ToolTipService.ToolTip="Re-read models.user.ini and push it to the llama server" />
+                                                ToolTipService.ToolTip="Volver a leer models.user.ini y enviarlo al servidor llama" />
                                         <ProgressRing x:Name="ApplyOverridesRing"
                                                       Width="18" Height="18"
                                                       IsActive="False"
@@ -949,7 +949,7 @@
                                                       VerticalAlignment="Center" />
                                         </Border>
                                         <TextBlock Grid.Column="1"
-                                                   Text="Installation Folder"
+                                                   Text="Carpeta de instalación"
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center" />
@@ -963,17 +963,17 @@
                                     <TextBox x:Name="InstallPathBox"
                                              IsReadOnly="True"
                                              TextWrapping="NoWrap"
-                                             ToolTipService.ToolTip="Llama installation folder (read-only)" />
+                                             ToolTipService.ToolTip="Carpeta de instalación de Llama (solo lectura)" />
                                     <StackPanel Orientation="Horizontal"
                                                 Spacing="8">
                                         <Button x:Name="OpenInstallFolderButton"
-                                                Content="Open Folder"
+                                                Content="Abrir carpeta"
                                                 Click="OpenInstallFolder_Click"
-                                                ToolTipService.ToolTip="Show the folder in File Explorer" />
+                                                ToolTipService.ToolTip="Mostrar la carpeta en el Explorador de archivos" />
                                         <Button x:Name="EmptyInstallFolderButton"
-                                                Content="Remove Llama Files…"
+                                                Content="Eliminar archivos de Llama…"
                                                 Click="EmptyInstallFolder_Click"
-                                                ToolTipService.ToolTip="Remove only Llama's install files — the folder is shared with other apps; their files stay untouched. The binary is downloaded again on next launch" />
+                                                ToolTipService.ToolTip="Elimina solo los archivos de instalación de Llama. La carpeta se comparte con otras apps y sus archivos no se tocan. El ejecutable se vuelve a descargar en el siguiente inicio" />
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
@@ -992,15 +992,15 @@
                         Spacing="8"
                         Padding="24,12,24,16"
                         HorizontalAlignment="Right">
-                <Button Content="Cancel"
+                <Button Content="Cancelar"
                         Padding="24,10"
                         Click="Cancel_Click"
-                        ToolTipService.ToolTip="Discard changes" />
-                <Button Content="Save"
+                        ToolTipService.ToolTip="Descartar los cambios" />
+                <Button Content="Guardar"
                         Padding="24,10"
                         Style="{ThemeResource AccentButtonStyle}"
                         Click="Save_Click"
-                        ToolTipService.ToolTip="Save changes" />
+                        ToolTipService.ToolTip="Guardar los cambios" />
             </StackPanel>
         </Grid>
     </Grid>

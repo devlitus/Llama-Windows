@@ -28,28 +28,28 @@ namespace LlamaApp.Views
             // loading message until the first populate completes; only then is
             // an empty list authoritative enough to say "No models installed".
             LlamaManager.ServerState.Running when !initialModelLoadCompleted =>
-                "Loading installed models…",
+                "Cargando los modelos instalados…",
             LlamaManager.ServerState.Running =>
-                "No models installed yet — choose a model below to get started",
+                "Todavía no hay modelos instalados: elige uno de abajo para empezar",
             LlamaManager.ServerState.Starting =>
-                "Starting the llama server…",
+                "Iniciando el servidor llama…",
             // Crashed / failed to start: say so and point at the footer's
             // relaunch button (visible in exactly this state).
             LlamaManager.ServerState.Failed =>
-                "The llama server isn't running — relaunch it with the button below",
+                "El servidor llama no se está ejecutando: reinícialo con el botón de abajo",
             _ => installState switch
             {
                 // First-run binary install can pull hundreds of MB with no
                 // other progress indication — say what's happening.
                 LlamaManager.InstallState.Installing when runtimeAlreadyInstalled =>
-                    "Updating the llama server…",
+                    "Actualizando el servidor llama…",
                 LlamaManager.InstallState.Installing =>
-                    "Installing the llama server — the first run can take a few minutes…",
+                    "Instalando el servidor llama: la primera vez puede tardar unos minutos…",
                 LlamaManager.InstallState.Failed =>
-                    "Couldn't install the llama server — relaunch it with the button below",
+                    "No se ha podido instalar el servidor llama: reinícialo con el botón de abajo",
                 // Stopped + Idle: the brief moment before the ensure pipeline
                 // runs at startup.
-                _ => "Starting the llama server…",
+                _ => "Iniciando el servidor llama…",
             },
         };
     }

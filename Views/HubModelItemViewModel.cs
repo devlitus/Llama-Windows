@@ -143,10 +143,10 @@ public sealed class HubModelItemViewModel : INotifyPropertyChanged
         {
             var parts = new List<string>(4);
             if (Author.Length > 0) parts.Add(Author);
-            if (Downloads > 0) parts.Add(HubRowPresentation.FormatCount(Downloads) + " downloads");
-            if (Likes > 0) parts.Add(HubRowPresentation.FormatCount(Likes) + " likes");
+            if (Downloads > 0) parts.Add(HubRowPresentation.FormatCount(Downloads) + " descargas");
+            if (Likes > 0) parts.Add(HubRowPresentation.FormatCount(Likes) + " me gusta");
             if (HubRowPresentation.FormatAge(LastModified, DateTimeOffset.Now) is { } age)
-                parts.Add("updated " + age);
+                parts.Add("actualizado " + age);
             return string.Join(" · ", parts);
         }
     }

@@ -141,15 +141,15 @@ internal static partial class ServerLaunch
 
     /// <summary>A user-actionable conflict message for both the app and a manual CLI launch.</summary>
     internal static string PortInUseMessage(string listenAddress, int port) =>
-        $"The llama server could not listen on http://{listenAddress}:{port} because that port is already in use. " +
-        "Stop the other server or process using this port, or choose a different port in Llama settings. " +
-        "For a manual llama CLI launch, pass --port <free-port>.";
+        $"El servidor llama no ha podido escuchar en http://{listenAddress}:{port} porque ese puerto ya está en uso. " +
+        "Detén el otro servidor o proceso que usa este puerto, o elige otro puerto en la configuración de Llama. " +
+        "Si lanzas llama a mano desde la línea de comandos, pasa --port <puerto-libre>.";
 
     /// <summary>A bounded-startup message; health, not a log line, defines readiness.</summary>
     internal static string TimeoutMessage(string listenAddress, int port, TimeSpan timeout) =>
-        $"The llama server did not become ready on http://{listenAddress}:{port} within {timeout.TotalSeconds:0} seconds " +
-        "(no successful health check). Check that the configured port is free and review the llama server log. " +
-        "Choose a different port in Llama settings, or pass --port <free-port> for a manual llama CLI launch.";
+        $"El servidor llama no ha estado listo en http://{listenAddress}:{port} en {timeout.TotalSeconds:0} segundos " +
+        "(ninguna comprobación de estado correcta). Comprueba que el puerto configurado está libre y revisa el registro del servidor llama. " +
+        "Elige otro puerto en la configuración de Llama, o pasa --port <puerto-libre> si lo lanzas a mano desde la línea de comandos.";
 
     /// <summary>
     /// Whether an existing IPv4 listener would prevent llama.cpp binding the

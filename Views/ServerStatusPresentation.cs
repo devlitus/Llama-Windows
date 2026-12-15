@@ -88,22 +88,22 @@ namespace LlamaApp.Views
             // summary): the snapshot stays stale until the update settles into
             // its outcome, so the update — pulsing — is what shows.
             if (installState == LlamaManager.InstallState.Installing && runtimeAlreadyInstalled)
-                return new(UpdateOrange, "llama server: updating llama.cpp…" + WarningSuffix(warning), false, true);
+                return new(UpdateOrange, "servidor llama: actualizando llama.cpp…" + WarningSuffix(warning), false, true);
             return status switch
             {
                 LlamaManager.ServerState.Running =>
                     warning is null
-                        ? new(Green, "llama server: running", false, false)
+                        ? new(Green, "servidor llama: en ejecución", false, false)
                         : new(Amber,
-                            $"llama server: running — model overrides are ignored because {warning} is not a known option in {UserModelOverrides.FileName}. Fix it in Settings → Llama; the server keeps running without a relaunch.",
+                            $"servidor llama: en ejecución. Se ignoran los ajustes personalizados de modelos porque {warning} no es una opción reconocida en {UserModelOverrides.FileName}. Corrígelo en Configuración → Llama; el servidor sigue funcionando sin reiniciarse.",
                             false, false),
                 LlamaManager.ServerState.Starting =>
-                    new(Amber, "llama server: starting…" + WarningSuffix(warning), false, false),
+                    new(Amber, "servidor llama: iniciando…" + WarningSuffix(warning), false, false),
                 LlamaManager.ServerState.Failed =>
                     new(Red,
                         (detail is null
-                            ? "llama server: not running (crashed or failed to start) — use the relaunch button"
-                            : $"llama server: not running — {detail} Use the relaunch button.")
+                            ? "servidor llama: detenido (se bloqueó o no pudo iniciarse). Usa el botón de reiniciar"
+                            : $"servidor llama: detenido. {detail} Usa el botón de reiniciar.")
                         + WarningSuffix(warning),
                         true, false),
                 _ => installState switch
@@ -113,15 +113,15 @@ namespace LlamaApp.Views
                     // progress indication anywhere in the app. Steady dot: a
                     // fresh install is not an update.
                     LlamaManager.InstallState.Installing =>
-                        new(Amber, "llama server: installing llama.cpp — the first run can take a few minutes…" + WarningSuffix(warning), false, false),
+                        new(Amber, "servidor llama: instalando llama.cpp; la primera vez puede tardar unos minutos…" + WarningSuffix(warning), false, false),
                     LlamaManager.InstallState.Failed =>
                         new(Gray,
                             (detail is null
-                                ? "llama server: stopped (install failed) — use the relaunch button"
-                                : $"llama server: stopped — install failed: {detail} Use the relaunch button.")
+                                ? "servidor llama: detenido (la instalación falló). Usa el botón de reiniciar"
+                                : $"servidor llama: detenido. La instalación falló: {detail} Usa el botón de reiniciar.")
                             + WarningSuffix(warning),
                             true, false),
-                    _ => new(Gray, "llama server: stopped" + WarningSuffix(warning), false, false),
+                    _ => new(Gray, "servidor llama: detenido" + WarningSuffix(warning), false, false),
                 },
             };
         }
@@ -135,7 +135,7 @@ namespace LlamaApp.Views
         private static string WarningSuffix(string? warning) =>
             warning is null
                 ? ""
-                : $" Note: model overrides are ignored because {warning} is not a known option in {UserModelOverrides.FileName}.";
+                : $" Nota: se ignoran los ajustes personalizados de modelos porque {warning} no es una opción reconocida en {UserModelOverrides.FileName}.";
 
         /// <summary>
         /// Prepares a raw failure message for a tooltip: first line only

@@ -228,9 +228,9 @@ namespace LlamaApp
             Notifications.Initialize();
             // Surface a listen-address fallback once notifications exist.
             if (serverConfig.Listen.FellBack)
-                Notifications.Show("Listen address unavailable",
-                    $"The configured listen address ({Settings.Current.ListenAddress}) isn't assigned to this machine. " +
-                    $"The llama server will listen on {serverConfig.Listen.Address} instead.");
+                Notifications.Show("Dirección de escucha no disponible",
+                    $"La dirección de escucha configurada ({Settings.Current.ListenAddress}) no pertenece a este equipo. " +
+                    $"El servidor llama escuchará en {serverConfig.Listen.Address}.");
             Notifications.Invoked += args => _dispatcher.TryEnqueue(() => HandleToastActivation(args));
             instance.Activated += (sender, args) => _dispatcher.TryEnqueue(() =>
             {
@@ -301,8 +301,8 @@ namespace LlamaApp
             // nothing (RegisterHotKey fails when another app owns Alt+Space).
             if (!_hotkey.IsRegistered)
             {
-                Notifications.Show("Alt+Space unavailable",
-                    "Another app is using the Alt+Space shortcut, so the chat overlay hotkey is off.");
+                Notifications.Show("Alt+Espacio no disponible",
+                    "Otra app está usando el atajo Alt+Espacio, así que el atajo del chat superpuesto está desactivado.");
             }
 
             // One-time first-run hint: the app is tray-only (no window appears
@@ -312,8 +312,8 @@ namespace LlamaApp
             {
                 Settings.Current.TrayHintShown = true;
                 Settings.Current.Save();
-                Notifications.Show("Llama is running",
-                    "Find it in the system tray — and press Alt+Space anytime to chat with a loaded model.");
+                Notifications.Show("Llama está en marcha",
+                    "Lo encontrarás en la bandeja del sistema. Pulsa Alt+Espacio cuando quieras para chatear con un modelo cargado.");
             }
 
             Common.Log.Info("startup complete");
@@ -433,7 +433,7 @@ namespace LlamaApp
 
                 Common.Log.Info("launch-affecting llama settings changed; restarting the server if it is running and app-managed");
                 if (await manager.RestartServerAsync())
-                    Notifications.Show("Llama server restarted", "The new llama settings are now in effect.");
+                    Notifications.Show("Servidor llama reiniciado", "La nueva configuración de llama ya está aplicada.");
             }
             catch (Exception ex)
             {
@@ -591,7 +591,7 @@ namespace LlamaApp
                     catch (Exception ex)
                     {
                         Common.Log.Warn(ex, "share payload extraction failed; reporting the share as failed");
-                        try { operation.ReportError("Llama could not read the shared content."); } catch { /* best-effort */ }
+                        try { operation.ReportError("Llama no ha podido leer el contenido compartido."); } catch { /* best-effort */ }
                         return Common.HandoffRequest.None;
                     }
                 }
@@ -700,8 +700,8 @@ namespace LlamaApp
                 }
 
                 Common.Log.Warn($"deep link: model '{modelId}' is not known to the server");
-                Notifications.Show("Model not found",
-                    $"'{modelId}' isn't available on this server — pick or download a model in the chat.");
+                Notifications.Show("Modelo no encontrado",
+                    $"'{modelId}' no está disponible en este servidor. Elige o descarga un modelo en el chat.");
             }
             catch (Exception ex)
             {
@@ -736,8 +736,8 @@ namespace LlamaApp
             if (!Common.DeepLink.IsSafeRepo(repo))
             {
                 Common.Log.Warn("deep link install: rejected an unsafe repo id");
-                Notifications.Show("Couldn't install model",
-                    "The link's repo id isn't a valid Hugging Face repo.");
+                Notifications.Show("No se ha podido instalar el modelo",
+                    "El id de repositorio del enlace no es un repositorio válido de Hugging Face.");
                 return;
             }
 
@@ -755,16 +755,16 @@ namespace LlamaApp
                 catch (HuggingFace.HubSearchException ex) when (ex.Status is 401 or 403)
                 {
                     Common.Log.Warn($"deep link install: '{repo}' is gated ({ex.Status})");
-                    Notifications.Show($"Couldn't install {repo}",
-                        "The repo is gated — accept its license on Hugging Face (or set an access " +
-                        "token in Settings), then open the link again.");
+                    Notifications.Show($"No se ha podido instalar {repo}",
+                        "El repositorio es de acceso restringido: acepta su licencia en Hugging Face (o configura un token " +
+                        "de acceso en Configuración) y vuelve a abrir el enlace.");
                     return;
                 }
                 catch (HuggingFace.HubSearchException ex) when (ex.Status == 404)
                 {
                     Common.Log.Warn($"deep link install: '{repo}' not found (404)");
-                    Notifications.Show($"Couldn't install {repo}",
-                        "No Hugging Face repo with that name was found.");
+                    Notifications.Show($"No se ha podido instalar {repo}",
+                        "No se ha encontrado ningún repositorio de Hugging Face con ese nombre.");
                     return;
                 }
 
@@ -772,8 +772,8 @@ namespace LlamaApp
                 if (builds.Count == 0)
                 {
                     Common.Log.Warn($"deep link install: '{repo}' has no downloadable GGUF quants");
-                    Notifications.Show($"Couldn't install {repo}",
-                        "The repo doesn't contain GGUF files with a recognizable quant tag.");
+                    Notifications.Show($"No se ha podido instalar {repo}",
+                        "El repositorio no contiene archivos GGUF con una etiqueta de cuantización reconocible.");
                     return;
                 }
 
@@ -801,9 +801,9 @@ namespace LlamaApp
                     Common.Log.Warn(hasExplicitQuant
                         ? $"deep link install: '{repo}' does not contain the requested quant label"
                         : $"deep link install: '{repo}' resolved {builds.Count} quant(s), none fit a {budget}-byte budget");
-                    Notifications.Show($"Couldn't install {repo}", hasExplicitQuant
-                        ? "The requested GGUF quantization wasn't found in this repo."
-                        : "None of this repo's quants fit this machine's memory.");
+                    Notifications.Show($"No se ha podido instalar {repo}", hasExplicitQuant
+                        ? "No se ha encontrado en este repositorio la cuantización GGUF solicitada."
+                        : "Ninguna cuantización de este repositorio cabe en la memoria de este equipo.");
                     return;
                 }
                 Common.Log.Info(hasExplicitQuant
@@ -821,8 +821,8 @@ namespace LlamaApp
                         Settings.Current.CacheDirectory, pick.SizeBytes, out var freeBytes))
                 {
                     Common.Log.Info($"deep link install: '{repo}' blocked — {pick.SizeBytes} bytes needed, {freeBytes} free");
-                    Notifications.Show($"Couldn't install {repo}",
-                        "Not enough disk space for the selected model.");
+                    Notifications.Show($"No se ha podido instalar {repo}",
+                        "No hay espacio en disco suficiente para el modelo elegido.");
                     return;
                 }
 
@@ -841,8 +841,8 @@ namespace LlamaApp
                 if (Llama.LlamaManager.Shared.ServerStatus != Llama.LlamaManager.ServerState.Running)
                 {
                     Common.Log.Warn($"deep link install: '{repo}' — server not running, cannot download");
-                    Notifications.Show($"Couldn't install {repo}",
-                        "The llama server isn't running yet — try again in a moment.");
+                    Notifications.Show($"No se ha podido instalar {repo}",
+                        "El servidor llama todavía no está en marcha. Vuelve a intentarlo en un momento.");
                     return;
                 }
 
@@ -854,8 +854,8 @@ namespace LlamaApp
             catch (Exception ex)
             {
                 Common.Log.Error(ex, $"deep link install of '{repo}' failed");
-                Notifications.Show($"Couldn't install {repo}",
-                    "Llama couldn't read the repo's file list. Check the connection and try again.");
+                Notifications.Show($"No se ha podido instalar {repo}",
+                    "Llama no ha podido leer la lista de archivos del repositorio. Comprueba la conexión y vuelve a intentarlo.");
             }
         }
 
@@ -877,8 +877,8 @@ namespace LlamaApp
             if (!InstallGate.Wait(0))
             {
                 Common.Log.Info("deep link install: another install is already in flight");
-                Notifications.Show("Install in progress",
-                    "Another model is already downloading — try again when it finishes.");
+                Notifications.Show("Instalación en curso",
+                    "Ya se está descargando otro modelo. Vuelve a intentarlo cuando termine.");
                 return;
             }
             try
@@ -915,7 +915,7 @@ namespace LlamaApp
                 // next cycle.
                 _trayIcon?.ShowFlyout();
 
-                var cancelToastAction = new ToastAction("Cancel",
+                var cancelToastAction = new ToastAction("Cancelar",
                     ("action", "cancelInstall"), ("id", serverId));
 
                 // Throttle toast updates to ~1/sec — each one is a
@@ -936,7 +936,7 @@ namespace LlamaApp
                     var bytesPerSecond = speed.Observe(p.DownloadedBytes, now);
 
                     Notifications.ShowProgress(toastTag,
-                        "Downloading " + serverId,
+                        "Descargando " + serverId,
                         InstallToastStatus(p.Fraction, bytesPerSecond),
                         p.Fraction, cancelToastAction);
                 });
@@ -958,7 +958,7 @@ namespace LlamaApp
                 var failure = DownloadFailurePresentation.Classify(
                     failureReport?.HttpStatus, failureReport?.Message, failureReport?.ExceptionType);
                 Common.Log.Warn($"deep link install: {serverId} failed — {failure.RawDetail ?? failure.Headline}");
-                Notifications.Show("Download failed",
+                Notifications.Show("La descarga ha fallado",
                     DownloadFailurePresentation.ToastBody(serverId, failure));
             }
             catch (Exception) when (cts.IsCancellationRequested)
@@ -974,15 +974,15 @@ namespace LlamaApp
                 // A timeout (the 30 s POST budget's TaskCanceledException, not
                 // the user's Cancel) — surface it instead of vanishing.
                 Common.Log.Error(ex, $"deep link install: download of {serverId} timed out");
-                var failure = DownloadFailurePresentation.Classify(null, "The download timed out.", "Timeout");
-                Notifications.Show("Download failed",
+                var failure = DownloadFailurePresentation.Classify(null, "Se agotó el tiempo de espera de la descarga.", "Timeout");
+                Notifications.Show("La descarga ha fallado",
                     DownloadFailurePresentation.ToastBody(serverId, failure));
             }
             catch (Exception ex)
             {
                 Common.Log.Error(ex, $"deep link install: download of {serverId} failed unexpectedly");
                 var failure = DownloadFailurePresentation.Classify(null, ex.Message, ex.GetType().Name);
-                Notifications.Show("Download failed",
+                Notifications.Show("La descarga ha fallado",
                     DownloadFailurePresentation.ToastBody(serverId, failure));
             }
             finally
@@ -1214,15 +1214,15 @@ namespace LlamaApp
                 var reachable = await Llama.LlamaManager.Shared.EnsureLlamaOrDownloadAsync();
                 if (!reachable)
                 {
-                    Notifications.Show($"Couldn't open {fileName}",
-                        "The llama server isn't running. Open the Llama flyout and check the server status, then try again.");
+                    Notifications.Show($"No se ha podido abrir {fileName}",
+                        "El servidor llama no está en marcha. Abre el panel de Llama, comprueba el estado del servidor y vuelve a intentarlo.");
                     return;
                 }
 
                 var import = Llama.LlamaManager.ImportLocalModel(modelPath);
                 if (import.Outcome == Llama.LocalModelImportOutcome.Copied)
-                    Notifications.Show($"Copying {fileName}",
-                        "The file lives on another drive, so it was copied into Llama's models folder — the model loads next.");
+                    Notifications.Show($"Copiando {fileName}",
+                        "El archivo está en otra unidad, así que se ha copiado a la carpeta de modelos de Llama. A continuación se cargará el modelo.");
 
                 // The router rescans its model sources when asked (older
                 // servers only on GET /models?reload=1) — the refresh registers
@@ -1261,8 +1261,8 @@ namespace LlamaApp
                 else
                 {
                     Common.Log.Warn($"open-with: the server rejected model '{import.ModelId}' ({modelPath})");
-                    Notifications.Show($"Couldn't load {fileName}",
-                        "The llama server rejected the model. It may be an unsupported or damaged GGUF file.");
+                    Notifications.Show($"No se ha podido cargar {fileName}",
+                        "El servidor llama ha rechazado el modelo. Puede que sea un archivo GGUF dañado o no compatible.");
                 }
             }
             catch (Exception ex)
@@ -1270,7 +1270,7 @@ namespace LlamaApp
                 // The importer throws actionable IOExceptions (file missing,
                 // no space for a cross-volume copy) — the message is the toast.
                 Common.Log.Error(ex, $"open-with of '{modelPath}' failed");
-                Notifications.Show($"Couldn't open {fileName}", ex.Message);
+                Notifications.Show($"No se ha podido abrir {fileName}", ex.Message);
             }
         }
 

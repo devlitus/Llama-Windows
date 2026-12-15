@@ -19,8 +19,8 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Running, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: true);
 
-        Assert.Contains("No models installed yet", text);
-        Assert.Contains("below", text);
+        Assert.Contains("Todavía no hay modelos instalados", text);
+        Assert.Contains("de abajo", text);
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Starting, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Starting", text);
+        Assert.Contains("Iniciando", text);
     }
 
     [Fact]
@@ -42,8 +42,8 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Failed, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.DoesNotContain("Starting", text);
-        Assert.Contains("isn't running", text);
+        Assert.DoesNotContain("Iniciando", text);
+        Assert.Contains("no se está ejecutando", text);
     }
 
     [Fact]
@@ -53,8 +53,8 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Failed,
             runtimeAlreadyInstalled: false, initialModelLoadCompleted: false);
 
-        Assert.DoesNotContain("Starting", text);
-        Assert.Contains("Couldn't install", text);
+        Assert.DoesNotContain("Iniciando", text);
+        Assert.Contains("No se ha podido instalar", text);
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Installing,
             runtimeAlreadyInstalled: false, initialModelLoadCompleted: false);
 
-        Assert.Contains("Installing", text);
+        Assert.Contains("Instalando", text);
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Starting", text);
+        Assert.Contains("Iniciando", text);
     }
 
     [Fact]
@@ -90,9 +90,9 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Stopped, LlamaManager.InstallState.Installing,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Updating", text);
-        Assert.DoesNotContain("Installing", text);
-        Assert.DoesNotContain("first run", text);
+        Assert.Contains("Actualizando", text);
+        Assert.DoesNotContain("Instalando", text);
+        Assert.DoesNotContain("la primera vez", text);
     }
 
     [Fact]
@@ -102,7 +102,7 @@ public class EmptyStatePresentationTests
             LlamaManager.ServerState.Running, LlamaManager.InstallState.Idle,
             runtimeAlreadyInstalled: true, initialModelLoadCompleted: false);
 
-        Assert.Contains("Loading", text);
-        Assert.DoesNotContain("No models installed", text);
+        Assert.Contains("Cargando", text);
+        Assert.DoesNotContain("Todavía no hay modelos instalados", text);
     }
 }

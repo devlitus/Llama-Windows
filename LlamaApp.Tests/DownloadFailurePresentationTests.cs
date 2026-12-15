@@ -43,7 +43,7 @@ public class DownloadFailurePresentationTests
     [Fact]
     public void Failed_Report_Classifies_With_Headline_And_Guidance()
     {
-        var failure = DownloadFailurePresentation.ClassifyReport(Failed("Server is not running"));
+        var failure = DownloadFailurePresentation.ClassifyReport(Failed("El servidor llama no está en marcha"));
 
         Assert.NotNull(failure);
         Assert.Equal(DownloadFailureKind.ServerNotRunning, failure!.Kind);
@@ -79,14 +79,14 @@ public class DownloadFailurePresentationTests
     [Fact]
     public void ToastBody_Known_Kind_Shows_Headline_And_Guidance_Without_Raw_Detail()
     {
-        var failure = DownloadFailureClassifier.Classify(null, "Server is not running", null);
+        var failure = DownloadFailureClassifier.Classify(null, "El servidor llama no está en marcha", null);
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.StartsWith("Gemma 3 couldn't be downloaded.", body);
+        Assert.StartsWith("No se ha podido descargar Gemma 3.", body);
         Assert.Contains(failure.Headline, body);
         Assert.Contains(failure.Guidance, body);
-        Assert.DoesNotContain("Server said:", body);
+        Assert.DoesNotContain("Respuesta del servidor:", body);
     }
 
     [Fact]
@@ -96,7 +96,7 @@ public class DownloadFailurePresentationTests
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.Contains("Server said: weird server text.", body);
+        Assert.Contains("Respuesta del servidor: weird server text.", body);
     }
 
     [Fact]
@@ -107,7 +107,7 @@ public class DownloadFailurePresentationTests
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.Contains("Server said: " + new string('x', 140) + "….", body);
+        Assert.Contains("Respuesta del servidor: " + new string('x', 140) + "….", body);
         Assert.DoesNotContain(new string('x', 141), body);
     }
 
@@ -118,11 +118,11 @@ public class DownloadFailurePresentationTests
 
         var body = DownloadFailurePresentation.ToastBody("Gemma 3", failure);
 
-        Assert.DoesNotContain("Server said:", body);
+        Assert.DoesNotContain("Respuesta del servidor:", body);
     }
 
     [Fact]
     public void ToastBody_Null_Failure_Falls_Back_To_A_Plain_Sentence()
-        => Assert.Equal("Gemma 3 couldn't be downloaded.",
+        => Assert.Equal("No se ha podido descargar Gemma 3.",
             DownloadFailurePresentation.ToastBody("Gemma 3", null));
 }

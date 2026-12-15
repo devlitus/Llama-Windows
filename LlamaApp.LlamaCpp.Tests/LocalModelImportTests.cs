@@ -347,8 +347,8 @@ public sealed class LocalModelImportTests : IDisposable
         var ex = Assert.Throws<IOException>(() =>
             LocalModelImport.Import(mmproj, Path.Combine(_root, "models")));
 
-        Assert.Contains("projector sidecar", ex.Message);
-        Assert.Contains("Open the model file", ex.Message);
+        Assert.Contains("proyector multimodal", ex.Message);
+        Assert.Contains("Abre el archivo del modelo", ex.Message);
     }
 
     [Theory]

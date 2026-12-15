@@ -272,10 +272,10 @@ public sealed class LlamaManagerArgumentsTests
     public void FormatStartFailureMessage_WithoutStderr_IsGeneric()
     {
         Assert.Equal(
-            "The llama server failed to start.",
+            "El servidor llama no ha podido iniciarse.",
             LlamaManager.FormatStartFailureMessage(null));
         Assert.Equal(
-            "The llama server failed to start.",
+            "El servidor llama no ha podido iniciarse.",
             LlamaManager.FormatStartFailureMessage("  "));
     }
 
@@ -283,7 +283,7 @@ public sealed class LlamaManagerArgumentsTests
     public void FormatStartFailureMessage_WithStderr_IncludesIt()
     {
         Assert.Equal(
-            "The llama server failed to start: error: unknown flag --nope",
+            "El servidor llama no ha podido iniciarse: error: unknown flag --nope",
             LlamaManager.FormatStartFailureMessage(" error: unknown flag --nope "));
     }
 
@@ -300,7 +300,7 @@ public sealed class LlamaManagerArgumentsTests
             """;
 
         Assert.Equal(
-            "The llama server failed to start: error: invalid argument: --nope",
+            "El servidor llama no ha podido iniciarse: error: invalid argument: --nope",
             LlamaManager.FormatStartFailureMessage(tail));
     }
 
@@ -313,7 +313,7 @@ public sealed class LlamaManagerArgumentsTests
             """;
 
         Assert.Equal(
-            "The llama server failed to start: something else went wrong",
+            "El servidor llama no ha podido iniciarse: something else went wrong",
             LlamaManager.FormatStartFailureMessage(tail));
     }
 
@@ -329,7 +329,7 @@ public sealed class LlamaManagerArgumentsTests
             "0.02.238.560 E srv start: option 'temperture' not recognized in preset 'model-context-presets.ini'";
 
         Assert.Equal(
-            $"The llama server failed to start: {tail}",
+            $"El servidor llama no ha podido iniciarse: {tail}",
             LlamaManager.FormatStartFailureMessage(tail));
     }
 

@@ -262,7 +262,7 @@ public sealed class UserModelOverrides
     public string EnsureSection(string modelId)
     {
         if (!LlamaManager.IsSafeSectionId(modelId))
-            throw new ArgumentException($"model id cannot head an INI section safely: {modelId}", nameof(modelId));
+            throw new ArgumentException($"el id del modelo no puede encabezar una sección INI de forma segura: {modelId}", nameof(modelId));
 
         lock (_gate)
         {
@@ -307,16 +307,16 @@ public sealed class UserModelOverrides
 
         // UTF-16 LE (FF FE) — also the head of UTF-32 LE (FF FE 00 00).
         if (bytes.Length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE)
-            throw new InvalidDataException($"{FileName} is UTF-16/UTF-32; save it as UTF-8");
+            throw new InvalidDataException($"{FileName} está en UTF-16/UTF-32; guárdalo como UTF-8");
         // UTF-16 BE (FE FF).
         if (bytes.Length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF)
-            throw new InvalidDataException($"{FileName} is UTF-16/UTF-32; save it as UTF-8");
+            throw new InvalidDataException($"{FileName} está en UTF-16/UTF-32; guárdalo como UTF-8");
         // UTF-32 BE (00 00 FE FF).
         if (bytes.Length >= 4 && bytes[0] == 0x00 && bytes[1] == 0x00 && bytes[2] == 0xFE && bytes[3] == 0xFF)
-            throw new InvalidDataException($"{FileName} is UTF-16/UTF-32; save it as UTF-8");
+            throw new InvalidDataException($"{FileName} está en UTF-16/UTF-32; guárdalo como UTF-8");
         // UTF-7 (2B 2F 76, then 38 / 39 / 2B / 2F).
         if (bytes.Length >= 4 && bytes[0] == 0x2B && bytes[1] == 0x2F && bytes[2] == 0x76)
-            throw new InvalidDataException($"{FileName} is not UTF-8; save it as UTF-8");
+            throw new InvalidDataException($"{FileName} no está en UTF-8; guárdalo como UTF-8");
 
         // No BOM: UTF-16/32 without one still can't be UTF-8 text — NUL bytes
         // pad every ASCII character. Valid UTF-8 INI content never contains
@@ -324,7 +324,7 @@ public sealed class UserModelOverrides
         var scan = Math.Min(bytes.Length, 512);
         for (var i = 0; i < scan; i++)
             if (bytes[i] == 0x00)
-                throw new InvalidDataException($"{FileName} is not UTF-8; save it as UTF-8");
+                throw new InvalidDataException($"{FileName} no está en UTF-8; guárdalo como UTF-8");
     }
 
     /// <summary>

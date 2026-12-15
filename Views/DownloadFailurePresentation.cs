@@ -46,8 +46,8 @@ namespace LlamaApp.Views
             {
                 return new DownloadFailure(
                     DownloadFailureKind.Unknown,
-                    "The download failed for an unknown reason.",
-                    "Check the app log for details.",
+                    "La descarga ha fallado por un motivo desconocido.",
+                    "Consulta el registro de la app para ver los detalles.",
                     detail);
             }
         }
@@ -62,11 +62,11 @@ namespace LlamaApp.Views
         public static string ToastBody(string displayName, DownloadFailure? failure)
         {
             if (failure is null)
-                return $"{displayName} couldn't be downloaded.";
+                return $"No se ha podido descargar {displayName}.";
 
-            var body = $"{displayName} couldn't be downloaded. {failure.Headline} {failure.Guidance}";
+            var body = $"No se ha podido descargar {displayName}. {failure.Headline} {failure.Guidance}";
             if (failure.Kind == DownloadFailureKind.Unknown && !string.IsNullOrWhiteSpace(failure.RawDetail))
-                body += $" Server said: {Truncate(failure.RawDetail!)}.";
+                body += $" Respuesta del servidor: {Truncate(failure.RawDetail!)}.";
             return body;
         }
 

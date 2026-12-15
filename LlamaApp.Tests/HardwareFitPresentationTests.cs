@@ -18,9 +18,9 @@ namespace LlamaApp.Tests;
 public class HardwareFitPresentationTests
 {
     [Theory]
-    [InlineData(HardwareFitLevel.Fit, "Fits")]
-    [InlineData(HardwareFitLevel.Might, "Might fit")]
-    [InlineData(HardwareFitLevel.NoWay, "Won't fit")]
+    [InlineData(HardwareFitLevel.Fit, "Cabe")]
+    [InlineData(HardwareFitLevel.Might, "Podría caber")]
+    [InlineData(HardwareFitLevel.NoWay, "No cabe")]
     public void Every_Level_Has_A_Short_Spoken_Name(HardwareFitLevel level, string name)
     {
         Assert.Equal(name, HardwareFitPresentation.Label(level));

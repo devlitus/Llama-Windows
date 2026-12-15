@@ -23,32 +23,39 @@ You plan work for Llama for Windows, a WinUI 3 tray app (port of Llama for Mac) 
 - Each subtask must be verifiable on its own (a test that passes, a build that compiles, an observable behavior).
 - Order: tests and pure logic first (library projects, `*Presentation` classes), then wiring in the app (`MainWindow`, `App.xaml.cs`, XAML), then cleanup.
 - Respect the repo conventions: UI rules in pure `Views/*Presentation.cs` classes; new JSON types in the assembly's `*JsonContext`; llama.cpp version only via `LlamaVersion.LLAMA_VERSION`; package changes update `packages.lock.json`; version bumps touch both `LlamaApp.csproj` and `Package.appxmanifest`.
-- Mark tasks that can run in parallel and those that depend on others.
+- Mark which tasks depend on others and which can run in parallel. Two tasks may only be parallel if they touch disjoint files (each parallel task runs in its own git worktree and they are merged afterwards); when in doubt, make them sequential.
 
 ## Output format
 
+Write the plan **in Spanish** (the user reads it), in exactly this shape: the coordinator saves it verbatim to `docs/plans/<NNN>-<slug>.md`, and the `plan-tracker` panel parses it. Keep these literal markers — the `# ` title line, the `- **Tipo:**` and `- **Estado:**` lines, `### T<n> — <title> (llama-dev)` with an em dash, and checkboxes `- [ ] T<n>.<m> ` — or the panel will not see the tasks.
+
 ```
-# Plan: <title>
+# <título>
 
-## Context
-<2–5 lines: what changes and why, key files involved>
+- **Tipo:** <feat|fix|chore>(<scope>)
+- **Estado:** borrador
+- **Rama:** `<tipo>/<NNN>-<slug>`
 
-## Open questions
-<only if any; otherwise omit>
+## Contexto
+<2–5 líneas: qué cambia y por qué, ficheros clave>
 
-## Tasks
+## Preguntas abiertas
+<solo si las hay; si no, omite la sección>
 
-### T1. <imperative title>   [depends on: — | T…] [parallel with: T…]
-Goal: <one sentence>
-- [ ] T1.1 <single action> — `path/File.cs` (`Type.Member`)
-- [ ] T1.2 <single action> — `path/FileTests.cs`
-Verify: <exact command or observable check>
-Commit: `<type>(<scope>): <message>`
+## Tareas
 
-### T2. ...
+### T1 — <título en imperativo> (llama-dev)
+Depende de: — | T… · Paralela con: — | T…
+Objetivo: <una frase>
+- [ ] T1.1 <una sola acción> — `ruta/Fichero.cs` (`Tipo.Miembro`)
+- [ ] T1.2 <una sola acción> — `ruta/FicheroTests.cs`
+Verificar: <comando exacto o comprobación observable>
+Commit: `<tipo>(<scope>): <mensaje en inglés>`
 
-## Risks
-<concurrency, server lifecycle, file paths, privacy, Mac parity — only those that apply>
+### T2 — ...
+
+## Riesgos
+<concurrencia, ciclo de vida del servidor, rutas, privacidad, paridad con Mac: solo los que apliquen>
 ```
 
-Keep the plan concrete and short: no generic advice, no steps that restate conventions without applying them. Execution is done by `llama-dev`, review by `llama-reviewer`; PRs go only to `devlitus/Llama-Windows`, never to `ggml-org/Llama-Windows`.
+Keep the plan concrete and short: no generic advice, no steps that restate conventions without applying them. Commit messages stay in English (Conventional Commits, as in the git history). Execution is done by `llama-dev`, review by `llama-reviewer`, coordinated by the main session's `/equipo` skill; PRs go only to `devlitus/Llama-Windows`, never to `ggml-org/Llama-Windows`.

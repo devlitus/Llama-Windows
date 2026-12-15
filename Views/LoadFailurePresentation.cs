@@ -31,12 +31,12 @@ public static class LoadFailurePresentation
     {
         var cause = exitCode switch
         {
-            FailFastAbort => "the model process stopped unexpectedly — most often the model does not fit in GPU memory",
-            AccessViolation => "the model process crashed (access violation) — the model file may be corrupt or the runtime misbehaves on this model",
-            CtrlCExit => "the load was interrupted",
-            null => "the server never confirmed the load",
-            _ => $"the model process stopped with exit code {exitCode} (0x{unchecked((uint)exitCode.Value):X8})",
+            FailFastAbort => "el proceso del modelo se detuvo de forma inesperada; lo más habitual es que el modelo no quepa en la memoria de la GPU",
+            AccessViolation => "el proceso del modelo se bloqueó (infracción de acceso); puede que el archivo del modelo esté dañado o que el runtime no funcione bien con este modelo",
+            CtrlCExit => "la carga se interrumpió",
+            null => "el servidor nunca confirmó la carga",
+            _ => $"el proceso del modelo se detuvo con el código de salida {exitCode} (0x{unchecked((uint)exitCode.Value):X8})",
         };
-        return $"Couldn't load the model: {cause}. Try again — with a smaller quant or context if it ran out of memory.";
+        return $"No se ha podido cargar el modelo: {cause}. Vuelve a intentarlo; si se quedó sin memoria, usa una cuantización o un contexto más pequeños.";
     }
 }

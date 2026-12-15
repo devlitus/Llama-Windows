@@ -47,7 +47,7 @@ public class HubSearchFailurePresentationTests
     public void Plain_transport_exceptions_classify_as_network_with_frozen_text()
     {
         Assert.Equal(
-            "Couldn't reach Hugging Face. Check your connection and try again.",
+            "No se ha podido conectar con Hugging Face. Comprueba tu conexión y vuelve a intentarlo.",
             HubSearchFailurePresentation.StatusText(
                 HubSearchFailurePresentation.Classify(new HttpRequestException("boom"), tokenConfigured: false)));
 
@@ -63,7 +63,7 @@ public class HubSearchFailurePresentationTests
         var failure = HubSearchFailurePresentation.Classify(new InvalidOperationException(), tokenConfigured: true);
 
         Assert.Equal(HubSearchFailureKind.Unknown, failure.Kind);
-        Assert.Equal("Search failed. Try again.", HubSearchFailurePresentation.StatusText(failure));
+        Assert.Equal("La búsqueda ha fallado. Vuelve a intentarlo.", HubSearchFailurePresentation.StatusText(failure));
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public class HubSearchFailurePresentationTests
         var caption = HubSearchFailurePresentation.NoResultsCaption("gemma");
 
         Assert.Equal(
-            "No GGUF models found for \u201Cgemma\u201D. Try a shorter or more general search.",
+            "No se han encontrado modelos GGUF para \u201Cgemma\u201D. Prueba con una búsqueda más corta o más general.",
             caption);
     }
 }

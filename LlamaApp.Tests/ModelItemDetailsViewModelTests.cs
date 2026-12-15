@@ -238,7 +238,7 @@ public sealed class ModelItemDetailsViewModelTests
         Assert.All(vm.ContextLengths, o => Assert.True(o.IsSupported));
         Assert.All(vm.ContextLengths, o => Assert.Equal(HardwareFitLevel.Might, o.FitLevel));
         Assert.All(vm.ContextLengths, o => Assert.True(o.IsSelectable));
-        Assert.All(vm.ContextLengths, o => Assert.Equal("Memory requirement unknown — might fit", o.TooltipText));
+        Assert.All(vm.ContextLengths, o => Assert.Equal("Memoria necesaria desconocida; podría caber", o.TooltipText));
         Assert.Null(vm.SelectedContextLength);
     }
 
@@ -270,20 +270,20 @@ public sealed class ModelItemDetailsViewModelTests
 
         // Green, yellow and red each explain themselves on hover.
         var green = vm.ContextLengths[0].TooltipText; // 4k
-        Assert.StartsWith("Requires ", green);
-        Assert.EndsWith(" of memory", green);
+        Assert.StartsWith("Necesita ", green);
+        Assert.EndsWith(" de memoria", green);
 
         var yellow = vm.ContextLengths[3].TooltipText; // 32k
-        Assert.StartsWith("Might not fit: requires ", yellow);
+        Assert.StartsWith("Puede que no quepa: necesita ", yellow);
         Assert.Contains("GB", yellow);
 
         var red = vm.ContextLengths[4].TooltipText; // 64k
-        Assert.StartsWith("Model requires at least ", red);
-        Assert.EndsWith(" of memory", red);
+        Assert.StartsWith("El modelo necesita al menos ", red);
+        Assert.EndsWith(" de memoria", red);
         Assert.Contains("GB", red);
 
         // The accessible name carries the level as text.
-        Assert.Equal("32k, might fit", vm.ContextLengths[3].AccessibleName);
+        Assert.Equal("32k, podría caber", vm.ContextLengths[3].AccessibleName);
 
         // A red option can't be selected; an yellow one can.
         vm.SelectContextLength(vm.ContextLengths[4]);
@@ -327,7 +327,7 @@ public sealed class ModelItemDetailsViewModelTests
         Assert.True(vm.ContextSectionVisible);
         Assert.All(vm.ContextLengths, o => Assert.Equal(HardwareFitLevel.NoWay, o.FitLevel));
         Assert.All(vm.ContextLengths, o => Assert.False(o.IsSelectable));
-        Assert.All(vm.ContextLengths, o => Assert.StartsWith("Model requires at least ", o.TooltipText));
+        Assert.All(vm.ContextLengths, o => Assert.StartsWith("El modelo necesita al menos ", o.TooltipText));
     }
 
     [Fact]
@@ -417,7 +417,7 @@ public sealed class ModelItemDetailsViewModelTests
         Assert.False(capped.IsSupported);
         Assert.Equal(HardwareFitLevel.Fit, capped.FitLevel); // memory is fine — the cap still wins
         Assert.False(capped.IsSelectable);
-        Assert.Equal("This model supports up to 32k of context", capped.TooltipText);
+        Assert.Equal("Este modelo admite hasta 32k de contexto", capped.TooltipText);
     }
 
     [Fact]
@@ -618,7 +618,7 @@ public sealed class ModelItemDetailsViewModelTests
 
         Assert.True(vm.HasContextSizeOverride);
         Assert.Equal("24576", vm.ContextSizeOverride);
-        Assert.Equal("ctx-size = 24576 — set in models.user.ini", vm.ContextSizeOverrideDisplay);
+        Assert.Equal("ctx-size = 24576 (definido en models.user.ini)", vm.ContextSizeOverrideDisplay);
         Assert.False(vm.ContextPickerVisible);
 
         // The saved 16k is NOT restored — the picker must not read as an
@@ -644,7 +644,7 @@ public sealed class ModelItemDetailsViewModelTests
             await vm.InitializeAsync();
 
             Assert.Equal(raw, vm.ContextSizeOverride);
-            Assert.Equal($"ctx-size = {raw} — set in models.user.ini", vm.ContextSizeOverrideDisplay);
+            Assert.Equal($"ctx-size = {raw} (definido en models.user.ini)", vm.ContextSizeOverrideDisplay);
         }
     }
 
@@ -697,14 +697,14 @@ public sealed class ModelItemDetailsViewModelTests
         // First population — the value lands after the binding is attached.
         await vm.InitializeAsync();
         Assert.Contains(nameof(vm.ContextSizeOverrideDisplay), raised);
-        Assert.Equal("ctx-size = 24576 — set in models.user.ini", vm.ContextSizeOverrideDisplay);
+        Assert.Equal("ctx-size = 24576 (definido en models.user.ini)", vm.ContextSizeOverrideDisplay);
 
         // A different value while the page is open.
         raised.Clear();
         host.CtxSizeOverride = "32768";
         await vm.RefreshOverridesAsync();
         Assert.Contains(nameof(vm.ContextSizeOverrideDisplay), raised);
-        Assert.Equal("ctx-size = 32768 — set in models.user.ini", vm.ContextSizeOverrideDisplay);
+        Assert.Equal("ctx-size = 32768 (definido en models.user.ini)", vm.ContextSizeOverrideDisplay);
 
         // And removal: the text clears, and that is a binding change too.
         raised.Clear();
@@ -871,7 +871,7 @@ public sealed class ModelItemDetailsViewModelTests
         item.IsDownloading = true;
 
         Assert.False(vm.ChatActionEnabled);
-        Assert.Equal("Downloading…", vm.ChatActionText);
+        Assert.Equal("Descargando…", vm.ChatActionText);
         Assert.False(vm.CanDelete);
         Assert.Contains(nameof(vm.ChatActionEnabled), raised);
         Assert.Contains(nameof(vm.CanDelete), raised);
@@ -887,7 +887,7 @@ public sealed class ModelItemDetailsViewModelTests
         item.IsDownloading = true;
 
         // No crash, no pending chat — the VM is detached.
-        Assert.Equal("Downloading…", vm.ChatActionText); // derived on read, still correct
+        Assert.Equal("Descargando…", vm.ChatActionText); // derived on read, still correct
     }
 
     [Fact]

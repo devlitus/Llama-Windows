@@ -105,7 +105,7 @@
                    FontSize="11"
                    Foreground="{ThemeResource TextFillColorTertiaryBrush}">
             <Run Text="Esc" FontWeight="SemiBold" />
-            <Run Text=" to dismiss" />
+            <Run Text=" para cerrar" />
         </TextBlock>
     </Grid>
     </UserControl>
