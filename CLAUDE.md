@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Llama is a Windows 11 system-tray app (WinUI 3, .NET 10, Windows App SDK self-contained) that manages a local llama.cpp `llama serve` process and talks to it over REST. It is a port of the macOS app (Llama-macOS); many types and behaviors intentionally mirror their Mac counterparts (e.g. `LlamaManager.Shared` ↔ `.shared`, model logos, footer text), so "match the Mac app" is a recurring requirement.
 
+## Pull requests
+
+**Open pull requests ONLY against `devlitus/Llama-Windows` (the `origin` remote). NEVER, under any circumstances, open a PR, issue, or comment on the upstream repository `ggml-org/Llama-Windows`.** Always pass `--repo devlitus/Llama-Windows` (or `--base` on that repo) to `gh pr create`, and never push to an upstream remote.
+
 ## Commands
 
 Requires the .NET 10 SDK on Windows. The WinUI app must be built per platform (`-r` + matching `-p:Platform`):
