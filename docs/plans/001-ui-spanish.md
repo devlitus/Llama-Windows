@@ -66,7 +66,7 @@ Objetivo: que `FormatCount`/`FormatBytes` den un resultado estable; hoy dependen
 - [x] T5.2 Formatear con `CultureInfo.InvariantCulture` en `HubRowPresentation.FormatCount` — `Views/HubRowPresentation.cs`
 - [x] T5.3 Formatear con `CultureInfo.InvariantCulture` en `DownloadProgressPresentation.FormatBytes` — `Views/DownloadProgressPresentation.cs`
 - [x] T5.4 Buscar otros formateos de números visibles con `:0.#`/`:F1` que dependan de la cultura y alinearlos.
-- [ ] T5.5 Formatear con `CultureInfo.InvariantCulture` el espacio libre del aviso "sin espacio" (hallado en T5.4; fuera de los archivos de T5 mientras T2/T4 trabajaban en paralelo) — `Views/MainWindow.xaml.cs` (`ShowInsufficientSpaceFlyout`)
+- [x] T5.5 Formatear con `CultureInfo.InvariantCulture` el espacio libre del aviso "sin espacio" (hallado en T5.4; fuera de los archivos de T5 mientras T2/T4 trabajaban en paralelo) — `Views/MainWindow.xaml.cs` (`ShowInsufficientSpaceFlyout`)
 Verificar: `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin esos 8 fallos, con los tests sin cambios (ya esperan punto).
 Commit: `fix(ui): format counts and sizes with a fixed culture`
 
