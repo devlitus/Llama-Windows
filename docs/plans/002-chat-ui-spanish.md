@@ -1,7 +1,7 @@
 # Traducción al español del panel de ajustes del chat
 
 - **Tipo:** feat(ui)
-- **Estado:** en curso
+- **Estado:** en revisión
 - **Rama:** `feat/002-chat-ui-spanish`
 
 ## Contexto
@@ -72,8 +72,8 @@ Commit: `feat(ui): translate the chat WebUI settings page to Spanish`
 
 ### T3 — Verificar y entregar (Claude)
 Depende de: T2 · Paralela con: —
-- [ ] T3.1 Ejecutar `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release` y `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin fallos nuevos
-- [ ] T3.2 Compilar `-r win-x64 -p:Platform=x64` y `-r win-arm64 -p:Platform=ARM64`
+- [x] T3.1 Ejecutar `dotnet test LlamaApp.LlamaCpp.Tests/LlamaApp.LlamaCpp.Tests.csproj -c Release` y `dotnet test LlamaApp.Tests/LlamaApp.Tests.csproj -c Release` sin fallos nuevos
+- [x] T3.2 Compilar `-r win-x64 -p:Platform=x64` y `-r win-arm64 -p:Platform=ARM64`
 - [ ] T3.3 Revisar con `llama-reviewer` y abrir la PR en `devlitus/Llama-Windows` (con la aprobación del usuario)
 
 ## Riesgos
@@ -358,3 +358,6 @@ Hallazgos no bloqueantes de la revisión de T1:
 
 Detalle menor de la revisión de T2:
 - El comentario de `_settingsTranslationRegistered` (`Views/OverlayWindow.xaml.cs`) describe un reintento con un CoreWebView2 superviviente que no puede ocurrir; el flag es solo una protección defensiva. Reescribir el comentario.
+
+Hallazgo de la revisión final (baja gravedad):
+- El `await RegisterSettingsTranslationAsync(core)` abre una ventana entre crear el `CoreWebView2` y la primera navegación. Si en ese momento entra `NavigateToModel` (invocación que coincide con el prewarm del arranque), puede haber una navegación doble y, en el peor caso, el primer documento sin el script (Settings en inglés hasta la siguiente navegación). Arreglo propuesto: un flag `_webViewConfigured` que `NavigateToModel` compruebe en lugar de `CoreWebView2 is null`, y actualizar su comentario.
